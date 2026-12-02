@@ -1,0 +1,1719 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Una herramienta exploratoria para comparar cotizaciones con adjudicaciones públicas anteriores de Paraguay."
+    />
+    <title>Referencia de precios | Compras públicas Paraguay</title>
+    <style>
+:root {
+  --ink: #1d2925;
+  --muted: #65716a;
+  --green: #245b47;
+  --green-dark: #174633;
+  --lime: #dce8d4;
+  --paper: #f8f8f3;
+  --line: #dce1d8;
+  --white: #fff;
+  --orange: #b26135;
+  --serif: "DM Serif Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+a {
+  color: inherit;
+}
+button,
+a,
+select,
+input,
+summary {
+  outline-offset: 3px;
+}
+:focus-visible {
+  outline: 3px solid #bd713f;
+}
+.shell {
+  width: min(1220px, calc(100% - 64px));
+  margin: auto;
+}
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  background: white;
+  padding: 12px;
+  z-index: 10;
+}
+.skip-link:focus {
+  top: 8px;
+}
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  font-size: 16px;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.brand strong {
+  font-weight: 700;
+}
+.brand small {
+  display: block;
+  margin-top: 6px;
+  font-size: 8px;
+  letter-spacing: 0.13em;
+  color: #79867d;
+  font-weight: 700;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--green);
+  color: white;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+}
+.header-inner nav {
+  display: flex;
+  gap: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.header-inner nav a {
+  text-decoration: none;
+}
+.header-inner nav a:hover,
+.footer-source a:hover,
+.case-meta a:hover {
+  text-decoration: underline;
+}
+.header-note {
+  margin-left: auto;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: #6e7d72;
+}
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #6c9b75;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.intro {
+  padding-top: 75px;
+}
+.eyebrow,
+.micro-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  color: #647a6c;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow-line {
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: #669477;
+}
+.eyebrow-divider {
+  color: #b0bbb1;
+}
+.intro-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+}
+.intro h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  font-size: clamp(44px, 5.3vw, 72px);
+  line-height: 1.04;
+  margin: 23px 0 20px;
+}
+.intro h1 em {
+  font-weight: 400;
+  color: var(--green);
+}
+.intro-copy {
+  max-width: 550px;
+  color: #5c6b61;
+  font-size: 17px;
+  line-height: 1.65;
+  margin: 0;
+}
+.intro-aside {
+  border-left: 1px solid #cfd8ce;
+  padding-left: 25px;
+  min-width: 205px;
+  margin-bottom: 4px;
+}
+.aside-symbol {
+  color: #76a080;
+  font-size: 26px;
+}
+.intro-aside p {
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+  margin: 8px 0 12px;
+  color: #718176;
+}
+.intro-aside p strong {
+  color: var(--green);
+}
+.intro-aside > span:last-child {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.35;
+  color: #52685a;
+}
+.intro-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 60px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: #78877a;
+}
+.workspace-section {
+  background: #eef2eb;
+  padding: 66px 0 76px;
+  border-top: 1px solid #e4e9e1;
+  border-bottom: 1px solid #e1e7de;
+}
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 27px;
+}
+.section-heading h2 {
+  font-family: var(--serif);
+  font-size: 36px;
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  margin: 12px 0 7px;
+}
+.section-heading p {
+  margin: 0;
+  color: var(--muted);
+}
+.section-index {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #829084;
+  white-space: nowrap;
+}
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.45fr);
+  background: white;
+  border: 1px solid #d7dfd6;
+  box-shadow: 0 15px 40px #304c3610;
+}
+.input-panel,
+.result-panel {
+  padding: 34px;
+}
+.input-panel {
+  border-right: 1px solid #e0e6de;
+  background: #fbfcfa;
+}
+.panel-heading {
+  display: flex;
+  gap: 14px;
+  align-items: start;
+  margin-bottom: 23px;
+}
+.step {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #bbccbd;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  flex: none;
+}
+.panel-heading h3,
+.result-top h3 {
+  font-size: 17px;
+  line-height: 1.25;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.panel-heading p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 5px 0 0;
+}
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+.required {
+  color: #a44731;
+}
+.field select,
+.currency-input {
+  width: 100%;
+  min-height: 49px;
+  border: 1px solid #aebcb0;
+  border-radius: 2px;
+  background: white;
+}
+.field select {
+  padding: 10px 35px 10px 12px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.field select:disabled {
+  color: #778278;
+}
+.case-card {
+  background: #eef3ed;
+  border-left: 3px solid #82a78b;
+  padding: 17px 17px 14px;
+  margin-top: 16px;
+}
+.micro-label {
+  font-size: 9px;
+  color: #698172;
+}
+.case-card h4 {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 7px 0 4px;
+}
+.case-card p {
+  font-size: 12px;
+  color: #68766b;
+  margin: 0;
+}
+.case-meta {
+  border-top: 1px solid #d8e2d8;
+  margin-top: 14px;
+  padding-top: 11px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  font-size: 11px;
+  color: #69796d;
+}
+.case-meta a {
+  font-weight: 700;
+  color: var(--green);
+  text-decoration: none;
+}
+.divider {
+  height: 1px;
+  background: #e2e8e0;
+  margin: 30px 0;
+}
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin: -1px 0 8px;
+}
+.currency-input {
+  display: flex;
+  align-items: center;
+}
+.currency-input span {
+  padding: 0 13px;
+  color: var(--green);
+  font-weight: 700;
+  border-right: 1px solid var(--line);
+}
+.currency-input input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  min-height: 47px;
+  padding: 10px 12px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.currency-input:focus-within {
+  outline: 2px solid #bd713f;
+  outline-offset: 2px;
+}
+.currency-input input:focus {
+  outline: 0;
+}
+.field-error {
+  color: #a43d2a;
+  font-size: 12px;
+  margin: 4px 0;
+}
+.field-error:empty {
+  display: none;
+}
+.unit-note {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 11px;
+  color: #6e7c71;
+  margin: 13px 0 18px;
+}
+.unit-note span {
+  font-size: 17px;
+  color: #8aa393;
+}
+.unit-note p {
+  margin: 0;
+}
+.button {
+  border: 0;
+  min-height: 49px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.button-primary {
+  width: 100%;
+  background: var(--green);
+  color: white;
+  padding: 12px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.button-primary:hover {
+  background: var(--green-dark);
+}
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+}
+.result-top h3 {
+  font-size: 20px;
+  margin-top: 6px;
+}
+.result-tag {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--green);
+  background: #e9f1e8;
+  padding: 6px 9px;
+}
+.result-body {
+  min-height: 200px;
+}
+.empty-state {
+  text-align: center;
+  padding: 30px 20px 35px;
+}
+.empty-icon {
+  height: 42px;
+  width: 58px;
+  display: flex;
+  align-items: end;
+  gap: 5px;
+  margin: 0 auto 13px;
+  border-bottom: 1px solid #9eb7a2;
+  position: relative;
+}
+.empty-icon span {
+  width: 10px;
+  background: #d4e4d4;
+}
+.empty-icon span:nth-child(1) {
+  height: 15px;
+}
+.empty-icon span:nth-child(2) {
+  height: 27px;
+}
+.empty-icon span:nth-child(3) {
+  height: 21px;
+}
+.empty-icon i {
+  position: absolute;
+  width: 47px;
+  border-top: 1px dashed #8fac93;
+  top: 11px;
+  left: 0;
+}
+.empty-state h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 20px;
+  margin: 0 0 5px;
+}
+.empty-state p {
+  color: var(--muted);
+  font-size: 12px;
+  max-width: 280px;
+  margin: auto;
+}
+.result-summary {
+  padding: 25px 0 22px;
+}
+.result-kicker {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: #6d8170;
+}
+.result-value {
+  font-family: var(--serif);
+  font-size: 36px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--green);
+  margin: 5px 0;
+}
+.result-value small {
+  font: 500 13px var(--sans);
+  color: #68786c;
+  letter-spacing: 0;
+}
+.result-message {
+  font-weight: 700;
+  margin: 8px 0 4px;
+}
+.result-explanation {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  max-width: 580px;
+}
+.range-track {
+  height: 8px;
+  background: #e8eee7;
+  position: relative;
+  margin: 26px 5px 9px;
+  border-radius: 8px;
+}
+.range-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #9bbfa0;
+  border-radius: 8px;
+}
+.range-marker {
+  position: absolute;
+  top: -5px;
+  width: 3px;
+  height: 18px;
+  background: #295b45;
+  transform: translateX(-50%);
+}
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #738177;
+  font-size: 10px;
+}
+.reference-line {
+  border-top: 1px solid var(--line);
+  margin-top: 17px;
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 12px;
+}
+.reference-line strong {
+  color: var(--green);
+}
+.evidence-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.evidence-head h4 {
+  font-size: 15px;
+  margin: 4px 0 0;
+}
+.count-label {
+  font-size: 10px;
+  color: #839087;
+}
+.evidence-intro {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 7px 0 10px;
+}
+.peer {
+  display: grid;
+  grid-template-columns: 25px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  padding: 13px 0;
+  border-bottom: 1px solid #e9ede8;
+}
+.peer-number {
+  color: #93a599;
+  font-size: 10px;
+  font-weight: 700;
+  padding-top: 3px;
+}
+.peer a {
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 700;
+  text-decoration: none;
+}
+.peer a:hover {
+  text-decoration: underline;
+  color: var(--green);
+}
+.peer p {
+  color: #7a887d;
+  font-size: 11px;
+  margin: 4px 0 0;
+}
+.peer-price {
+  font-weight: 700;
+  color: var(--green);
+  font-size: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+.peer-price small {
+  display: block;
+  font-weight: 400;
+  color: #7a887d;
+}
+.no-peers {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 12px 0;
+}
+.outcome {
+  margin-top: 21px;
+  border: 1px solid #dce5db;
+  background: #f7faf6;
+}
+.outcome summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 16px;
+}
+.outcome summary::-webkit-details-marker {
+  display: none;
+}
+.outcome summary span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.outcome summary strong {
+  font-size: 12px;
+}
+.plus {
+  font-size: 21px;
+  color: #64846b;
+}
+.outcome[open] .plus {
+  transform: rotate(45deg);
+}
+.outcome-content {
+  padding: 0 16px 15px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.outcome-content strong {
+  color: var(--ink);
+}
+.method-section {
+  padding: 76px 0 90px;
+}
+.method-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-top: 38px;
+}
+.method-copy {
+  display: grid;
+  grid-template-columns: 35px 1fr;
+  gap: 22px 13px;
+}
+.method-number {
+  font-size: 10px;
+  font-weight: 700;
+  color: #86a28a;
+  padding-top: 4px;
+}
+.method-copy h3 {
+  font-size: 14px;
+  margin: 0 0 6px;
+}
+.method-copy p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.65;
+}
+.quality-card {
+  background: #eaf0e8;
+  padding: 27px 28px;
+  border-top: 3px solid #759b7e;
+  min-width: 0;
+}
+.quality-card h3 {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 8px 0;
+}
+.quality-card > p {
+  font-size: 12px;
+  color: var(--muted);
+}
+.quality-status {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  padding: 10px 0;
+  border-top: 1px solid #cfddcf;
+}
+.metrics-table-wrap {
+  overflow-x: auto;
+}
+.quality-card table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 11px;
+  text-align: left;
+}
+.quality-card th {
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  color: #718275;
+  white-space: nowrap;
+}
+.quality-card th,
+.quality-card td {
+  padding: 9px 8px 9px 0;
+  border-bottom: 1px solid #d6e1d4;
+}
+.quality-card td:not(:first-child),
+.quality-card th:not(:first-child) {
+  text-align: right;
+}
+.quality-card td:not(:first-child) {
+  white-space: nowrap;
+}
+.quality-card .quality-foot {
+  font-size: 11px;
+  margin: 15px 0 0;
+}
+footer {
+  background: #1e3d30;
+  color: #f3f6f0;
+  padding: 38px 0;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 30px;
+}
+.footer-brand {
+  font-weight: 700;
+  text-decoration: none;
+}
+.footer-inner p {
+  color: #b5c9b8;
+  font-size: 12px;
+  margin: 7px 0;
+}
+.footer-source {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
+}
+.footer-source .micro-label {
+  color: #a4c1a9;
+}
+.footer-source a {
+  text-decoration: none;
+}
+.footer-note {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: #a4b9a9;
+  text-align: right;
+}
+.notice {
+  padding: 20px;
+  background: #fff;
+}
+.error {
+  border-left: 3px solid #a44835;
+  color: #7d3023;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 800px) {
+  .header-inner {
+    gap: 25px;
+  }
+  .header-note {
+    display: none;
+  }
+  .header-inner nav {
+    margin-left: auto;
+  }
+  .intro {
+    padding-top: 55px;
+  }
+  .intro-aside {
+    display: none;
+  }
+  .intro-bottom {
+    margin-top: 45px;
+  }
+  .workbench {
+    grid-template-columns: 1fr;
+  }
+  .input-panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .method-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-note {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .shell {
+    width: min(100% - 32px, 1220px);
+  }
+  .header-inner {
+    height: auto;
+    min-height: 70px;
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .brand {
+    font-size: 14px;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+  .brand small {
+    font-size: 7px;
+  }
+  .header-inner nav {
+    gap: 14px;
+    font-size: 11px;
+  }
+  .intro {
+    padding-top: 42px;
+  }
+  .intro h1 {
+    font-size: 43px;
+  }
+  .intro-copy {
+    font-size: 15px;
+  }
+  .intro-bottom {
+    font-size: 8px;
+    gap: 20px;
+  }
+  .workspace-section {
+    padding: 49px 0;
+  }
+  .section-heading {
+    align-items: start;
+  }
+  .section-heading h2 {
+    font-size: 30px;
+  }
+  .section-index {
+    display: none;
+  }
+  .input-panel,
+  .result-panel {
+    padding: 24px 20px;
+  }
+  .peer {
+    grid-template-columns: 20px minmax(0, 1fr);
+  }
+  .peer-price {
+    grid-column: 2;
+    text-align: left;
+  }
+  .peer-price small {
+    display: inline;
+    margin-left: 4px;
+  }
+  .method-section {
+    padding: 55px 0;
+  }
+  .quality-card {
+    padding: 23px 18px;
+  }
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+.worked-example {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr;
+  gap: 35px;
+  border: 1px solid #d7dfd6;
+  border-top: 0;
+  background: #f7f9f4;
+  padding: 23px 34px;
+}
+.example-intro h3 {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 6px 0;
+}
+.example-intro p,
+.example-values p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+.example-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.example-values > div {
+  border-left: 1px solid #cfdccf;
+  padding-left: 17px;
+}
+.example-values span {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #6d8170;
+}
+.example-values strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--green);
+  margin: 4px 0;
+}
+.example-values strong small {
+  font: 500 11px var(--sans);
+  color: var(--muted);
+}
+.example-values a {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+  text-decoration: none;
+}
+.example-values a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 800px) {
+  .worked-example {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+@media (max-width: 520px) {
+  .worked-example {
+    padding: 23px 20px;
+  }
+  .example-values {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+.published-reference {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #426c50;
+  background: #edf4eb;
+  border-left: 2px solid #8eaf92;
+  padding: 8px 10px;
+  margin: 0 0 10px;
+}
+</style>
+    
+  </head>
+  <body>
+    <a class="skip-link" href="#analisis">Saltar al análisis</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a
+          class="brand"
+          href="#inicio"
+          aria-label="Referencia de precios, inicio"
+          ><span class="brand-mark" aria-hidden="true">↗</span
+          ><span
+            >Referencia <strong>de precios</strong
+            ><small>COMPRAS PÚBLICAS · PARAGUAY</small></span
+          ></a
+        >
+        <nav aria-label="Navegación principal">
+          <a href="#analisis">Explorar casos</a
+          ><a href="#metodologia">Metodología</a>
+        </nav>
+        <span class="header-note"
+          ><span class="status-dot"></span> DATOS HISTÓRICOS DNCP</span
+        >
+      </div>
+    </header>
+    <main id="inicio">
+      <section class="intro shell">
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span> INTELIGENCIA DE COMPRAS
+          <span class="eyebrow-divider">/</span> PARAGUAY
+        </div>
+        <div class="intro-grid">
+          <div>
+            <h1>¿Cuánto se pagó<br />por <em>este producto?</em></h1>
+            <p class="intro-copy">
+              Poné una cotización en contexto con adjudicaciones públicas
+              anteriores. Compará la misma presentación y consultá el precio en su fuente.
+            </p>
+          </div>
+          <div class="intro-aside">
+            <span class="aside-symbol" aria-hidden="true">↗</span>
+            <p>UNIDAD DE ANÁLISIS<br /><strong>PRECIO UNITARIO</strong></p>
+            <span>Guaraníes por resma,<br />litro o cartucho.</span>
+          </div>
+        </div>
+        <div class="intro-bottom">
+          <span>EXPLORADOR DE CASOS HISTÓRICOS</span
+          ><span id="as-of">Cargando datos…</span>
+        </div>
+      </section>
+      <section class="workspace-section" id="analisis">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">
+                <span class="eyebrow-line"></span> EL ANÁLISIS
+              </div>
+              <h2>Compará una oferta</h2>
+              <p>
+                Elegí un producto o reproducí una compra histórica con los datos disponibles en su fecha.
+              </p>
+            </div>
+            <span class="section-index">01 / EXPLORAR</span>
+          </div>
+          <div id="load-error" class="notice error" role="alert" hidden>
+            No se pudieron cargar los datos. Abrí este sitio desde un servidor
+            local y comprobá que <code>data.json</code> esté disponible.
+          </div>
+          <div class="workbench" id="workbench" hidden>
+            <div class="input-panel">
+              <div class="panel-heading">
+                <span class="step">01</span>
+                <div>
+                  <h3>Elegí el producto</h3>
+                  <p>Verificá la presentación y la fecha de referencia.</p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="case-select">Producto o caso histórico</label
+                ><select id="case-select" name="case"></select>
+              </div>
+              <div class="case-card">
+                <span class="micro-label">CASO SELECCIONADO</span>
+                <h4 id="case-title"></h4>
+                <p id="case-buyer"></p>
+                <div class="case-meta">
+                  <span id="case-date"></span
+                  ><a id="case-link" target="_blank" rel="noopener noreferrer"
+                    >Ver proceso <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div class="panel-heading">
+                <span class="step">02</span>
+                <div>
+                  <h3>Ingresá la oferta</h3>
+                  <p>Usá el precio de la presentación original.</p>
+                </div>
+              </div>
+              <form id="quote-form" novalidate>
+                <div class="field">
+                  <label for="quote"
+                    >Precio cotizado <span class="required">*</span></label
+                  >
+                  <p class="published-reference" id="published-reference"></p>
+                  <p class="hint" id="quote-hint">
+                    Monto en guaraníes por presentación.
+                  </p>
+                  <div class="currency-input">
+                    <span>₲</span
+                    ><input
+                      id="quote"
+                      name="quote"
+                      type="number"
+                      min="0.01"
+                      step="any"
+                      inputmode="decimal"
+                      required
+                      aria-describedby="quote-hint quote-error"
+                      placeholder="Ingresá un monto"
+                    />
+                  </div>
+                  <p
+                    class="field-error"
+                    id="quote-error"
+                    aria-live="polite"
+                  ></p>
+                </div>
+                <div class="unit-note">
+                  <span aria-hidden="true">↳</span>
+                  <p id="unit-note"></p>
+                </div>
+                <button class="button button-primary" type="submit">
+                  Comparar oferta <span aria-hidden="true">↗</span>
+                </button>
+              </form>
+            </div>
+            <div class="result-panel">
+              <div class="result-top">
+                <div><h3 id="result-heading">Tu comparación</h3></div>
+                <span class="result-tag" id="method-tag">HISTÓRICO</span>
+              </div>
+              <div id="result" class="result-body" aria-live="polite">
+                <div class="empty-state">
+                  <div class="empty-icon" aria-hidden="true">
+                    <span></span><span></span><span></span><i></i>
+                  </div>
+                  <p>
+                    Ingresá una oferta para llevarla a la misma unidad que los
+                    antecedentes y compararla.
+                  </p>
+                </div>
+              </div>
+              <div class="evidence-head">
+                <div><h4>Adjudicaciones anteriores</h4></div>
+                <span id="peer-count" class="count-label"></span>
+              </div>
+              <p class="evidence-intro">
+                Referencias disponibles para este caso. Abrí cada fuente para
+                revisar sus condiciones.
+              </p>
+              <div id="peers" class="peers"></div>
+              <details class="outcome">
+                <summary>
+                  <span><strong>Ver resultado histórico del caso</strong></span
+                  ><span class="plus" aria-hidden="true">+</span>
+                </summary>
+                <div id="outcome-content" class="outcome-content"></div>
+              </details>
+            </div>
+          </div>
+          <aside class="worked-example" aria-labelledby="example-title">
+            <div class="example-intro">
+              <span class="micro-label">EJEMPLO DE NORMALIZACIÓN</span>
+              <h3 id="example-title">Dos presentaciones, una misma unidad.</h3>
+              <p>
+                Dos precios observados de papel A4. Son ejemplos de
+                presentación, independientes del modelo y de los antecedentes
+                del caso seleccionado.
+              </p>
+            </div>
+            <div class="example-values">
+              <div>
+                <span>RESMA DE 500 HOJAS</span
+                ><strong>₲ 33.861 <small>/ resma</small></strong
+                ><a
+                  href="https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/record/ocds-03ad3f-460988-1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Fuente: resma ↗</a
+                >
+              </div>
+              <div>
+                <span>CAJA · 10 UNIDADES</span
+                ><strong>₲ 280.000 <small>/ caja</small></strong>
+                <p>
+                  Si se confirma que contiene 10 resmas:
+                  <b>₲ 28.000 / resma</b>.
+                </p>
+                <a
+                  href="https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/record/ocds-03ad3f-459869-1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Fuente: caja ↗</a
+                >
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section class="method-section shell" id="metodologia">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span> DETRÁS DE LA REFERENCIA
+            </div>
+            <h2>Cómo leer esta herramienta</h2>
+            <p>Revisá los criterios de comparación y los resultados del piloto.</p>
+          </div>
+          <span class="section-index">02 / METODOLOGÍA</span>
+        </div>
+        <div class="method-grid">
+          <div class="method-copy">
+            <div class="method-number">01</div>
+            <div>
+              <h3>Primero, la misma unidad</h3>
+              <p>
+                La oferta se divide por la cantidad de unidades base de la
+                presentación original. Así se compara en la unidad normalizada
+                indicada en cada caso.
+              </p>
+            </div>
+            <div class="method-number">02</div>
+            <div>
+              <h3>Después, los antecedentes</h3>
+              <p>
+                La referencia y su rango, cuando están disponibles, provienen
+                del método indicado para el caso. La mediana histórica requiere cinco procesos de al menos dos compradores en los 365 días anteriores.
+              </p>
+            </div>
+            <div class="method-number">03</div>
+            <div>
+              <h3>Condiciones de la compra</h3>
+              <p>
+                Los precios públicos pueden reflejar fechas, volúmenes y
+                condiciones distintas. Revisá las fuentes y las especificaciones
+                antes de negociar o decidir.
+              </p>
+            </div>
+          </div>
+          <aside class="quality-card">
+            <span class="micro-label">VALIDACIÓN HISTÓRICA</span>
+            <h3>Qué tan útil fue la referencia</h3>
+            <p id="metrics-detail">Cargando información de evaluación…</p>
+            <div id="metrics-status"></div>
+            <div class="metrics-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>VENTANA</th>
+                    <th>CON MEDIANA / ELEGIBLES</th>
+                    <th>CASOS PAREADOS</th>
+                    <th>ERROR LOG. MODELO</th>
+                    <th>ERROR LOG. BASE</th>
+                    <th>MEJORA</th>
+                  </tr>
+                </thead>
+                <tbody id="metrics-windows"></tbody>
+              </table>
+            </div>
+            <p class="quality-foot" id="experiment-detail"></p>
+            <p class="quality-foot">
+              La evaluación es histórica y no garantiza el desempeño en una
+              compra futura.
+            </p>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="shell footer-inner">
+        <div>
+          <a class="footer-brand" href="#inicio"
+            >↗ &nbsp; Referencia de precios</a
+          >
+          <p>Muestra seleccionada y normalizada de compras públicas.</p>
+        </div>
+        <div class="footer-source">
+          <a
+            href="https://www.contrataciones.gov.py/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Dirección Nacional de Contrataciones Públicas ↗</a
+          ><a
+            href="https://www.contrataciones.gov.py/datos/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Datos abiertos de la DNCP ↗</a
+          ><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Licencia de los datos · CC BY 4.0 ↗</a>
+        </div>
+        <span class="footer-note">PROTOTIPO EXPLORATORIO<br />PARAGUAY</span>
+      </div>
+    </footer>
+  <script id="report-data" type="application/json">{"as_of": "2025-12-31", "cases": [{"id": "catalog-2024-12-31-papel-caja", "kind": "catalog", "family": "Papel A4", "title": "Papel blanco A4 de 75 g/m², caja de 10 resmas de 500 hojas", "buyer": null, "date": "2024-12-31", "source_url": null, "tender_url": null, "unit": "500 hojas A4", "raw_unit": "caja de 10 resmas", "divisor": 10.0, "reference": null, "observed": null, "estimate": 26500.0, "low": 19080.0, "high": 35200.0, "method": "Mediana histórica", "reason": "Mediana de 9 compras públicas comparables de 8 compradores en los 365 días anteriores al 31/12/2024. Los límites son los percentiles 10 y 90 de precios observados. Se enlazan las tres adjudicaciones comparables de publicación más reciente en la DNCP.", "peers": [{"title": "Papel tamano A4", "buyer": "Ministerio de Salud Pública y Bienestar Social (MSPBS)", "date": "2024-06-20", "price": 26500.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/358954-adquisicion-papeles-varios-dependencias-digesa-criterios-sustentables-1-1718874020.651511"}, {"title": "Papel tamaño A4", "buyer": "Universidad Nacional de Asunción (UNA)", "date": "2024-05-22", "price": 21955.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/358404-adquisicion-utiles-papelerias-oficina-criterios-sustentabilidad-1-1716370662.184578"}, {"title": "Papel ultra blanco alcalino, tamaño A4 (210mm x 297mm), en resmas de 500 unidades, con gramaje de 75g/m2.", "buyer": "Municipalidad de Hernandarias", "date": "2024-04-15", "price": 35000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/438573-adquisicion-productos-papel-carton-criterio-sustentabilidad-ad-referendum-2024-1-1713167086.952404"}]}, {"id": "catalog-2025-12-31-agua-botella", "kind": "catalog", "family": "Agua envasada", "title": "Agua mineral sin gas en botella de 500 mL", "buyer": null, "date": "2025-12-31", "source_url": null, "tender_url": null, "unit": "litro", "raw_unit": "botella de 500 mL", "divisor": 0.5, "reference": null, "observed": null, "estimate": 3180.0, "low": 2870.0, "high": 28600.0, "method": "Mediana histórica", "reason": "Mediana de 8 compras públicas comparables de 7 compradores en los 365 días anteriores al 31/12/2025. Los límites son los percentiles 10 y 90 de precios observados. Se enlazan las tres adjudicaciones comparables de publicación más reciente en la DNCP.", "peers": [{"title": "Agua mineral sin gas de 500 ml.", "buyer": "Universidad Nacional de Asunción (UNA)", "date": "2025-11-06", "price": 10000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/438229-servicio-hoteleria-ceremonial-productos-alimenticios-filial-santa-rosa-aguaray-ad-re-1-1762438529.401"}, {"title": "Agua mineral sin gas, en botella de 500 ml.", "buyer": "Ministerio de Defensa Nacional (MDN)", "date": "2025-10-10", "price": 30000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f073b3a-5f93-638c-8a83-35b5d2a85d9e-1760083158"}, {"title": "Agua 500 ml s/ gás", "buyer": "Municipalidad de Naranjal", "date": "2025-09-15", "price": 2800.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f025db4-5df7-6450-91d5-f112c88b3def-1757947078"}]}, {"id": "catalog-2025-12-31-agua-paquete", "kind": "catalog", "family": "Agua envasada", "title": "Agua mineral sin gas en botella de 500 mL, paquete de 12 botellas", "buyer": null, "date": "2025-12-31", "source_url": null, "tender_url": null, "unit": "litro", "raw_unit": "paquete de 12 botellas de 500 mL", "divisor": 6.0, "reference": null, "observed": null, "estimate": 3180.0, "low": 2870.0, "high": 28600.0, "method": "Mediana histórica", "reason": "Mediana de 8 compras públicas comparables de 7 compradores en los 365 días anteriores al 31/12/2025. Los límites son los percentiles 10 y 90 de precios observados. Se enlazan las tres adjudicaciones comparables de publicación más reciente en la DNCP.", "peers": [{"title": "Agua mineral sin gas de 500 ml.", "buyer": "Universidad Nacional de Asunción (UNA)", "date": "2025-11-06", "price": 10000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/438229-servicio-hoteleria-ceremonial-productos-alimenticios-filial-santa-rosa-aguaray-ad-re-1-1762438529.401"}, {"title": "Agua mineral sin gas, en botella de 500 ml.", "buyer": "Ministerio de Defensa Nacional (MDN)", "date": "2025-10-10", "price": 30000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f073b3a-5f93-638c-8a83-35b5d2a85d9e-1760083158"}, {"title": "Agua 500 ml s/ gás", "buyer": "Municipalidad de Naranjal", "date": "2025-09-15", "price": 2800.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f025db4-5df7-6450-91d5-f112c88b3def-1757947078"}]}, {"id": "catalog-2025-12-31-toner-ce285a", "kind": "catalog", "family": "Tóner negro", "title": "Cartucho de tóner original HP CE285A, negro", "buyer": null, "date": "2025-12-31", "source_url": null, "tender_url": null, "unit": "cartucho negro", "raw_unit": "cartucho", "divisor": 1, "reference": null, "observed": null, "estimate": 680000.0, "low": 544000.0, "high": 716198.0, "method": "Mediana histórica", "reason": "Mediana de 5 compras públicas comparables de 4 compradores en los 365 días anteriores al 31/12/2025. Los límites son los percentiles 10 y 90 de precios observados. Se enlazan las tres adjudicaciones comparables de publicación más reciente en la DNCP.", "peers": [{"title": "Tóner para impresora HP 85A original y/o genuino de la marca del equipo - negro", "buyer": "Instituto Nacional de Desarrollo Rural y de la Tierra (INDERT)", "date": "2025-08-12", "price": 730330.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1ef4b596-f671-6704-9292-21602e79b796-1755001424"}, {"title": "Tóner para impresora negro (original) CE285A", "buyer": "Municipalidad de Presidente Franco", "date": "2025-08-12", "price": 695000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f0371c2-d7ec-65ee-8e55-4b8859ab562e-1754989746"}, {"title": "Cartucho de Tóner para Impresora marca HP LaserJet P1102w Color negro (genuino) Cartucho Hp 85A.", "buyer": "Universidad Nacional del Este (UNE)", "date": "2025-06-11", "price": 680000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f0032f4-5569-6578-90e1-1f8a7cd3dabe-1749646371"}]}, {"id": "catalog-2024-12-31-papel-resma", "kind": "catalog", "family": "Papel A4", "title": "Papel blanco A4 de 75 g/m², resma de 500 hojas", "buyer": null, "date": "2024-12-31", "source_url": null, "tender_url": null, "unit": "500 hojas A4", "raw_unit": "resma de 500 hojas", "divisor": 1.0, "reference": null, "observed": null, "estimate": 26500.0, "low": 19080.0, "high": 35200.0, "method": "Mediana histórica", "reason": "Mediana de 9 compras públicas comparables de 8 compradores en los 365 días anteriores al 31/12/2024. Los límites son los percentiles 10 y 90 de precios observados. Se enlazan las tres adjudicaciones comparables de publicación más reciente en la DNCP.", "peers": [{"title": "Papel tamano A4", "buyer": "Ministerio de Salud Pública y Bienestar Social (MSPBS)", "date": "2024-06-20", "price": 26500.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/358954-adquisicion-papeles-varios-dependencias-digesa-criterios-sustentables-1-1718874020.651511"}, {"title": "Papel tamaño A4", "buyer": "Universidad Nacional de Asunción (UNA)", "date": "2024-05-22", "price": 21955.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/358404-adquisicion-utiles-papelerias-oficina-criterios-sustentabilidad-1-1716370662.184578"}, {"title": "Papel ultra blanco alcalino, tamaño A4 (210mm x 297mm), en resmas de 500 unidades, con gramaje de 75g/m2.", "buyer": "Municipalidad de Hernandarias", "date": "2024-04-15", "price": 35000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/438573-adquisicion-productos-papel-carton-criterio-sustentabilidad-ad-referendum-2024-1-1713167086.952404"}]}, {"id": "catalog-2024-12-31-agua-botella", "kind": "catalog", "family": "Agua envasada", "title": "Agua mineral sin gas en botella de 500 mL", "buyer": null, "date": "2024-12-31", "source_url": null, "tender_url": null, "unit": "litro", "raw_unit": "botella de 500 mL", "divisor": 0.5, "reference": null, "observed": null, "estimate": 3262.0, "low": 2562.8, "high": 26600.0, "method": "Mediana histórica", "reason": "Mediana de 8 compras públicas comparables de 7 compradores en los 365 días anteriores al 31/12/2024. Los límites son los percentiles 10 y 90 de precios observados. Se enlazan las tres adjudicaciones comparables de publicación más reciente en la DNCP.", "peers": [{"title": "Agua mineral sin gas, en botella de 500 ml.", "buyer": "Municipalidad de Hernandarias", "date": "2024-10-10", "price": 28000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1ef490aa-cd7f-64c4-bd7e-05fed134dfba-1728575543"}, {"title": "Agua mineral sin gas, en botella de 500 ml.", "buyer": "Presidencia de la República", "date": "2024-09-18", "price": 2760.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1eef7656-2d38-6024-85d2-e1e78d26690b-1726678956"}, {"title": "Agua mineral sin gas, en botella de 500 ml.", "buyer": "Municipalidad de Presidente Franco", "date": "2024-08-13", "price": 26000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1eeafaf5-f553-6d00-a024-391b9cbef980-1723537441"}]}, {"id": "catalog-2024-12-31-agua-paquete", "kind": "catalog", "family": "Agua envasada", "title": "Agua mineral sin gas en botella de 500 mL, paquete de 12 botellas", "buyer": null, "date": "2024-12-31", "source_url": null, "tender_url": null, "unit": "litro", "raw_unit": "paquete de 12 botellas de 500 mL", "divisor": 6.0, "reference": null, "observed": null, "estimate": 3262.0, "low": 2562.8, "high": 26600.0, "method": "Mediana histórica", "reason": "Mediana de 8 compras públicas comparables de 7 compradores en los 365 días anteriores al 31/12/2024. Los límites son los percentiles 10 y 90 de precios observados. Se enlazan las tres adjudicaciones comparables de publicación más reciente en la DNCP.", "peers": [{"title": "Agua mineral sin gas, en botella de 500 ml.", "buyer": "Municipalidad de Hernandarias", "date": "2024-10-10", "price": 28000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1ef490aa-cd7f-64c4-bd7e-05fed134dfba-1728575543"}, {"title": "Agua mineral sin gas, en botella de 500 ml.", "buyer": "Presidencia de la República", "date": "2024-09-18", "price": 2760.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1eef7656-2d38-6024-85d2-e1e78d26690b-1726678956"}, {"title": "Agua mineral sin gas, en botella de 500 ml.", "buyer": "Municipalidad de Presidente Franco", "date": "2024-08-13", "price": 26000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1eeafaf5-f553-6d00-a024-391b9cbef980-1723537441"}]}, {"id": "catalog-2024-12-31-toner-ce285a", "kind": "catalog", "family": "Tóner negro", "title": "Cartucho de tóner original HP CE285A, negro", "buyer": null, "date": "2024-12-31", "source_url": null, "tender_url": null, "unit": "cartucho negro", "raw_unit": "cartucho", "divisor": 1, "reference": null, "observed": null, "estimate": 550000.0, "low": 481000.0, "high": 664200.0, "method": "Mediana histórica", "reason": "Mediana de 5 compras públicas comparables de 4 compradores en los 365 días anteriores al 31/12/2024. Los límites son los percentiles 10 y 90 de precios observados. Se enlazan las tres adjudicaciones comparables de publicación más reciente en la DNCP.", "peers": [{"title": "Tóner impresora HP LASERJET P1102W 85A.", "buyer": "Corte Suprema de Justicia (CSJ)", "date": "2024-09-20", "price": 600000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1ef28119-b2a6-6ad2-92a7-a5dd641d2410-1726828680"}, {"title": "Tóner para Impresora marca HP LaserJet P1102w Color negro (genuino) Cartucho  N° 85A.", "buyer": "Universidad Nacional del Este (UNE)", "date": "2024-08-19", "price": 707000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1eef8c9f-30b3-6a3c-9b6c-c7ce3fef524d-1724075185"}, {"title": "Toner para impresora negro (original). Toner negro HP 85A (CE285A) negro para impresora HP Laserjet P1102w. Original de la marca del equipo", "buyer": "Universidad Nacional de Asunción (UNA)", "date": "2024-05-24", "price": 449000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/358344-adquisicion-tintas-cintas-toners-impresoras-fotocopiadoras-1-1716546082.559996"}]}, {"id": "ocds-03ad3f-470584-1/1f05833d-f9e6-679c-b613-bd153ade0d72/1f03a604-439d-608e-8562-213eab762ef2", "family": "Agua envasada", "title": "Agua 500 ml s/ gás", "buyer": "Municipalidad de Naranjal", "date": "2025-06-09", "source_url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f025db4-5df7-6450-91d5-f112c88b3def-1757947078", "tender_url": "https://www.contrataciones.gov.py/documentos/download/pliego/1f025db4-5df7-6450-91d5-f112c88b3def/1/json", "unit": "litro", "raw_unit": "unidad de compra publicada", "divisor": 0.5, "reference": null, "observed": 2800.0, "estimate": 3400.0, "low": 2844.0, "high": 28000.0, "method": "Mediana histórica", "reason": "El rango muestra los percentiles 10 y 90 de los precios comparables publicados. El piloto todavía no supera la auditoría de normalización exigida para publicar el modelo.", "peers": [{"title": "Agua mineral sin gas, en botella de 500 ml. con tapa rosca sellada. Con fecha de vencimiento como mínimo de 30 días desde el momento de la entrega.", "buyer": "Honorable Cámara de Senadores", "date": "2025-05-08", "price": 2900.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/439332-provision-agua-mineral-honorable-camara-senadores-1-1746706027.757"}, {"title": "Agua mineral sin gas, en botella de 500 ml.", "buyer": "Municipalidad de Hernandarias", "date": "2025-04-24", "price": 28000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1efeb00f-1491-6a8c-9147-eb188d7728c8-1745490713"}, {"title": "Agua mineral sin gas, en botella de 500 ml.", "buyer": "Presidencia de la República", "date": "2025-03-31", "price": 2960.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1efa2717-af4b-618e-bd29-4f23db9a99bc-1743438612"}]}, {"id": "ocds-03ad3f-449338-1/1efa8561-602f-61ce-b851-5d2ffbe39e69/1ef50e02-23f8-6006-9c08-c9a53fe4b8b9", "family": "Tóner negro", "title": "Tóner para impresora HP 85A original y/o genuino de la marca del equipo - negro", "buyer": "Instituto Nacional de Desarrollo Rural y de la Tierra (INDERT)", "date": "2024-09-26", "source_url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1ef4b596-f671-6704-9292-21602e79b796-1755001424", "tender_url": "https://www.contrataciones.gov.py/documentos/download/pliego/1ef4b596-f671-6704-9292-21602e79b796/1/json", "unit": "cartucho negro", "raw_unit": "unidad de compra publicada", "divisor": 1, "reference": null, "observed": 730330.0, "estimate": 575000.0, "low": 489000.0, "high": 733500.0, "method": "Mediana histórica", "reason": "El rango muestra los percentiles 10 y 90 de los precios comparables publicados. El piloto todavía no supera la auditoría de normalización exigida para publicar el modelo.", "peers": [{"title": "Tóner impresora HP LASERJET P1102W 85A.", "buyer": "Corte Suprema de Justicia (CSJ)", "date": "2024-09-20", "price": 600000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1ef28119-b2a6-6ad2-92a7-a5dd641d2410-1726828680"}, {"title": "Tóner para Impresora marca HP LaserJet P1102w Color negro (genuino) Cartucho  N° 85A.", "buyer": "Universidad Nacional del Este (UNE)", "date": "2024-08-19", "price": 707000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1eef8c9f-30b3-6a3c-9b6c-c7ce3fef524d-1724075185"}, {"title": "Toner para impresora negro (original). Toner negro HP 85A (CE285A) negro para impresora HP Laserjet P1102w. Original de la marca del equipo", "buyer": "Universidad Nacional de Asunción (UNA)", "date": "2024-05-24", "price": 449000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/358344-adquisicion-tintas-cintas-toners-impresoras-fotocopiadoras-1-1716546082.559996"}]}, {"id": "ocds-03ad3f-463961-1/1f0220ea-ac4e-69b6-bea8-2158f1af626e/1efff588-7488-6b1a-a3f3-f9ae307d31c0", "family": "Tóner negro", "title": "Tóner para impresora negro original 85A para HP 1102", "buyer": "Universidad Nacional de Asunción (UNA)", "date": "2025-03-24", "source_url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1efff540-49d4-6b0a-81fa-25531579977e-1747066260", "tender_url": "https://www.contrataciones.gov.py/documentos/download/pliego/1efff540-49d4-6b0a-81fa-25531579977e/1/json", "unit": "cartucho negro", "raw_unit": "unidad de compra publicada", "divisor": 1, "reference": null, "observed": 540000.0, "estimate": null, "low": null, "high": null, "method": "Sin referencia", "reason": "Se requieren 5 procesos comparables de 2 compradores en los últimos 365 días.", "peers": [{"title": "Tóner impresora HP LASERJET P1102W 85A.", "buyer": "Corte Suprema de Justicia (CSJ)", "date": "2024-09-20", "price": 600000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1ef28119-b2a6-6ad2-92a7-a5dd641d2410-1726828680"}, {"title": "Tóner para Impresora marca HP LaserJet P1102w Color negro (genuino) Cartucho  N° 85A.", "buyer": "Universidad Nacional del Este (UNE)", "date": "2024-08-19", "price": 707000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1eef8c9f-30b3-6a3c-9b6c-c7ce3fef524d-1724075185"}, {"title": "Toner para impresora negro (original). Toner negro HP 85A (CE285A) negro para impresora HP Laserjet P1102w. Original de la marca del equipo", "buyer": "Universidad Nacional de Asunción (UNA)", "date": "2024-05-24", "price": 449000.0, "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/358344-adquisicion-tintas-cintas-toners-impresoras-fotocopiadoras-1-1716546082.559996"}]}, {"id": "ocds-03ad3f-463338-1/1f078ff1-9bb6-60ce-bc6a-4312b17fdf8a/1f06baaa-6c98-6fca-ad30-673197747f53", "family": "Papel A4", "title": "Resmas tamaño A4", "buyer": "Municipalidad de Gral. Elizardo Aquino", "date": "2025-07-31", "source_url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f062790-ace1-67ec-99b1-8db43565ad46-1763652149", "tender_url": "https://www.contrataciones.gov.py/documentos/download/pliego/1f062790-ace1-67ec-99b1-8db43565ad46/1/json", "unit": "", "raw_unit": "unidad de compra publicada", "divisor": null, "reference": null, "observed": null, "estimate": null, "low": null, "high": null, "method": "Sin referencia", "reason": "Falta un gramaje único y verificable para el papel A4.", "peers": []}, {"id": "ocds-03ad3f-469693-1/1f0af49f-2aaf-637e-82b9-b5a7bf4472d9/1f099562-f51c-6f96-89ee-ab1458a61fbb", "family": "Agua envasada", "title": "Bidones de Agua Mineral de 20 litros", "buyer": "Ministerio de Educación y Ciencias (MEC)", "date": "2025-10-04", "source_url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f09953d-26e1-682c-b848-c76361b219ee-1763647435", "tender_url": "https://www.contrataciones.gov.py/documentos/download/pliego/1f09953d-26e1-682c-b848-c76361b219ee/1/json", "unit": "", "raw_unit": "unidad de compra publicada", "divisor": null, "reference": null, "observed": null, "estimate": null, "low": null, "high": null, "method": "Sin referencia", "reason": "Falta confirmar si el agua es con gas o sin gas.", "peers": []}, {"id": "ocds-03ad3f-469091-1/1f0b5997-ac8c-6970-8acc-2fb30705ad44/1f09a20e-e257-6d4e-953b-ffb48dc0e2aa", "family": "Tóner negro", "title": "TONER COMPATIBLE PARA IMPRESORA HP LASERJET PRO M102W", "buyer": "Universidad Nacional de Pilar (UNP)", "date": "2025-10-10", "source_url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f099572-5756-6130-b0e5-07535674c196-1765368969", "tender_url": "https://www.contrataciones.gov.py/documentos/download/pliego/1f099572-5756-6130-b0e5-07535674c196/1/json", "unit": "", "raw_unit": "unidad de compra publicada", "divisor": null, "reference": null, "observed": null, "estimate": null, "low": null, "high": null, "method": "Sin referencia", "reason": "Falta un código único del cartucho y su variante.", "peers": []}], "metrics": {"status": "Mediana histórica como referencia", "experiment": "El modelo experimental de árboles aprendió cuantiles de precio a partir de la ficha del producto, la fecha y las compras anteriores. Se entrenó con 137 líneas de 89 procesos y estimó 9 de 24 precios en la primera ventana de prueba sobre fichas de adjudicación. Esta prueba se mide por separado de las convocatorias.", "served": 3, "total": 420, "detail": "La cobertura cuenta las líneas de convocatoria con suficiente evidencia. El error logarítmico se compara en las líneas que ambos métodos pudieron estimar. Un guion indica que no hubo suficientes casos. Quedaron pendientes estos criterios del piloto: normalización validada, cobertura mínima del 50 %, mejora mínima del 10 % en ambas ventanas, suficientes compras independientes.", "windows": [{"label": "2024-07 – 2024-12", "n": 0, "eligible": 179, "trailing_served": 2, "model_error": null, "baseline_error": null, "gain": null}, {"label": "2025-01 – 2025-12", "n": 0, "eligible": 241, "trailing_served": 1, "model_error": null, "baseline_error": null, "gain": null}]}}</script>
+<script>
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+const moneyFormat = new Intl.NumberFormat("es-PY", {
+  maximumFractionDigits: 2,
+});
+const numberFormat = new Intl.NumberFormat("es-PY", {
+  maximumFractionDigits: 3,
+});
+const percentFormat = new Intl.NumberFormat("es-PY", {
+  style: "percent",
+  maximumFractionDigits: 1,
+});
+const money = (value) =>
+  Number.isFinite(value) ? `₲ ${moneyFormat.format(value)}` : "No disponible";
+const validPrice = (value) => Number.isFinite(value) && value > 0;
+const unit = (item) => item.unit || "unidad normalizada";
+const dateText = (value) => {
+  if (!value) return "Fecha no disponible";
+  const match = String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return match ? `${match[3]}/${match[2]}/${match[1]}` : String(value);
+};
+const text = (tag, content, className) => {
+  const node = document.createElement(tag);
+  if (content !== null && content !== undefined) node.textContent = content;
+  if (className) node.className = className;
+  return node;
+};
+const safeLink = (node, url) => {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:")
+      throw new Error("Invalid URL");
+    node.href = parsed.href;
+    node.hidden = false;
+  } catch {
+    node.removeAttribute("href");
+    node.hidden = true;
+  }
+};
+let data;
+let current;
+
+function resetResult() {
+  $("result").replaceChildren();
+  const empty = text("div", null, "empty-state");
+  const icon = text("div", null, "empty-icon");
+  icon.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 3; i++) icon.append(text("span"));
+  icon.append(text("i"));
+  empty.append(
+    icon,
+    text(
+      "p",
+      "Ingresá una oferta para llevarla a la misma unidad que los antecedentes y compararla.",
+    ),
+  );
+  $("result").append(empty);
+}
+
+function selectCase() {
+  current = data.cases.find(
+    (item) => String(item.id) === $("case-select").value,
+  );
+  if (!current) return;
+  $("case-title").textContent = current.title || "Caso sin título";
+  $("case-buyer").textContent = current.kind === "catalog" ? "Consulta de precios publicados" : (current.buyer || "Comprador no disponible");
+  $("case-date").textContent = dateText(current.date);
+  safeLink($("case-link"), current.tender_url);
+  $("method-tag").textContent = current.method || "SIN REFERENCIA";
+  $("quote-hint").textContent =
+    `Monto en guaraníes por ${current.raw_unit || "presentación original"}.`;
+  const divisor = current.divisor;
+  $("unit-note").textContent = validPrice(divisor)
+    ? `Se divide por ${numberFormat.format(divisor)} para expresar la oferta por ${unit(current)}.`
+    : `No hay una conversión disponible para expresar esta presentación por ${unit(current)}.`;
+  $("published-reference").textContent = validPrice(current.reference)
+    ? `Precio referencial publicado: ${money(current.reference)} por ${current.raw_unit || "presentación original"}. Se cargó como ejemplo; podés reemplazarlo.`
+    : "Precio referencial publicado no disponible. Ingresá una oferta para compararla.";
+  $("quote").value = validPrice(current.reference)
+    ? String(current.reference)
+    : "";
+  $("quote").removeAttribute("aria-invalid");
+  $("quote-error").textContent = "";
+  $("outcome-content").replaceChildren();
+  const outcome = text("p");
+  if (validPrice(current.observed)) {
+    outcome.append(
+      "Precio adjudicado: ",
+      text("strong", `${money(current.observed)} por ${unit(current)}`),
+      ".",
+    );
+  } else
+    outcome.textContent =
+      "El precio adjudicado normalizado no está disponible para este caso.";
+  $("outcome-content").append(outcome);
+  if (current.source_url) {
+    const link = text("a", "Consultar la adjudicación en la DNCP ↗");
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    safeLink(link, current.source_url);
+    $("outcome-content").append(link);
+  }
+  const outcomePanel = document.querySelector(".outcome");
+  outcomePanel.open = false;
+  outcomePanel.hidden = current.kind === "catalog";
+  if (current.kind === "catalog") {
+    $("published-reference").textContent = "Ingresá el precio de tu proveedor para esta presentación.";
+  }
+  renderPeers(current.peers || []);
+  if (validPrice(current.reference)) renderResult(current.reference);
+  else if (!validPrice(current.divisor)) {
+    $("result").replaceChildren();
+    const summary = text("div", null, "result-summary");
+    summary.append(
+      text("div", "COMPARACIÓN NO DISPONIBLE", "result-kicker"),
+      text("p", "No se puede normalizar una oferta.", "result-message"),
+      text(
+        "p",
+        current.reason ||
+          "Falta la cantidad de unidades base en la presentación original. Revisá la fuente antes de comparar.",
+        "result-explanation",
+      ),
+    );
+    $("result").append(summary);
+  } else if (validPrice(current.estimate)) {
+    const summary = text("div", null, "result-summary");
+    summary.append(
+      text("div", "MEDIANA DE PRECIOS ANTERIORES", "result-kicker"),
+      text("div", money(current.estimate), "result-value"),
+      text("p", `Por ${unit(current)} al ${dateText(current.date)}.`, "result-message"),
+      text("p", current.reason, "result-explanation"),
+    );
+    $("result").replaceChildren(summary);
+  } else resetResult();
+}
+
+function renderPeers(peers) {
+  const list = $("peers");
+  list.replaceChildren();
+  $("peer-count").textContent =
+    `${peers.length} ${peers.length === 1 ? "ANTECEDENTE" : "ANTECEDENTES"}`;
+  if (!peers.length) {
+    list.append(
+      text(
+        "p",
+        "No hay antecedentes disponibles para mostrar en este caso.",
+        "no-peers",
+      ),
+    );
+    return;
+  }
+  peers.forEach((peer, index) => {
+    const row = text("div", null, "peer");
+    const content = text("div");
+    const link = text("a", `${peer.title || "Adjudicación anterior"} ↗`);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    safeLink(link, peer.url);
+    if (link.hidden)
+      content.append(text("strong", peer.title || "Adjudicación anterior"));
+    else content.append(link);
+    content.append(
+      text(
+        "p",
+        `${peer.buyer || "Comprador no disponible"} · ${dateText(peer.date)}`,
+      ),
+    );
+    const price = text("div", money(peer.price), "peer-price");
+    price.append(text("small", `por ${unit(current)}`));
+    row.append(
+      text("span", String(index + 1).padStart(2, "0"), "peer-number"),
+      content,
+      price,
+    );
+    list.append(row);
+  });
+}
+
+function renderResult(offer) {
+  const result = $("result");
+  result.replaceChildren();
+  const summary = text("div", null, "result-summary");
+  if (!validPrice(current.divisor)) {
+    summary.append(
+      text("div", "COMPARACIÓN NO DISPONIBLE", "result-kicker"),
+      text("p", "No se puede normalizar esta oferta.", "result-message"),
+      text(
+        "p",
+        current.reason ||
+          "Falta la cantidad de unidades base en la presentación original. Revisá la fuente antes de comparar.",
+        "result-explanation",
+      ),
+    );
+    result.append(summary);
+    return;
+  }
+  const normalized = offer / current.divisor;
+  const value = text("div", money(normalized), "result-value");
+  value.append(text("small", ` / ${unit(current)}`));
+  summary.append(text("div", "OFERTA NORMALIZADA", "result-kicker"), value);
+  const low = current.low,
+    high = current.high,
+    estimate = current.estimate;
+  const hasRange = validPrice(low) && validPrice(high) && high >= low;
+  if (hasRange) {
+    const reading =
+      normalized < low
+        ? "Por debajo del rango histórico"
+        : normalized > high
+          ? "Por encima del rango histórico"
+          : "Dentro del rango histórico";
+    summary.append(text("p", reading, "result-message"));
+    summary.append(
+      text(
+        "p",
+        `Rango de referencia: ${money(low)} a ${money(high)} por ${unit(current)}.`,
+        "result-explanation",
+      ),
+    );
+    const max = Math.max(high, normalized) * 1.1;
+    const track = text("div", null, "range-track");
+    track.setAttribute("aria-hidden", "true");
+    const band = text("span", null, "range-band");
+    band.style.left = `${(low / max) * 100}%`;
+    band.style.width = `${((high - low) / max) * 100}%`;
+    const marker = text("span", null, "range-marker");
+    marker.style.left = `${(normalized / max) * 100}%`;
+    track.append(band, marker);
+    const labels = text("div", null, "range-labels");
+    labels.append(
+      text("span", `Rango: ${money(low)} – ${money(high)}`),
+      text("span", "│ Tu oferta"),
+    );
+    summary.append(track, labels);
+  } else if (validPrice(estimate)) {
+    const diff = normalized / estimate - 1;
+    const reading =
+      Math.abs(diff) < 0.0001
+        ? "Igual a la referencia"
+        : `${percentFormat.format(Math.abs(diff))} ${diff > 0 ? "por encima" : "por debajo"} de la referencia`;
+    summary.append(
+      text("p", reading, "result-message"),
+      text(
+        "p",
+        "La comparación usa la referencia puntual disponible.",
+        "result-explanation",
+      ),
+    );
+  } else {
+    summary.append(
+      text("p", "Sin referencia comparable", "result-message"),
+      text(
+        "p",
+        current.reason ||
+          "No hay evidencia suficiente para calcular una referencia para este caso.",
+        "result-explanation",
+      ),
+    );
+  }
+  if (validPrice(estimate)) {
+    const ref = text("div", null, "reference-line");
+    ref.append(
+      text("span", current.method || "Referencia puntual"),
+      text("strong", `${money(estimate)} / ${unit(current)}`),
+    );
+    summary.append(ref);
+  }
+  if (current.reason && (hasRange || validPrice(estimate)))
+    summary.append(text("p", current.reason, "result-explanation"));
+  result.append(summary);
+}
+
+function renderMetrics(metrics) {
+  if (!metrics) {
+    $("metrics-detail").textContent =
+      "No hay resultados de evaluación disponibles.";
+    return;
+  }
+  $("metrics-detail").textContent =
+    metrics.detail || "Resultados de evaluación histórica disponibles.";
+  $("experiment-detail").textContent = metrics.experiment || "";
+  const status = text("div", null, "quality-status");
+  status.textContent = [
+    metrics.status,
+    Number.isFinite(metrics.served) && Number.isFinite(metrics.total)
+      ? `${metrics.served} de ${metrics.total} casos con referencia`
+      : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  $("metrics-status").replaceChildren(status);
+  const tbody = $("metrics-windows");
+  tbody.replaceChildren();
+  const windows = Array.isArray(metrics.windows) ? metrics.windows : [];
+  if (!windows.length) {
+    const row = document.createElement("tr");
+    const cell = text("td", "Sin resultados por ventana disponibles.");
+    cell.colSpan = 6;
+    row.append(cell);
+    tbody.append(row);
+  }
+  windows.forEach((window) => {
+    const row = document.createElement("tr");
+    const values = [
+      window.label || "—",
+      Number.isFinite(window.eligible) ? `${window.trailing_served} / ${window.eligible}` : "—",
+      Number.isFinite(window.n) ? String(window.n) : "—",
+      Number.isFinite(window.model_error)
+        ? numberFormat.format(window.model_error)
+        : "—",
+      Number.isFinite(window.baseline_error)
+        ? numberFormat.format(window.baseline_error)
+        : "—",
+      Number.isFinite(window.gain) ? percentFormat.format(window.gain) : "—",
+    ];
+    values.forEach((value) => row.append(text("td", value)));
+    tbody.append(row);
+  });
+}
+
+$("quote-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const value = $("quote").valueAsNumber;
+  if (!validPrice(value)) {
+    $("quote-error").textContent = "Ingresá un monto mayor que cero.";
+    $("quote").setAttribute("aria-invalid", "true");
+    $("quote").focus();
+    return;
+  }
+  $("quote-error").textContent = "";
+  $("quote").removeAttribute("aria-invalid");
+  renderResult(value);
+});
+$("quote").addEventListener("input", () => {
+  $("quote-error").textContent = "";
+  $("quote").removeAttribute("aria-invalid");
+});
+$("case-select").addEventListener("change", selectCase);
+
+async function loadReport() {
+  const embedded = document.getElementById("report-data");
+  if (embedded) return JSON.parse(embedded.textContent);
+  const response = await fetch("data.json");
+  if (!response.ok) throw new Error("Data unavailable");
+  return response.json();
+}
+
+loadReport()
+  .then((loaded) => {
+    if (!Array.isArray(loaded.cases) || !loaded.cases.length)
+      throw new Error("No cases");
+    data = loaded;
+    $("as-of").textContent = loaded.as_of
+      ? `DATOS AL ${dateText(loaded.as_of)}`
+      : "DATOS HISTÓRICOS";
+    const groups = [
+      ["Cotizar un producto", loaded.cases.filter((item) => item.kind === "catalog")],
+      ["Reproducir una compra histórica", loaded.cases.filter((item) => item.kind !== "catalog")],
+    ];
+    for (const [label, cases] of groups) {
+      if (!cases.length) continue;
+      const group = document.createElement("optgroup");
+      group.label = label;
+      for (const item of cases) {
+        const option = text("option", `${item.family} · ${item.title || item.id} · ${dateText(item.date)}`);
+        option.value = String(item.id);
+        group.append(option);
+      }
+      $("case-select").append(group);
+    }
+    renderMetrics(loaded.metrics);
+    selectCase();
+    $("workbench").hidden = false;
+  })
+  .catch(() => {
+    $("as-of").textContent = "DATOS NO DISPONIBLES";
+    $("load-error").hidden = false;
+    $("metrics-detail").textContent =
+      "No se pudieron cargar los resultados de evaluación.";
+  });
+</script>
+</body>
+</html>

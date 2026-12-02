@@ -1,0 +1,19 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Parametros
+
+queryGroup Origenes
+
+ref table Casos
+ref table Antecedentes
+ref table MetricasValidacion
+ref table OfertaIngresada
+ref table SerieComparacion
+ref table _Medidas

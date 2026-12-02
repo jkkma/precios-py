@@ -1,0 +1,33 @@
+/// Eje desconectado para comparar cotización, rango y adjudicado; las series sin datos desaparecen automáticamente.
+table SerieComparacion
+
+	/// Concepto mostrado en el gráfico comparativo.
+	column Concepto
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Concepto]
+		sortByColumn: Orden
+
+	/// Orden de presentación de cada concepto en el gráfico.
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Orden]
+
+	partition SerieComparacion = calculated
+		mode: import
+		source = ```
+			DATATABLE(
+				"Concepto", STRING,
+				"Orden", INTEGER,
+				{
+					{ "Cotización evaluada", 1 },
+					{ "Límite inferior", 2 },
+					{ "Estimación central", 3 },
+					{ "Límite superior", 4 },
+					{ "Adjudicado histórico", 5 }
+				}
+			)
+			```

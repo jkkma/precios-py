@@ -1,0 +1,15 @@
+/// Parámetro numérico desconectado para ingresar una oferta bruta en guaraníes por presentación (₲ 0 a ₲ 10.000.000, paso ₲ 100; 0 usa Casos[referencia_pyg]).
+table OfertaIngresada
+
+	/// Monto bruto ofertado en guaraníes por presentación original (0 = usar referencia pública publicada; rango 0 a 10.000.000 en pasos de 100).
+	column OfertaPYG
+		dataType: int64
+		formatString: ₲ #,##0
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata = {"version":0}
+
+	partition OfertaIngresada = calculated
+		mode: import
+		source = GENERATESERIES( 0, 10000000, 100 )

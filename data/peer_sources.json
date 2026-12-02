@@ -1,0 +1,48 @@
+{
+  "role": "retrieval_only",
+  "codes": {
+    "14111507-002": "papel",
+    "50202310-9997": "agua",
+    "50202310-9990": "agua",
+    "44103103-001": "toner"
+  },
+  "unique_rows": 6194,
+  "archives": [
+    {
+      "archive_year": 2021,
+      "url": "https://www.contrataciones.gov.py/images/opendata-v3/final/ocds/2021/awa-masivo.zip",
+      "bytes": 21173163,
+      "sha256": "01a00590005013862d493eebbc658f88aaf3c0b860cd92d1d7a67a61ea3d0b11",
+      "matching_rows": 1033
+    },
+    {
+      "archive_year": 2022,
+      "url": "https://www.contrataciones.gov.py/images/opendata-v3/final/ocds/2022/awa-masivo.zip",
+      "bytes": 82260660,
+      "sha256": "a98482cf073e209f6e5d4bf1e31315ba199541cbfca25e003caea56b76bbf661",
+      "matching_rows": 1369
+    },
+    {
+      "archive_year": 2023,
+      "url": "https://www.contrataciones.gov.py/images/opendata-v3/final/ocds/2023/awa-masivo.zip",
+      "bytes": 49406687,
+      "sha256": "575cc44e46b3df7c3bc3e86aceb25ddc241eb4be7902b89456ca2c3457b048f9",
+      "matching_rows": 1361
+    },
+    {
+      "archive_year": 2024,
+      "url": "https://www.contrataciones.gov.py/images/opendata-v3/final/ocds/2024/awa-masivo.zip",
+      "bytes": 76448643,
+      "sha256": "b68b0da1ff6a27b56acb3d485914608ca6d8ccd315b7cedb2aa84d599a5a8990",
+      "matching_rows": 1481
+    },
+    {
+      "archive_year": 2025,
+      "url": "https://www.contrataciones.gov.py/images/opendata-v3/final/ocds/2025/awa-masivo.zip",
+      "bytes": 75041824,
+      "sha256": "dadc12e0339c034e5dfe92c0e40c6277bd80938505bf450a857cf32f7aa75940",
+      "matching_rows": 950
+    }
+  ],
+  "version_policy": "Earliest observed active snapshot for each OCID/award/item. Eligibility starts at that version's compiledRelease/date. Later revisions are outside this series."
+}

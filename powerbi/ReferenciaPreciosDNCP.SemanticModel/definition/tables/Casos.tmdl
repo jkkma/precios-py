@@ -1,0 +1,302 @@
+/// Casos históricos de compras públicas de la DNCP alimentados desde data/powerbi.csv.
+table Casos
+
+	/// Identificador único de la línea evaluada.
+	column id
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: id
+
+	/// Familia de producto dentro del piloto (Papel A4, Agua envasada, Tóner negro, Diésel).
+	column familia
+		dataType: string
+		summarizeBy: none
+		sourceColumn: familia
+
+	/// Descripción pública inicial del ítem en la convocatoria.
+	column descripcion
+		dataType: string
+		summarizeBy: none
+		sourceColumn: descripcion
+
+	/// Organismo o entidad del Estado convocante.
+	column comprador
+		dataType: string
+		summarizeBy: none
+		sourceColumn: comprador
+
+	/// Fecha de publicación inicial del llamado.
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: fecha
+
+	/// Unidad base normalizada para la comparación.
+	column unidad
+		dataType: string
+		summarizeBy: none
+		sourceColumn: unidad
+
+	/// Presentación o unidad de compra publicada originalmente.
+	column presentacion
+		dataType: string
+		summarizeBy: none
+		sourceColumn: presentacion
+
+	/// Cantidad de unidades base contenidas en la presentación original.
+	column divisor
+		dataType: double
+		formatString: #,##0.###
+		summarizeBy: none
+		sourceColumn: divisor
+
+	/// Precio referencial original publicado por presentación en guaraníes.
+	column referencia_pyg
+		dataType: double
+		formatString: ₲ #,##0
+		summarizeBy: none
+		sourceColumn: referencia_pyg
+
+	/// Precio adjudicado histórico normalizado por unidad base.
+	column adjudicado_unitario_pyg
+		dataType: double
+		formatString: ₲ #,##0
+		summarizeBy: none
+		sourceColumn: adjudicado_unitario_pyg
+
+	/// Estimación puntual normalizada (vacía si el caso se abstiene).
+	column estimacion_unitaria_pyg
+		dataType: double
+		formatString: ₲ #,##0
+		summarizeBy: none
+		sourceColumn: estimacion_unitaria_pyg
+
+	/// Límite inferior del rango comparable normalizado (vacío si no hay rango).
+	column inferior_pyg
+		dataType: double
+		formatString: ₲ #,##0
+		summarizeBy: none
+		sourceColumn: inferior_pyg
+
+	/// Límite superior del rango comparable normalizado (vacío si no hay rango).
+	column superior_pyg
+		dataType: double
+		formatString: ₲ #,##0
+		summarizeBy: none
+		sourceColumn: superior_pyg
+
+	/// Método activo para este caso (Modelo de cuantiles, Mediana histórica o Sin referencia).
+	column metodo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: metodo
+
+	/// Explicación del método, advertencias de calidad o motivo de abstención.
+	column motivo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: motivo
+
+	/// Enlace directo a la fuente oficial del registro en la DNCP.
+	column fuente_url
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: fuente_url
+
+	/// Enlace directo al llamado o convocatoria en la DNCP.
+	column convocatoria_url
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: convocatoria_url
+
+	/// Precio unitario normalizado del primer antecedente.
+	column par1_precio
+		dataType: double
+		isHidden
+		formatString: ₲ #,##0
+		summarizeBy: none
+		sourceColumn: par1_precio
+
+	/// Comprador del primer antecedente.
+	column par1_comprador
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: par1_comprador
+
+	/// Fecha del primer antecedente.
+	column par1_fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: par1_fecha
+
+	/// Enlace DNCP del primer antecedente.
+	column par1_url
+		dataType: string
+		isHidden
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: par1_url
+
+	/// Precio unitario normalizado del segundo antecedente.
+	column par2_precio
+		dataType: double
+		isHidden
+		formatString: ₲ #,##0
+		summarizeBy: none
+		sourceColumn: par2_precio
+
+	/// Comprador del segundo antecedente.
+	column par2_comprador
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: par2_comprador
+
+	/// Fecha del segundo antecedente.
+	column par2_fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: par2_fecha
+
+	/// Enlace DNCP del segundo antecedente.
+	column par2_url
+		dataType: string
+		isHidden
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: par2_url
+
+	/// Precio unitario normalizado del tercer antecedente.
+	column par3_precio
+		dataType: double
+		isHidden
+		formatString: ₲ #,##0
+		summarizeBy: none
+		sourceColumn: par3_precio
+
+	/// Comprador del tercer antecedente.
+	column par3_comprador
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: par3_comprador
+
+	/// Fecha del tercer antecedente.
+	column par3_fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: par3_fecha
+
+	/// Enlace DNCP del tercer antecedente.
+	column par3_url
+		dataType: string
+		isHidden
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: par3_url
+
+	/// Etiqueta legible para el selector de casos (familia, descripción corta e ID).
+	column caso_etiqueta
+		dataType: string
+		summarizeBy: none
+		sourceColumn: caso_etiqueta
+
+	/// Cotización de referencia normalizada (referencia_pyg / divisor).
+	column referencia_unitaria_pyg
+		dataType: double
+		formatString: ₲ #,##0
+		summarizeBy: none
+		sourceColumn: referencia_unitaria_pyg
+
+	/// Indica si existe un divisor positivo verificable.
+	column tiene_normalizacion
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: tiene_normalizacion
+
+	/// Indica si existen límites inferior y superior válidos.
+	column tiene_rango
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: tiene_rango
+
+	/// Indica si existe una estimación puntual válida.
+	column tiene_estimacion
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: tiene_estimacion
+
+	/// Clasificación de cobertura del caso (con rango, solo puntual o abstención).
+	column estado_caso
+		dataType: string
+		summarizeBy: none
+		sourceColumn: estado_caso
+
+	partition Casos = m
+		mode: import
+		source =
+			let
+				Origen = #"OrigenCasosCSV",
+				ConEtiqueta = Table.AddColumn(
+					Origen,
+					"caso_etiqueta",
+					each
+						let
+							Desc = if [descripcion] = null then "Caso sin descripción" else Text.Trim([descripcion]),
+							Recorte = if Text.Length(Desc) > 46 then Text.Start(Desc, 46) & "…" else Desc,
+							Fam = if [familia] = null or Text.Trim([familia]) = "" then "Sin familia" else Text.Trim([familia]),
+							IdTxt = if [id] = null then "" else Text.From([id]),
+							Partes = Text.Split(IdTxt, "/"),
+							OcidCorto = Text.Replace(List.First(Partes, IdTxt), "ocds-03ad3f-", "#"),
+							Sufijo = if List.Count(Partes) > 1 then "-" & Text.End(List.Last(Partes), 6) else ""
+						in
+							Fam & " · " & Recorte & " (" & OcidCorto & Sufijo & ")",
+					type text
+				),
+				ConReferenciaUnitaria = Table.AddColumn(
+					ConEtiqueta,
+					"referencia_unitaria_pyg",
+					each if [divisor] <> null and [divisor] > 0 and [referencia_pyg] <> null and [referencia_pyg] > 0 then [referencia_pyg] / [divisor] else null,
+					type number
+				),
+				ConFlagNormalizacion = Table.AddColumn(
+					ConReferenciaUnitaria,
+					"tiene_normalizacion",
+					each [divisor] <> null and [divisor] > 0,
+					type logical
+				),
+				ConFlagRango = Table.AddColumn(
+					ConFlagNormalizacion,
+					"tiene_rango",
+					each [inferior_pyg] <> null and [superior_pyg] <> null and [inferior_pyg] > 0 and [superior_pyg] >= [inferior_pyg],
+					type logical
+				),
+				ConFlagEstimacion = Table.AddColumn(
+					ConFlagRango,
+					"tiene_estimacion",
+					each [estimacion_unitaria_pyg] <> null and [estimacion_unitaria_pyg] > 0,
+					type logical
+				),
+				ConEstadoCaso = Table.AddColumn(
+					ConFlagEstimacion,
+					"estado_caso",
+					each
+						if not [tiene_normalizacion] then "Abstención (sin unidad comparable)"
+						else if [tiene_rango] then "Con rango comparable"
+						else if [tiene_estimacion] then "Solo referencia puntual"
+						else "Abstención (sin antecedentes suficientes)",
+					type text
+				)
+			in
+				ConEstadoCaso

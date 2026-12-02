@@ -1,0 +1,711 @@
+{
+  "schema_version": 1,
+  "input_sha256": "deb6bbb8c2c185ad12d1eecc51ad21355ed1a29d82b88299afc51927ef94700a",
+  "input_rows": 1337,
+  "in_scope_families": [
+    "papel",
+    "agua",
+    "toner"
+  ],
+  "peer_history": {
+    "input_rows": 6194,
+    "usable_comparable_rows": 272,
+    "input_sha256": "d290db3a9caa12f2cc668577ca52399ec89bb4701001032b9848765e014bf727",
+    "use": "comparables_and_separate_exploratory_backtest"
+  },
+  "archive_backtest": {
+    "status": "exploratory_archive_replay",
+    "case_population": "normalized_earliest_published_award_per_procurement_and_spec",
+    "query_timestamp": "archive_publication",
+    "coverage_denominator": "normalizable_published_award_proxies_only",
+    "target": "awarded_normalized_log_unit_price",
+    "selection": "fixed_windows_and_specified_180_day_calibration; never used for deployment",
+    "feature_groups": [
+      "specification_key",
+      "family",
+      "calendar",
+      "strictly_prior_peer_aggregates"
+    ],
+    "covariate_shift": "Published award descriptions may be more specific than opening specifications.",
+    "windows": [
+      {
+        "window": "validation_1",
+        "start": "2024-07-01",
+        "end_exclusive": "2025-01-01",
+        "calibration_start": "2024-01-03",
+        "train_rows": 137,
+        "train_groups": 89,
+        "calibration_rows": 20,
+        "calibration_groups": 18,
+        "publication_cutoff": "2026-01-01",
+        "supported_spec_keys": [
+          "agua|mineral|sin_gas|botella|500ml|sin_modalidad|sin_material",
+          "papel|a4|75gsm",
+          "toner|60f4x00|original",
+          "toner|cb435a|original",
+          "toner|cb436a|original",
+          "toner|ce285a|original",
+          "toner|ce505a|original",
+          "toner|cf217a|original",
+          "toner|cf226a|original",
+          "toner|q2612a|original",
+          "toner|tk3182|original",
+          "toner|tk477|original",
+          "toner|tn750|original",
+          "toner|w1105a|original"
+        ],
+        "calibration_log_padding": 0.18580699558555303,
+        "candidate": {
+          "eligible_rows": 24,
+          "served_rows": 9,
+          "coverage": 0.375,
+          "scored_rows": 9,
+          "model_error_all_scored_rows": 0.44939624635985176,
+          "matched_rows": 3,
+          "matched_groups": 3,
+          "model_median_absolute_log_error": 2.061510620631802,
+          "baseline_median_absolute_log_error": 2.193385801029053,
+          "relative_error_improvement": 0.060124023933856074,
+          "interval_coverage": 0.8888888888888888,
+          "median_interval_width_relative_to_point": 1.7935095696965009,
+          "reference_matched_rows": 0,
+          "reference_median_absolute_log_error": null,
+          "model_error_on_reference_rows": null,
+          "baseline_error_on_reference_rows": null
+        },
+        "trailing": {
+          "eligible_rows": 24,
+          "served_rows": 3,
+          "coverage": 0.125,
+          "scored_rows": 3,
+          "model_error_all_scored_rows": 2.193385801029053,
+          "matched_rows": 3,
+          "matched_groups": 3,
+          "model_median_absolute_log_error": 2.193385801029053,
+          "baseline_median_absolute_log_error": 2.193385801029053,
+          "relative_error_improvement": 0.0,
+          "interval_coverage": 0.3333333333333333,
+          "median_interval_width_relative_to_point": 3.534344827586207,
+          "reference_matched_rows": 0,
+          "reference_median_absolute_log_error": null,
+          "model_error_on_reference_rows": null,
+          "baseline_error_on_reference_rows": null
+        }
+      },
+      {
+        "window": "validation_2",
+        "start": "2025-01-01",
+        "end_exclusive": "2026-01-01",
+        "calibration_start": "2024-07-05",
+        "train_rows": 178,
+        "train_groups": 110,
+        "calibration_rows": 11,
+        "calibration_groups": 7,
+        "publication_cutoff": "2026-01-01",
+        "supported_spec_keys": [
+          "agua|mineral|sin_gas|botella|500ml|sin_modalidad|sin_material",
+          "papel|a4|75gsm",
+          "toner|60f4x00|original",
+          "toner|cb435a|original",
+          "toner|cb436a|original",
+          "toner|ce255a|original",
+          "toner|ce285a|original",
+          "toner|ce505a|original",
+          "toner|cf217a|original",
+          "toner|cf226a|original",
+          "toner|cf280a|original",
+          "toner|cf283a|original",
+          "toner|crg046|original",
+          "toner|q2612a|original",
+          "toner|tk3182|original",
+          "toner|tk477|original",
+          "toner|tn750|original",
+          "toner|w1105a|original"
+        ],
+        "reason": "insufficient_independent_training_or_calibration",
+        "candidate": {
+          "eligible_rows": 41,
+          "served_rows": 0,
+          "coverage": 0.0,
+          "scored_rows": 0,
+          "model_error_all_scored_rows": null,
+          "matched_rows": 0,
+          "matched_groups": 0,
+          "model_median_absolute_log_error": null,
+          "baseline_median_absolute_log_error": null,
+          "relative_error_improvement": null,
+          "interval_coverage": null,
+          "median_interval_width_relative_to_point": null,
+          "reference_matched_rows": 0,
+          "reference_median_absolute_log_error": null,
+          "model_error_on_reference_rows": null,
+          "baseline_error_on_reference_rows": null
+        },
+        "trailing": {
+          "eligible_rows": 41,
+          "served_rows": 8,
+          "coverage": 0.1951219512195122,
+          "scored_rows": 8,
+          "model_error_all_scored_rows": 0.6583501518194317,
+          "matched_rows": 8,
+          "matched_groups": 8,
+          "model_median_absolute_log_error": 0.6583501518194317,
+          "baseline_median_absolute_log_error": 0.6583501518194317,
+          "relative_error_improvement": 0.0,
+          "interval_coverage": 0.625,
+          "median_interval_width_relative_to_point": 7.266779673242688,
+          "reference_matched_rows": 0,
+          "reference_median_absolute_log_error": null,
+          "model_error_on_reference_rows": null,
+          "baseline_error_on_reference_rows": null
+        }
+      }
+    ],
+    "artifact": "experimental_quantile.joblib",
+    "artifact_sha256": "564a80bf5f7cd4691f81bafab9746805484fe986f3f19c3560eb0384deb58384",
+    "fitted_windows": [
+      "validation_1"
+    ]
+  },
+  "calendar": {
+    "outcomes_before_exclusive": "2026-01-01",
+    "final_2026_used": false,
+    "validation_windows": [
+      {
+        "id": "validation_1",
+        "start": "2024-07-01",
+        "end_exclusive": "2025-01-01"
+      },
+      {
+        "id": "validation_2",
+        "start": "2025-01-01",
+        "end_exclusive": "2026-01-01"
+      }
+    ]
+  },
+  "comparison": {
+    "lookback_days": 365,
+    "min_independent_processes": 5,
+    "min_buyers": 2,
+    "displayed_peer_limit": 8,
+    "strictly_prior_publication": true
+  },
+  "model": {
+    "name": "gradient_boosted_log_price_residual_quantiles",
+    "nominal_interval_coverage": 0.8,
+    "sklearn_version": "1.7.2",
+    "artifact": null,
+    "artifact_sha256": null,
+    "fitted_windows": []
+  },
+  "audit": {
+    "reviewer": "Revisión documental por agente de IA, sin revisión humana",
+    "reviewed": 28,
+    "by_family": {
+      "papel": {
+        "accepted": 0,
+        "accepted_correct": 0,
+        "rejected": 4,
+        "rejected_correct": 4
+      },
+      "agua": {
+        "accepted": 0,
+        "accepted_correct": 0,
+        "rejected": 4,
+        "rejected_correct": 2
+      },
+      "toner": {
+        "accepted": 8,
+        "accepted_correct": 5,
+        "rejected": 4,
+        "rejected_correct": 3
+      },
+      "diesel": {
+        "accepted": 8,
+        "accepted_correct": 8,
+        "rejected": 0,
+        "rejected_correct": 0
+      }
+    },
+    "accepted_in_scope": 8,
+    "accepted_correct_in_scope": 5,
+    "accepted_precision": 0.625,
+    "errors": [
+      {
+        "id": "ocds-03ad3f-431340-1/431340-hilleg-sociedad-anonima-1/wsQJeZSLx531vdje0Vu8Gg==",
+        "family": "agua",
+        "expected_spec_key": "agua|mineral|sin_gas|bidon|20000ml|sin_modalidad|sin_material",
+        "actual_spec_key": null,
+        "expected_denominator": 20,
+        "actual_denominator": null
+      },
+      {
+        "id": "ocds-03ad3f-461389-1/1f005996-dd4c-6e5e-b319-05c4fb57fdd1/1efeb027-23c2-63ea-b389-d51cee2d761e",
+        "family": "agua",
+        "expected_spec_key": "agua|mineral|sin_gas|botella|500ml|sin_modalidad|plastico",
+        "actual_spec_key": null,
+        "expected_denominator": 6,
+        "actual_denominator": null
+      },
+      {
+        "id": "ocds-03ad3f-425801-1/425801-paraguay-insumos-com-s-a-3/0y+/3PnOGgnAxj3Qss7zFw==",
+        "family": "toner",
+        "expected_spec_key": "toner|tn-3479|original",
+        "actual_spec_key": "toner|tn3479|remanufacturado|12000pag",
+        "expected_denominator": 1,
+        "actual_denominator": 1
+      },
+      {
+        "id": "ocds-03ad3f-416219-1/416219-printec-sa-3/j608BAVV5/0scqyiz7sGTg==",
+        "family": "toner",
+        "expected_spec_key": "toner|1t02t60nl0|original",
+        "actual_spec_key": "toner|tk3182|original",
+        "expected_denominator": 1,
+        "actual_denominator": 1
+      },
+      {
+        "id": "ocds-03ad3f-389715-1/389715-lourdes-elizabeth-gimenez-bareiro-8/2bD+0E/cckrTn/Ir3NjFOw==",
+        "family": "toner",
+        "expected_spec_key": "toner|ce505a|original",
+        "actual_spec_key": null,
+        "expected_denominator": 1,
+        "actual_denominator": null
+      },
+      {
+        "id": "ocds-03ad3f-438978-1/1ef16c9c-d63b-6d4a-b1e7-bf824673f717/1eef1b60-0d52-6620-9445-0dd2a8e82d0e",
+        "family": "toner",
+        "expected_spec_key": "toner|tk-1242|original",
+        "actual_spec_key": "toner|tk1242|original",
+        "expected_denominator": 1,
+        "actual_denominator": 1
+      }
+    ],
+    "planned_review_rows": 28,
+    "exact_sample_reviewed": true
+  },
+  "gates": {
+    "normalization_95_percent": false,
+    "served_50_percent_both_windows": false,
+    "error_improvement_10_percent_both_windows": false,
+    "minimum_matched_support_both_windows": false
+  },
+  "deployment": {
+    "method": "trailing_median",
+    "candidate_deployed": false,
+    "reasons": [
+      "normalization_95_percent",
+      "served_50_percent_both_windows",
+      "error_improvement_10_percent_both_windows",
+      "minimum_matched_support_both_windows"
+    ]
+  },
+  "windows": [
+    {
+      "window": "validation_1",
+      "start": "2024-07-01",
+      "end_exclusive": "2025-01-01",
+      "calibration_start": "2024-04-02",
+      "train_rows": 4,
+      "train_groups": 4,
+      "calibration_rows": 0,
+      "calibration_groups": 0,
+      "publication_cutoff": "2026-01-01",
+      "supported_spec_keys": [
+        "agua|mineral|sin_gas|botella|500ml|sin_modalidad|sin_material"
+      ],
+      "reason": "insufficient_independent_training_or_calibration",
+      "candidate": {
+        "eligible_rows": 179,
+        "served_rows": 0,
+        "coverage": 0.0,
+        "scored_rows": 0,
+        "model_error_all_scored_rows": null,
+        "matched_rows": 0,
+        "matched_groups": 0,
+        "model_median_absolute_log_error": null,
+        "baseline_median_absolute_log_error": null,
+        "relative_error_improvement": null,
+        "interval_coverage": null,
+        "median_interval_width_relative_to_point": null,
+        "reference_matched_rows": 0,
+        "reference_median_absolute_log_error": null,
+        "model_error_on_reference_rows": null,
+        "baseline_error_on_reference_rows": null
+      },
+      "trailing": {
+        "eligible_rows": 179,
+        "served_rows": 2,
+        "coverage": 0.0111731843575419,
+        "scored_rows": 2,
+        "model_error_all_scored_rows": 0.16306891149162528,
+        "matched_rows": 2,
+        "matched_groups": 2,
+        "model_median_absolute_log_error": 0.16306891149162528,
+        "baseline_median_absolute_log_error": 0.16306891149162528,
+        "relative_error_improvement": 0.0,
+        "interval_coverage": 1.0,
+        "median_interval_width_relative_to_point": 0.4340086956521739,
+        "reference_matched_rows": 0,
+        "reference_median_absolute_log_error": null,
+        "model_error_on_reference_rows": null,
+        "baseline_error_on_reference_rows": null
+      },
+      "trailing_without_peer_history": {
+        "eligible_rows": 179,
+        "served_rows": 0,
+        "coverage": 0.0,
+        "scored_rows": 0,
+        "model_error_all_scored_rows": null,
+        "matched_rows": 0,
+        "matched_groups": 0,
+        "model_median_absolute_log_error": null,
+        "baseline_median_absolute_log_error": null,
+        "relative_error_improvement": null,
+        "interval_coverage": null,
+        "median_interval_width_relative_to_point": null,
+        "reference_matched_rows": 0,
+        "reference_median_absolute_log_error": null,
+        "model_error_on_reference_rows": null,
+        "baseline_error_on_reference_rows": null
+      },
+      "cases_with_archive_peers": 7,
+      "by_family": {
+        "papel": {
+          "candidate": {
+            "eligible_rows": 3,
+            "served_rows": 0,
+            "coverage": 0.0,
+            "scored_rows": 0,
+            "model_error_all_scored_rows": null,
+            "matched_rows": 0,
+            "matched_groups": 0,
+            "model_median_absolute_log_error": null,
+            "baseline_median_absolute_log_error": null,
+            "relative_error_improvement": null,
+            "interval_coverage": null,
+            "median_interval_width_relative_to_point": null,
+            "reference_matched_rows": 0,
+            "reference_median_absolute_log_error": null,
+            "model_error_on_reference_rows": null,
+            "baseline_error_on_reference_rows": null
+          },
+          "trailing": {
+            "eligible_rows": 3,
+            "served_rows": 0,
+            "coverage": 0.0,
+            "scored_rows": 0,
+            "model_error_all_scored_rows": null,
+            "matched_rows": 0,
+            "matched_groups": 0,
+            "model_median_absolute_log_error": null,
+            "baseline_median_absolute_log_error": null,
+            "relative_error_improvement": null,
+            "interval_coverage": null,
+            "median_interval_width_relative_to_point": null,
+            "reference_matched_rows": 0,
+            "reference_median_absolute_log_error": null,
+            "model_error_on_reference_rows": null,
+            "baseline_error_on_reference_rows": null
+          }
+        },
+        "agua": {
+          "candidate": {
+            "eligible_rows": 5,
+            "served_rows": 0,
+            "coverage": 0.0,
+            "scored_rows": 0,
+            "model_error_all_scored_rows": null,
+            "matched_rows": 0,
+            "matched_groups": 0,
+            "model_median_absolute_log_error": null,
+            "baseline_median_absolute_log_error": null,
+            "relative_error_improvement": null,
+            "interval_coverage": null,
+            "median_interval_width_relative_to_point": null,
+            "reference_matched_rows": 0,
+            "reference_median_absolute_log_error": null,
+            "model_error_on_reference_rows": null,
+            "baseline_error_on_reference_rows": null
+          },
+          "trailing": {
+            "eligible_rows": 5,
+            "served_rows": 0,
+            "coverage": 0.0,
+            "scored_rows": 0,
+            "model_error_all_scored_rows": null,
+            "matched_rows": 0,
+            "matched_groups": 0,
+            "model_median_absolute_log_error": null,
+            "baseline_median_absolute_log_error": null,
+            "relative_error_improvement": null,
+            "interval_coverage": null,
+            "median_interval_width_relative_to_point": null,
+            "reference_matched_rows": 0,
+            "reference_median_absolute_log_error": null,
+            "model_error_on_reference_rows": null,
+            "baseline_error_on_reference_rows": null
+          }
+        },
+        "toner": {
+          "candidate": {
+            "eligible_rows": 171,
+            "served_rows": 0,
+            "coverage": 0.0,
+            "scored_rows": 0,
+            "model_error_all_scored_rows": null,
+            "matched_rows": 0,
+            "matched_groups": 0,
+            "model_median_absolute_log_error": null,
+            "baseline_median_absolute_log_error": null,
+            "relative_error_improvement": null,
+            "interval_coverage": null,
+            "median_interval_width_relative_to_point": null,
+            "reference_matched_rows": 0,
+            "reference_median_absolute_log_error": null,
+            "model_error_on_reference_rows": null,
+            "baseline_error_on_reference_rows": null
+          },
+          "trailing": {
+            "eligible_rows": 171,
+            "served_rows": 2,
+            "coverage": 0.011695906432748537,
+            "scored_rows": 2,
+            "model_error_all_scored_rows": 0.16306891149162528,
+            "matched_rows": 2,
+            "matched_groups": 2,
+            "model_median_absolute_log_error": 0.16306891149162528,
+            "baseline_median_absolute_log_error": 0.16306891149162528,
+            "relative_error_improvement": 0.0,
+            "interval_coverage": 1.0,
+            "median_interval_width_relative_to_point": 0.4340086956521739,
+            "reference_matched_rows": 0,
+            "reference_median_absolute_log_error": null,
+            "model_error_on_reference_rows": null,
+            "baseline_error_on_reference_rows": null
+          }
+        }
+      },
+      "abstention_reasons": {
+        "Falta un código único del cartucho y su variante.": 76,
+        "Falta confirmar que el cartucho de tóner es negro.": 29,
+        "Se requieren 5 procesos comparables de 2 compradores en los últimos 365 días.": 15,
+        "La ficha menciona más de una variante del cartucho HP.": 2,
+        "Falta la cantidad de cartuchos por paquete.": 1,
+        "Falta un gramaje único y verificable para el papel A4.": 3,
+        "La moneda de apertura no es guaraní paraguayo verificable.": 8,
+        "Falta confirmar si el tóner es original, compatible o remanufacturado.": 9,
+        "La descripción incluye consumibles distintos de un cartucho negro.": 7,
+        "Falta confirmar si el precio incluye un envase nuevo o una recarga retornable.": 3,
+        "Falta identificar la unidad de compra del agua.": 1,
+        "Falta un rendimiento único en páginas para el cartucho compatible o remanufacturado.": 7,
+        "Falta confirmar si el agua es con gas o sin gas.": 1,
+        "Falta identificar la unidad de compra del tóner.": 6,
+        "La presentación incluye un evento, lote o servicio sin precio individual verificable.": 8,
+        "El rendimiento mínimo del pliego supera la ficha del cartucho original indicado.": 1
+      }
+    },
+    {
+      "window": "validation_2",
+      "start": "2025-01-01",
+      "end_exclusive": "2026-01-01",
+      "calibration_start": "2024-09-03",
+      "train_rows": 4,
+      "train_groups": 4,
+      "calibration_rows": 0,
+      "calibration_groups": 0,
+      "publication_cutoff": "2026-01-01",
+      "supported_spec_keys": [
+        "agua|mineral|sin_gas|botella|500ml|sin_modalidad|sin_material"
+      ],
+      "reason": "insufficient_independent_training_or_calibration",
+      "candidate": {
+        "eligible_rows": 241,
+        "served_rows": 0,
+        "coverage": 0.0,
+        "scored_rows": 0,
+        "model_error_all_scored_rows": null,
+        "matched_rows": 0,
+        "matched_groups": 0,
+        "model_median_absolute_log_error": null,
+        "baseline_median_absolute_log_error": null,
+        "relative_error_improvement": null,
+        "interval_coverage": null,
+        "median_interval_width_relative_to_point": null,
+        "reference_matched_rows": 0,
+        "reference_median_absolute_log_error": null,
+        "model_error_on_reference_rows": null,
+        "baseline_error_on_reference_rows": null
+      },
+      "trailing": {
+        "eligible_rows": 241,
+        "served_rows": 1,
+        "coverage": 0.004149377593360996,
+        "scored_rows": 1,
+        "model_error_all_scored_rows": 0.19415601444095731,
+        "matched_rows": 1,
+        "matched_groups": 1,
+        "model_median_absolute_log_error": 0.19415601444095731,
+        "baseline_median_absolute_log_error": 0.19415601444095731,
+        "relative_error_improvement": 0.0,
+        "interval_coverage": 0.0,
+        "median_interval_width_relative_to_point": 7.398823529411764,
+        "reference_matched_rows": 0,
+        "reference_median_absolute_log_error": null,
+        "model_error_on_reference_rows": null,
+        "baseline_error_on_reference_rows": null
+      },
+      "trailing_without_peer_history": {
+        "eligible_rows": 241,
+        "served_rows": 0,
+        "coverage": 0.0,
+        "scored_rows": 0,
+        "model_error_all_scored_rows": null,
+        "matched_rows": 0,
+        "matched_groups": 0,
+        "model_median_absolute_log_error": null,
+        "baseline_median_absolute_log_error": null,
+        "relative_error_improvement": null,
+        "interval_coverage": null,
+        "median_interval_width_relative_to_point": null,
+        "reference_matched_rows": 0,
+        "reference_median_absolute_log_error": null,
+        "model_error_on_reference_rows": null,
+        "baseline_error_on_reference_rows": null
+      },
+      "cases_with_archive_peers": 2,
+      "by_family": {
+        "papel": {
+          "candidate": {
+            "eligible_rows": 13,
+            "served_rows": 0,
+            "coverage": 0.0,
+            "scored_rows": 0,
+            "model_error_all_scored_rows": null,
+            "matched_rows": 0,
+            "matched_groups": 0,
+            "model_median_absolute_log_error": null,
+            "baseline_median_absolute_log_error": null,
+            "relative_error_improvement": null,
+            "interval_coverage": null,
+            "median_interval_width_relative_to_point": null,
+            "reference_matched_rows": 0,
+            "reference_median_absolute_log_error": null,
+            "model_error_on_reference_rows": null,
+            "baseline_error_on_reference_rows": null
+          },
+          "trailing": {
+            "eligible_rows": 13,
+            "served_rows": 0,
+            "coverage": 0.0,
+            "scored_rows": 0,
+            "model_error_all_scored_rows": null,
+            "matched_rows": 0,
+            "matched_groups": 0,
+            "model_median_absolute_log_error": null,
+            "baseline_median_absolute_log_error": null,
+            "relative_error_improvement": null,
+            "interval_coverage": null,
+            "median_interval_width_relative_to_point": null,
+            "reference_matched_rows": 0,
+            "reference_median_absolute_log_error": null,
+            "model_error_on_reference_rows": null,
+            "baseline_error_on_reference_rows": null
+          }
+        },
+        "agua": {
+          "candidate": {
+            "eligible_rows": 16,
+            "served_rows": 0,
+            "coverage": 0.0,
+            "scored_rows": 0,
+            "model_error_all_scored_rows": null,
+            "matched_rows": 0,
+            "matched_groups": 0,
+            "model_median_absolute_log_error": null,
+            "baseline_median_absolute_log_error": null,
+            "relative_error_improvement": null,
+            "interval_coverage": null,
+            "median_interval_width_relative_to_point": null,
+            "reference_matched_rows": 0,
+            "reference_median_absolute_log_error": null,
+            "model_error_on_reference_rows": null,
+            "baseline_error_on_reference_rows": null
+          },
+          "trailing": {
+            "eligible_rows": 16,
+            "served_rows": 1,
+            "coverage": 0.0625,
+            "scored_rows": 1,
+            "model_error_all_scored_rows": 0.19415601444095731,
+            "matched_rows": 1,
+            "matched_groups": 1,
+            "model_median_absolute_log_error": 0.19415601444095731,
+            "baseline_median_absolute_log_error": 0.19415601444095731,
+            "relative_error_improvement": 0.0,
+            "interval_coverage": 0.0,
+            "median_interval_width_relative_to_point": 7.398823529411764,
+            "reference_matched_rows": 0,
+            "reference_median_absolute_log_error": null,
+            "model_error_on_reference_rows": null,
+            "baseline_error_on_reference_rows": null
+          }
+        },
+        "toner": {
+          "candidate": {
+            "eligible_rows": 212,
+            "served_rows": 0,
+            "coverage": 0.0,
+            "scored_rows": 0,
+            "model_error_all_scored_rows": null,
+            "matched_rows": 0,
+            "matched_groups": 0,
+            "model_median_absolute_log_error": null,
+            "baseline_median_absolute_log_error": null,
+            "relative_error_improvement": null,
+            "interval_coverage": null,
+            "median_interval_width_relative_to_point": null,
+            "reference_matched_rows": 0,
+            "reference_median_absolute_log_error": null,
+            "model_error_on_reference_rows": null,
+            "baseline_error_on_reference_rows": null
+          },
+          "trailing": {
+            "eligible_rows": 212,
+            "served_rows": 0,
+            "coverage": 0.0,
+            "scored_rows": 0,
+            "model_error_all_scored_rows": null,
+            "matched_rows": 0,
+            "matched_groups": 0,
+            "model_median_absolute_log_error": null,
+            "baseline_median_absolute_log_error": null,
+            "relative_error_improvement": null,
+            "interval_coverage": null,
+            "median_interval_width_relative_to_point": null,
+            "reference_matched_rows": 0,
+            "reference_median_absolute_log_error": null,
+            "model_error_on_reference_rows": null,
+            "baseline_error_on_reference_rows": null
+          }
+        }
+      },
+      "abstention_reasons": {
+        "Falta confirmar si el precio incluye un envase nuevo o una recarga retornable.": 5,
+        "Falta confirmar si el agua es con gas o sin gas.": 4,
+        "Falta distinguir el tipo de envase del agua.": 3,
+        "Falta un código único del cartucho y su variante.": 140,
+        "Falta un gramaje único y verificable para el papel A4.": 12,
+        "Falta confirmar que el cartucho de tóner es negro.": 27,
+        "Falta identificar la unidad de compra del tóner.": 1,
+        "La moneda de apertura no es guaraní paraguayo verificable.": 2,
+        "Falta confirmar si el tóner es original, compatible o remanufacturado.": 1,
+        "Se requieren 5 procesos comparables de 2 compradores en los últimos 365 días.": 2,
+        "Falta un rendimiento único en páginas para el cartucho compatible o remanufacturado.": 34,
+        "Falta la cantidad de resmas por caja.": 1,
+        "La descripción incluye consumibles distintos de un cartucho negro.": 5,
+        "La presentación incluye un evento, lote o servicio sin precio individual verificable.": 1,
+        "La ficha menciona más de una variante del cartucho HP.": 2
+      }
+    }
+  ]
+}

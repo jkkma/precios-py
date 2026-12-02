@@ -1,0 +1,195 @@
+{
+  "name": "TemaPreciosDNCP",
+  "dataColors": [
+    "#245B47",
+    "#82A78B",
+    "#B26135",
+    "#1D2925",
+    "#65716A",
+    "#4C7C68",
+    "#C88A5B",
+    "#9BBFA0"
+  ],
+  "good": "#245B47",
+  "neutral": "#65716A",
+  "bad": "#B26135",
+  "maximum": "#245B47",
+  "center": "#9BBFA0",
+  "minimum": "#DCE8D4",
+  "null": "#C8C6C4",
+  "foreground": "#1D2925",
+  "foregroundNeutralSecondary": "#65716A",
+  "foregroundNeutralTertiary": "#829084",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F8F8F3",
+  "backgroundNeutral": "#DCE1D8",
+  "tableAccent": "#245B47",
+  "hyperlink": "#245B47",
+  "visitedHyperlink": "#174633",
+  "textClasses": {
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1D2925"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#1D2925"
+    },
+    "callout": {
+      "fontSize": 22,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#245B47"
+    },
+    "header": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1D2925"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DCE1D8"
+              }
+            },
+            "radius": 6
+          }
+        ],
+        "padding": [
+          {
+            "top": 8,
+            "bottom": 8,
+            "left": 10,
+            "right": 10
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 11,
+            "fontColor": {
+              "solid": {
+                "color": "#1D2925"
+              }
+            },
+            "titleWrap": true
+          }
+        ],
+        "subTitle": [
+          {
+            "show": false,
+            "fontFamily": "Segoe UI",
+            "fontSize": 9,
+            "fontColor": {
+              "solid": {
+                "color": "#65716A"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F8F8F3"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#EEF2EB"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "grid": [
+          {
+            "gridHorizontal": true,
+            "gridHorizontalColor": {
+              "solid": {
+                "color": "#E6ECE4"
+              }
+            },
+            "gridVertical": false,
+            "rowPadding": 4,
+            "textSize": 9
+          }
+        ],
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#1D2925"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#EEF3ED"
+              }
+            },
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 9,
+            "wordWrap": true
+          }
+        ],
+        "values": [
+          {
+            "fontColorPrimary": {
+              "solid": {
+                "color": "#1D2925"
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": "#1D2925"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#FAFBF9"
+              }
+            },
+            "urlIcon": true
+          }
+        ]
+      }
+    }
+  }
+}

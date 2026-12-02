@@ -1,0 +1,67 @@
+{
+  "inputs": {
+    "api": {
+      "file": "api_openings.jsonl",
+      "manifest": "api_sources.json",
+      "manifest_sha256": "e020a25913d118d8f19519a2bf3a953838c8e3c2a108c77d1c90f4f483987f27",
+      "observations": 129,
+      "sha256": "76851edf08403c20eec25d6e01728d4857b49bc7bafafb587e2024981dcc5788"
+    },
+    "bulk": {
+      "file": "bulk_openings.jsonl",
+      "manifest": "bulk_sources.json",
+      "manifest_sha256": "d8892aa60b06e37dcd726883d729d4ebb5373213eaa5530dc89992132d9b3faf",
+      "observations": 1282,
+      "sha256": "60c1449ed2a8d6e37ce6058664bf46aaf1d56ae1ad35a7155b7fac8e574cf23e"
+    }
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lines_by_award_proof_source": {
+    "api": 129,
+    "bulk": 1208
+  },
+  "lines_by_award_year": {
+    "2021": 157,
+    "2022": 268,
+    "2023": 360,
+    "2024": 298,
+    "2025": 254
+  },
+  "lines_by_family": {
+    "agua": 66,
+    "diesel": 16,
+    "papel": 54,
+    "toner": 1201
+  },
+  "lines_by_opening_proof_source": {
+    "api": 55,
+    "bulk": 1282
+  },
+  "lines_by_opening_year": {
+    "2021": 164,
+    "2022": 266,
+    "2023": 374,
+    "2024": 291,
+    "2025": 242
+  },
+  "merge": {
+    "conflict_counts_by_field": {},
+    "conflicts": [],
+    "duplicate_identities": 74,
+    "excluded_conflicting_identities": 0,
+    "identities": 1337,
+    "overlapping_identities": 74
+  },
+  "observations": 1337,
+  "portal": "https://www.contrataciones.gov.py/datos/data",
+  "publisher": "Dirección Nacional de Contrataciones Públicas, Paraguay",
+  "schema_version": 1,
+  "source_sha256": "deb6bbb8c2c185ad12d1eecc51ad21355ed1a29d82b88299afc51927ef94700a",
+  "transformations": [
+    "Both input JSONL digests and observation counts must match their source manifests.",
+    "Deduplicate by full OCID, award ID, and item ID. Conflicting award prices, units, dates, or nonempty opening values exclude the identity.",
+    "Choose opening fields as a unit. Prefer a direct opening release, an exact original specification join, and a document with an archival hash.",
+    "Independently choose public award evidence by proof type, then earliest publication within that proof type. Retain the cited evidence date, link, and basis together.",
+    "Normalize award_date to the local calendar date and retain the observed offset-aware award timestamp when available."
+  ]
+}

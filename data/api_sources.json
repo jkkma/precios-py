@@ -1,0 +1,176 @@
+{
+  "api_documentation": "https://www.contrataciones.gov.py/datos/api/v3/doc/",
+  "cached_api_only": false,
+  "candidate_processes": 88,
+  "codes": {
+    "14111507-002": "papel",
+    "15101505-001": "diesel",
+    "44103103-001": "toner",
+    "50202310-9990": "agua",
+    "50202310-9997": "agua"
+  },
+  "drops": {
+    "no_verified_opening_evidence": 45,
+    "unmatched_opening_item": 18
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lines_by_award_year": {
+    "2022": 34,
+    "2023": 34,
+    "2024": 29,
+    "2025": 32
+  },
+  "lines_by_family": {
+    "agua": 21,
+    "diesel": 16,
+    "papel": 15,
+    "toner": 77
+  },
+  "lines_by_opening_source": {
+    "dated_original_pbc": 129
+  },
+  "max_api_requests_per_minute": 15,
+  "observations": 129,
+  "offline_cache_only": true,
+  "page_limit_per_code_year": 1,
+  "page_size": 5,
+  "portal": "https://www.contrataciones.gov.py/datos/data",
+  "process_errors": [],
+  "publisher": "Dirección Nacional de Contrataciones Públicas, Paraguay",
+  "retrieved_at": "2026-12-02T00:03:32.574238+00:00",
+  "searches": [
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 29,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/14111507-002/amount/2022?page=1&items_per_page=5"
+    },
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 29,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/14111507-002/amount/2023?page=1&items_per_page=5"
+    },
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 27,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/14111507-002/amount/2024?page=1&items_per_page=5"
+    },
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 25,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/14111507-002/amount/2025?page=1&items_per_page=5"
+    },
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 125,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/15101505-001/amount/2022?page=1&items_per_page=5"
+    },
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 132,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/15101505-001/amount/2023?page=1&items_per_page=5"
+    },
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 114,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/15101505-001/amount/2024?page=1&items_per_page=5"
+    },
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 137,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/15101505-001/amount/2025?page=1&items_per_page=5"
+    },
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 193,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/44103103-001/amount/2022?page=1&items_per_page=5"
+    },
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 159,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/44103103-001/amount/2023?page=1&items_per_page=5"
+    },
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 147,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/44103103-001/amount/2024?page=1&items_per_page=5"
+    },
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 146,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/44103103-001/amount/2025?page=1&items_per_page=5"
+    },
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 42,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/50202310-9990/amount/2022?page=1&items_per_page=5"
+    },
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 47,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/50202310-9990/amount/2023?page=1&items_per_page=5"
+    },
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 45,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/50202310-9990/amount/2024?page=1&items_per_page=5"
+    },
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 36,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/50202310-9990/amount/2025?page=1&items_per_page=5"
+    },
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 15,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/50202310-9997/amount/2022?page=1&items_per_page=5"
+    },
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 11,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/50202310-9997/amount/2023?page=1&items_per_page=5"
+    },
+    {
+      "error": "Source is absent from the offline cache",
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/50202310-9997/amount/2024?page=1&items_per_page=5"
+    },
+    {
+      "exact_matching_processes": 5,
+      "reported_total_processes": 14,
+      "returned_processes": 5,
+      "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/search/awarded-items/50202310-9997/amount/2025?page=1&items_per_page=5"
+    }
+  ],
+  "source_sha256": "76851edf08403c20eec25d6e01728d4857b49bc7bafafb587e2024981dcc5788",
+  "transformations": [
+    "Bounded catalog-filtered DNCP award search seeded the process census. It can return unrelated items and duplicates.",
+    "Prices come from matching active PYG awards. Publication is conservatively bounded by the matching dated raw release or the dated sole-source release of an OCDS record.",
+    "Opening fields are from an original tender release or the version-one bid specification. Dates are witnessed by the dated version-one link or the matching first public notice in the legacy publication history.",
+    "Version-one document joins use exact description or an unambiguous numbered line with matching lot and exact catalog code or identifiable A4 paper/water volume. Current item fields are used to establish line identity.",
+    "Buyer ID is a record identity attribute; a raw pre-award buyer identity is not independently verified for the PBC path. Tender text, presentation, quantity, and reference price are independently tied to opening evidence.",
+    "Publication of follow-up changes can supersede opening fields. Missing or conflicting quantities, terms, and specifications are not inferred from the award.",
+    "Coverage is a bounded convenience sample. The source data can change as the live record feed evolves. Use a cache and the digests to retain a reproducible source snapshot.",
+    "No 2026 awards or 2026 releases were used as historical price evidence."
+  ],
+  "years": [
+    2022,
+    2025
+  ]
+}

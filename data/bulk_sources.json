@@ -1,0 +1,107 @@
+{
+  "archives": [
+    {
+      "archive_year": 2021,
+      "bytes": 31503126,
+      "sha256": "7cd90978330f297cf63ffd7a3b4004931c789f8d51381f999eb96d14b9daebb3",
+      "url": "https://www.contrataciones.gov.py/images/opendata-v3/final/ocds/2021/ten-masivo.zip"
+    },
+    {
+      "archive_year": 2022,
+      "bytes": 106696059,
+      "sha256": "93c125a8b9cf1b6a0e0ff619a4af25d2f366b2641bd54f0e8e13a6b591f76c79",
+      "url": "https://www.contrataciones.gov.py/images/opendata-v3/final/ocds/2022/ten-masivo.zip"
+    },
+    {
+      "archive_year": 2023,
+      "bytes": 66763185,
+      "sha256": "4a51f325fa4d8bdb07cee2bb9a25f911da13688b7b3fbe9a3c3aeb2fe108da41",
+      "url": "https://www.contrataciones.gov.py/images/opendata-v3/final/ocds/2023/ten-masivo.zip"
+    },
+    {
+      "archive_year": 2024,
+      "bytes": 104032483,
+      "sha256": "e70a08691747bbeb775bf97a891ff1728c675f2b1672dcf0bf1a0ac6f8786e17",
+      "url": "https://www.contrataciones.gov.py/images/opendata-v3/final/ocds/2024/ten-masivo.zip"
+    },
+    {
+      "archive_year": 2025,
+      "bytes": 108478129,
+      "sha256": "f868cd6c2b6c7d2beeb293ebec8b36f77bd36d8cbb78d96149f0688de802d66e",
+      "url": "https://www.contrataciones.gov.py/images/opendata-v3/final/ocds/2025/ten-masivo.zip"
+    }
+  ],
+  "assembled_at": "2026-12-02T00:10:31.342117+00:00",
+  "awards": {
+    "input": "peer_history.jsonl",
+    "sha256": "d290db3a9caa12f2cc668577ca52399ec89bb4701001032b9848765e014bf727"
+  },
+  "document_errors": {},
+  "document_limit_per_opening_year": 125,
+  "documents_read": 482,
+  "documents_selected": 482,
+  "documents_with_matched_lines": 282,
+  "drops": {
+    "conflicting_opening_award_unit": 1,
+    "no_item_tables_in_original_pbc": 664,
+    "opening_not_before_award": 1,
+    "unmatched_opening_item": 604
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lines_by_award_year": {
+    "2021": 157,
+    "2022": 255,
+    "2023": 341,
+    "2024": 278,
+    "2025": 251
+  },
+  "lines_by_family": {
+    "agua": 60,
+    "papel": 50,
+    "toner": 1172
+  },
+  "lines_by_opening_year": {
+    "2021": 163,
+    "2022": 251,
+    "2023": 342,
+    "2024": 285,
+    "2025": 241
+  },
+  "lines_with_opening_quantity": 692,
+  "lines_with_opening_unit": 968,
+  "lines_with_pyg_from_pbc": 1272,
+  "observations": 1282,
+  "portal": "https://www.contrataciones.gov.py/datos/data",
+  "publisher": "Dirección Nacional de Contrataciones Públicas, Paraguay",
+  "sampling_by_opening_year": {
+    "2021": {
+      "eligible": 60,
+      "selected": 60
+    },
+    "2022": {
+      "eligible": 125,
+      "selected": 125
+    },
+    "2023": {
+      "eligible": 109,
+      "selected": 109
+    },
+    "2024": {
+      "eligible": 102,
+      "selected": 102
+    },
+    "2025": {
+      "eligible": 86,
+      "selected": 86
+    }
+  },
+  "source_sha256": "60c1449ed2a8d6e37ce6058664bf46aaf1d56ae1ad35a7155b7fac8e574cf23e",
+  "transformations": [
+    "Scope is the four target catalog codes in the historical award archive input. The document sampling limit uses an interleaved family scan ordered by a stable URL hash within opening year.",
+    "Tender archives supplied explicit DNCP /1/json PBC links and timestamps. The PBC response had to report version 1 and match the archive-linked tender or legacy process. The later of tender publication and PBC publication had to precede the award.",
+    "The award and archived tender share OCID, compiled release ID, item ID, catalog code and normalized description. PBC rows require a compatible ordinal and lot, plus exact normalized description or an explicit ordinal with a corroborating printed code or in-scope specification. Ambiguous rows are omitted.",
+    "Only matched original PBC rows supply opening description, specifications, unit, quantity, presentation and any explicit per-unit reference. The PBC offer currency clause supplies opening currency. Missing or conflicting values stay empty. A quantity of one can denote an open-contract placeholder and is omitted.",
+    "Title and buyer are identity metadata from the tender archive, with no claim of an independently witnessed opening-day release for those fields. Award price, unit and quantity come from the historical compiled award. Price availability is bounded by that snapshot's compiled release timestamp.",
+    "All source events used in feature or award evidence predate 2026. The annual archive label is a publication series and may differ from the year of a tender or award."
+  ]
+}

@@ -1,0 +1,86 @@
+/// Hasta tres adjudicaciones públicas anteriores comparables por cada caso, derivadas de par1..par3.
+table Antecedentes
+
+	/// Clave foránea hacia Casos[id].
+	column id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: id
+
+	/// Orden del antecedente comparable (1 a 3).
+	column orden_par
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: orden_par
+
+	/// Entidad pública compradora de la adjudicación anterior.
+	column comprador_par
+		dataType: string
+		summarizeBy: none
+		sourceColumn: comprador_par
+
+	/// Fecha de publicación conocida de la adjudicación anterior.
+	column fecha_par
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: fecha_par
+
+	/// Precio unitario normalizado adjudicado en el antecedente (en guaraníes).
+	column precio_unitario_par_pyg
+		dataType: double
+		formatString: ₲ #,##0
+		summarizeBy: none
+		sourceColumn: precio_unitario_par_pyg
+
+	/// Enlace público oficial de la adjudicación anterior en la DNCP.
+	column url_par
+		dataType: string
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: url_par
+
+	partition Antecedentes = m
+		mode: import
+		source =
+			let
+				Origen = #"OrigenCasosCSV",
+				FilasPares = Table.AddColumn(
+					Origen,
+					"ListaPares",
+					each {
+						[orden_par = 1, comprador_par = [par1_comprador], fecha_par = [par1_fecha], precio_unitario_par_pyg = [par1_precio], url_par = [par1_url]],
+						[orden_par = 2, comprador_par = [par2_comprador], fecha_par = [par2_fecha], precio_unitario_par_pyg = [par2_precio], url_par = [par2_url]],
+						[orden_par = 3, comprador_par = [par3_comprador], fecha_par = [par3_fecha], precio_unitario_par_pyg = [par3_precio], url_par = [par3_url]]
+					}
+				),
+				SoloClaveYPares = Table.SelectColumns(FilasPares, {"id", "ListaPares"}),
+				ParesExpandidos = Table.ExpandListColumn(SoloClaveYPares, "ListaPares"),
+				RegistrosExpandidos = Table.ExpandRecordColumn(
+					ParesExpandidos,
+					"ListaPares",
+					{"orden_par", "comprador_par", "fecha_par", "precio_unitario_par_pyg", "url_par"},
+					{"orden_par", "comprador_par", "fecha_par", "precio_unitario_par_pyg", "url_par"}
+				),
+				SoloConDatos = Table.SelectRows(
+					RegistrosExpandidos,
+					each [precio_unitario_par_pyg] <> null
+						or ([comprador_par] <> null and Text.Trim([comprador_par]) <> "")
+						or ([url_par] <> null and Text.Trim([url_par]) <> "")
+				),
+				TiposFinales = Table.TransformColumnTypes(
+					SoloConDatos,
+					{
+						{"id", type text},
+						{"orden_par", Int64.Type},
+						{"comprador_par", type text},
+						{"fecha_par", type date},
+						{"precio_unitario_par_pyg", type number},
+						{"url_par", type text}
+					},
+					"en-US"
+				)
+			in
+				TiposFinales

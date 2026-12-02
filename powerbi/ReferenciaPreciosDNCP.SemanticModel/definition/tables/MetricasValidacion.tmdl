@@ -1,0 +1,87 @@
+/// Resultados temporales fuera de muestra del modelo frente a la mediana histórica (data/powerbi_metricas.csv).
+table MetricasValidacion
+
+	/// Etiqueta de la ventana temporal evaluada.
+	column ventana
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ventana
+		sortByColumn: orden_ventana
+
+	/// Orden cronológico de la ventana temporal.
+	column orden_ventana
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: orden_ventana
+
+	/// Cantidad de casos emparejados evaluados en la ventana.
+	column n
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: n
+
+	/// Error absoluto logarítmico mediano del modelo candidato.
+	column error_modelo
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: error_modelo
+
+	/// Error absoluto logarítmico mediano de la mediana histórica comparable.
+	column error_mediana
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: error_mediana
+
+	/// Mejora relativa del modelo sobre la mediana (fracción; positivo indica menor error del modelo).
+	column mejora_relativa
+		dataType: double
+		formatString: +0.0%;-0.0%;0.0%
+		summarizeBy: none
+		sourceColumn: mejora_relativa
+
+	/// Estado de habilitación del modelo según las compuertas del piloto.
+	column estado
+		dataType: string
+		summarizeBy: none
+		sourceColumn: estado
+
+	partition MetricasValidacion = m
+		mode: import
+		source =
+			let
+				CarpetaLimpia = Text.TrimEnd(Text.Trim(#"CarpetaDatos"), {"\", "/"}),
+				Separador = if Text.Contains(CarpetaLimpia, "/") and not Text.Contains(CarpetaLimpia, "\") then "/" else "\",
+				RutaArchivo = CarpetaLimpia & Separador & "powerbi_metricas.csv",
+				Origen = Csv.Document(
+					File.Contents(RutaArchivo),
+					[Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				),
+				EncabezadosPromovidos = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				VaciosComoNulo = Table.ReplaceValue(
+					EncabezadosPromovidos,
+					"",
+					null,
+					Replacer.ReplaceValue,
+					{"n", "error_modelo", "error_mediana", "mejora_relativa"}
+				),
+				ConOrden = Table.AddIndexColumn(VaciosComoNulo, "orden_ventana", 1, 1, Int64.Type),
+				TiposAplicados = Table.TransformColumnTypes(
+					ConOrden,
+					{
+						{"ventana", type text},
+						{"n", Int64.Type},
+						{"error_modelo", type number},
+						{"error_mediana", type number},
+						{"mejora_relativa", type number},
+						{"estado", type text},
+						{"orden_ventana", Int64.Type}
+					},
+					"en-US"
+				)
+			in
+				TiposAplicados

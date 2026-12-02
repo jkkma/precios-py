@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ReferenciaPreciosDNCP",
+    "description": "Modelo semántico de referencia de precios de compras públicas (DNCP Paraguay)."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3a7e9c12-4d6b-4a8e-9f21-7c5b8e3d1a40"
+  }
+}

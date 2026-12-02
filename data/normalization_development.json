@@ -1,0 +1,293 @@
+{
+  "review": {
+    "reviewer": "Revisión documental por agente de IA, sin revisión humana",
+    "rows": [
+      {
+        "id": "ocds-03ad3f-427047-1/427047-karina-raquel-mora-rolon-1/0QMY7nubxZQTZgkynlMz0g==",
+        "spec_key": null,
+        "denominator": null,
+        "evidence": "La descripción identifica papel A4 y moneda PYG, pero no informa gramaje, cantidad de hojas ni unidad de venta; no se puede determinar una resma comparable."
+      },
+      {
+        "id": "ocds-03ad3f-444809-1/1ef2e2df-75c1-6202-97e0-09e7a9ccfd33/1eef74b9-2b01-6592-8374-87827af0ffd7",
+        "spec_key": null,
+        "denominator": null,
+        "evidence": "Descripción y especificación solo indican papel A4; faltan gramaje, hojas por resma y unidad de venta. PYG no resuelve el denominador."
+      },
+      {
+        "id": "ocds-03ad3f-389260-1/389260-cristian-manuel-gonzalez-viera-1/bptgSyLda8qn94rypboJzg==",
+        "spec_key": null,
+        "denominator": null,
+        "evidence": "La unidad es UNI y se menciona el embalaje de una resma A4, pero no se especifican su gramaje ni número de hojas. No se puede convertir a resmas de 500 hojas comparables."
+      },
+      {
+        "id": "ocds-03ad3f-417355-1/417355-megga-imp-exp-sociedad-anonima-1/5wyNgIsgLVjhBlsFpxaE4w==",
+        "spec_key": "papel|a4|75gsm",
+        "denominator": 1,
+        "evidence": "Presentación RESMA, unidad UNI y PYG; especificaciones: A4 blanco, 75 g/m² y 500 hojas por resma. Una presentación equivale a una resma normalizada, aunque se entregue en cajas."
+      },
+      {
+        "id": "ocds-03ad3f-405651-1/405651-alamo-sa-1/2IhirJQMPlTP8QgkFlKs7Q==",
+        "spec_key": null,
+        "denominator": null,
+        "evidence": "Papel A4 rosado claro de 75 g/m² y unidad UNI en PYG; no se indica la presentación ni cantidad de hojas por unidad. Tampoco corresponde asumir papel blanco."
+      },
+      {
+        "id": "ocds-03ad3f-423250-1/423250-liana-ines-percincula-lago-1/HaNzrTFVU8MhqLkCFX2M+Q==",
+        "spec_key": "agua|mineral|sin_gas|botella|500ml|sin_modalidad|sin_material",
+        "denominator": 6,
+        "evidence": "La descripción identifica agua mineral sin gas en pack de 12 botellas de 500 ml; UNI se interpreta como el pack explícito. 12 × 0,5 = 6 litros por presentación en PYG. No se indica material ni modalidad del envase."
+      },
+      {
+        "id": "ocds-03ad3f-469258-1/1f042312-a80c-600c-8c2a-cb94ab67f90f/1f00efaa-2fe0-6f72-b386-4f2c9b55d672",
+        "spec_key": null,
+        "denominator": null,
+        "evidence": "Agua mineral según especificaciones técnicas, sin volumen, envase ni gas especificados en los campos disponibles. UNI y PYG no identifican el denominador."
+      },
+      {
+        "id": "ocds-03ad3f-405350-1/405350-hilleg-sociedad-anonima-1/8MOfO6IQQaHucSr0/9Y4dw==",
+        "spec_key": "agua|mineral|sin_gas|botella|500ml|sin_modalidad|sin_material",
+        "denominator": 0.5,
+        "evidence": "Agua mineral sin gas en botella de 500 ml, reiterado en especificaciones; unidad UNI en PYG equivale a 0,5 litros por botella. Material y modalidad no indicados."
+      },
+      {
+        "id": "ocds-03ad3f-439798-1/1ef485b8-057e-6abc-9169-5759c3b443bd/1ef024e9-a1bb-6a8a-8bdd-957a1ca81be3",
+        "spec_key": "agua|mineral|sin_gas|bidon|20l|sin_modalidad|sin_material",
+        "denominator": 20,
+        "evidence": "Agua mineral sin gas en bidón de 20 litros, unidad UNI en PYG. Denominador 20 litros por bidón; no se declaran material ni modalidad del envase."
+      },
+      {
+        "id": "ocds-03ad3f-420560-1/420560-hilleg-sociedad-anonima-1/56fgjMLb9PnikX7Rhm/b2g==",
+        "spec_key": "agua|mineral|sin_gas|botella|500ml|sin_modalidad|sin_material",
+        "denominator": 6,
+        "evidence": "Botellas de 500 ml en paquete de 12, presentación PAQUETE y unidad UNI en PYG: 12 × 0,5 = 6 litros por presentación. Agua mineral sin gas; material y modalidad no indicados."
+      },
+      {
+        "id": "ocds-03ad3f-426391-1/426391-some-s-a-c-i-a-1/D+BumpnhW2w+93u0EGjySg==",
+        "spec_key": "agua|mineral|sin_gas|bidon|20l|retornable|sin_material",
+        "denominator": 20,
+        "evidence": "Agua mineral sin gas en bidones de 20 litros; se incluye el préstamo de los bidones, codificado como retornable. Unidad UNI y moneda PYG: 20 litros por bidón; material no indicado."
+      },
+      {
+        "id": "ocds-03ad3f-454442-1/1ef92182-7427-67b0-bb42-5551e569c527/1ef704dd-e506-668e-9799-0bef4833af7d",
+        "spec_key": null,
+        "denominator": null,
+        "evidence": "Se describe agua sin gas en bidón de 20 litros y presentación Bidón, pero falta la unidad del ítem adjudicado. No se verifica que la unidad de precio corresponda a ese bidón; PYG por sí solo no basta."
+      },
+      {
+        "id": "ocds-03ad3f-470584-1/1f05833d-f9e6-679c-b613-bd153ade0d72/1f03a604-439d-608e-8562-213eab762ef2",
+        "spec_key": "agua|mineral|sin_gas|botella|500ml|sin_modalidad|sin_material",
+        "denominator": 0.5,
+        "evidence": "Descripción agua de 500 ml sin gas y especificaciones de agua mineral sin gas en botella individual de 500 ml. Presentación Unidad, unidad UNI y PYG: 0,5 litros por botella. No se declaran material ni modalidad del envase."
+      },
+      {
+        "id": "ocds-03ad3f-438229-1/438229-hotel-cristal-srl-1/HOlBkL58gQ21AEMaqiG+kw==",
+        "spec_key": "agua|mineral|sin_gas|botella|500ml|sin_modalidad|sin_material",
+        "denominator": 0.5,
+        "evidence": "Agua mineral sin gas de 500 ml; presentación BOTELLAS y unidad UNI en PYG permiten interpretar una botella de 0,5 litros. Material y modalidad no especificados."
+      },
+      {
+        "id": "ocds-03ad3f-423318-1/423318-hilleg-sociedad-anonima-1/g9XJqxq1DxrrV2WGG83KDw==",
+        "spec_key": "agua|mineral|sin_gas|botella|500ml|sin_modalidad|sin_material",
+        "denominator": 0.5,
+        "evidence": "Agua mineral sin gas en botella de 500 ml, también especificada en la ficha; unidad UNI en PYG corresponde a una botella de 0,5 litros. Material y modalidad no indicados."
+      },
+      {
+        "id": "ocds-03ad3f-411008-1/411008-liana-ines-percincula-lago-1/tkPoD60Q1aB+X1wqlUoVDA==",
+        "spec_key": "agua|mineral|sin_gas|botella|500ml|sin_modalidad|sin_material",
+        "denominator": 6,
+        "evidence": "Agua mineral natural sin gas en packs de 12 botellas de 500 ml según descripción y especificaciones. La unidad UNI en PYG corresponde al pack explícito: 6 litros. Material y modalidad no indicados."
+      },
+      {
+        "id": "ocds-03ad3f-448887-1/1ef9ee72-90ec-6130-8443-b79fb3d42003/1ef81fdb-845f-667c-9571-abe4c37a32dc",
+        "spec_key": "toner|w1510x|original",
+        "denominator": 1,
+        "evidence": "Cartucho HP original 151X, SKU explícito W1510X, negro, con rendimiento declarado de 9.700 páginas; presentación UNIDAD, unidad UNI y PYG. Un cartucho por unidad."
+      },
+      {
+        "id": "ocds-03ad3f-409814-1/409814-paraguay-insumos-com-s-a-7/jgd5OrwEbp40/BdSsvZIjw==",
+        "spec_key": "toner|ce320a|original",
+        "denominator": 1,
+        "evidence": "Tóner HP negro original identificado explícitamente como CE320A / 128A; unidad UNI y PYG. La descripción corresponde a un cartucho por unidad, sin paquete múltiple indicado."
+      },
+      {
+        "id": "ocds-03ad3f-424026-1/424026-parasoft-s-r-l-5/cqCxFzw4IZTPIjhAcjQ70w==",
+        "spec_key": null,
+        "denominator": null,
+        "evidence": "La descripción enumera 44A y 48A, mientras las especificaciones mencionan 48A para la impresora PRO M15W. La discrepancia impide identificar sin dudas el SKU exacto, pese a indicar original, unidad UNI y PYG."
+      },
+      {
+        "id": "ocds-03ad3f-457434-1/1efe891f-07ad-69e0-81f0-598856cce17a/1efb0bdf-93ad-6500-9304-b90828a23969",
+        "spec_key": "toner|60f4x00|original",
+        "denominator": 1,
+        "evidence": "Tóner Lexmark genuino 60F4X00, con capacidad mínima de 20.000 copias; excluye recargados y compatibles. Presentación UNIDAD, unidad UNI y PYG: un cartucho."
+      },
+      {
+        "id": "ocds-03ad3f-434584-1/434584-oficina-tecnica-comercial-s-a-6/tmXvbVDsU6Li8259uveDJw==",
+        "spec_key": null,
+        "denominator": null,
+        "evidence": "Las especificaciones identifican cartucho Kyocera TK-172 original, pero los campos de unidad y presentación están vacíos. PYG no verifica la unidad de precio."
+      },
+      {
+        "id": "ocds-03ad3f-422678-1/422678-gustavo-daniel-rojas-avalos-1/AOEJuf+b/aCmw0uP5V3URg==",
+        "spec_key": "toner|ce285a|original",
+        "denominator": 1,
+        "evidence": "Tóner negro 85A de la misma marca HP, con especificación de originales; unidad UNI y PYG. HP identifica 85A original como CE285A: https://www.hp.com/us-en/shop/pdp/hp-85a-black-original-laserjet-toner-cartridge . Se interpreta una unidad como un cartucho; no se señala multipack."
+      },
+      {
+        "id": "ocds-03ad3f-400987-1/400987-techno-american-srl-1/XSj+gEgof/JY7rjpeUDuew==",
+        "spec_key": null,
+        "denominator": null,
+        "evidence": "Tóner original para impresora Xerox WC3325V, unidad UNI y PYG. WC3325V es el modelo de la impresora; no se identifica SKU exacto ni capacidad del cartucho, y pueden existir variantes."
+      },
+      {
+        "id": "ocds-03ad3f-391941-1/391941-office-compu-sa-5/c67aDHTI56h+WJ4PmzxdYg==",
+        "spec_key": "toner|cf217a|original",
+        "denominator": 1,
+        "evidence": "Cartucho HP negro genuino 17A para M102w, unidad UNI y PYG. HP identifica 17A original como CF217A: https://www.hp.com/us-en/shop/pdp/hp-17a-black-original-laserjet-toner-cartridge . Un cartucho por unidad, sin paquete múltiple indicado."
+      },
+      {
+        "id": "ocds-03ad3f-436041-1/436041-juan-edgar-fleitas-valdez-4/Mg8xHa3b8U4JTQQgcHBlrA==",
+        "spec_key": null,
+        "denominator": null,
+        "evidence": "Se identifica unidad de imagen Lexmark 56F0Z00, no cartucho de tóner; por ello no corresponde asignar una clave de tóner, aunque la unidad UNI y PYG estén indicadas."
+      },
+      {
+        "id": "ocds-03ad3f-445937-1/1ef53493-3e02-60fc-99d1-d5980a1c9ccb/1ef28c32-ca23-6b46-9c48-db956dc06ae5",
+        "spec_key": "toner|56f4h00|original",
+        "denominator": 1,
+        "evidence": "SKU de tóner Lexmark 56F4H00 original, negro, con rendimiento estimado de 15.000 páginas. Presentación Unidad, unidad UNI y PYG: un cartucho."
+      },
+      {
+        "id": "ocds-03ad3f-441727-1/1ef1e7a6-3a56-6d64-aaa5-f9781b27f4ea/1eefd8ed-4a69-68e2-bb8b-ef6940decf2e",
+        "spec_key": null,
+        "denominator": null,
+        "evidence": "Solo se indica tóner para impresora HP M130FW, unidad UNI y PYG. Falta el SKU del cartucho y su condición original, compatible o recargado; no se infiere a partir del modelo de impresora."
+      },
+      {
+        "id": "ocds-03ad3f-449338-1/1efa8561-602f-61ce-b851-5d2ffbe39e69/1ef50e06-a257-6f4c-bb73-e3ebe1f4fa7a",
+        "spec_key": "toner|q2612a|original",
+        "denominator": 1,
+        "evidence": "Tóner HP 12A original o genuino, negro; unidad UNI y PYG. HP identifica el 12A original como Q2612A: https://www.hp.com/us-en/shop/pdp/hp-12a-black-original-laserjet-toner-cartridge . Una unidad se interpreta como un cartucho, sin multipack indicado."
+      },
+      {
+        "id": "ocds-03ad3f-405591-1/405591-julio-richer-habegger-ca-ete-1/nC7qGwi+uMqXT3FEBAmCnQ==",
+        "spec_key": "diesel|grado_3",
+        "denominator": 1,
+        "evidence": "Gasoil diésel Tipo III; unidad LT y moneda PYG. El precio corresponde a un litro, sin conversión."
+      },
+      {
+        "id": "ocds-03ad3f-422751-1/422751-pirapey-s-r-l-1/qagkKNxtXZftNz6m6C/d8w==",
+        "spec_key": "diesel|grado_3",
+        "denominator": 1,
+        "evidence": "Gasoil diésel Tipo III; unidad LT y moneda PYG. El precio corresponde a un litro, sin conversión."
+      },
+      {
+        "id": "ocds-03ad3f-458797-1/1efcdd0a-f68e-628e-823e-3dbe4379b512/1efb4aa3-b127-64c0-ade9-419e5498442e",
+        "spec_key": "diesel|grado_3",
+        "denominator": 1,
+        "evidence": "Gasoil diésel Tipo III común; unidad LT y moneda PYG. El precio corresponde a un litro, sin conversión."
+      },
+      {
+        "id": "ocds-03ad3f-406138-1/406138-lorenza-lopez-arevalos-1/vyXOrwlVV+BpnbPhHfR3Ag==",
+        "spec_key": "diesel|grado_3",
+        "denominator": 1,
+        "evidence": "Gasoil diésel Tipo III; unidad LT y moneda PYG. El precio corresponde a un litro, sin conversión."
+      },
+      {
+        "id": "ocds-03ad3f-406581-1/406581-la-florida-c-m-sociedad-anonima-1/Vt2nuRxldK6/PA5ilL9iTw==",
+        "spec_key": "diesel|grado_3",
+        "denominator": 1,
+        "evidence": "Gasoil diésel Tipo III común; unidad LT y moneda PYG. El precio corresponde a un litro, sin conversión."
+      },
+      {
+        "id": "ocds-03ad3f-439198-1/439198-lidia-rosa-lopez-britos-1/T+ezWyRQDqhAxtIbgkvkVQ==",
+        "spec_key": "diesel|grado_3",
+        "denominator": 1,
+        "evidence": "Gasoil diésel Tipo III; unidad LT y moneda PYG. Aunque se remite al SICP, el grado y la unidad de litro constan explícitamente."
+      },
+      {
+        "id": "ocds-03ad3f-421412-1/421412-saida-luciana-ozuna-aguilera-1/fPxXe9Iyq4GsSHquT2cB9g==",
+        "spec_key": "diesel|grado_3",
+        "denominator": 1,
+        "evidence": "Gasoil diésel Tipo III; unidad LT y moneda PYG. El precio corresponde a un litro, sin conversión."
+      },
+      {
+        "id": "ocds-03ad3f-421741-1/421741-pastoreo-srl-1/peOUWtmwhbBkIjwvq70oxQ==",
+        "spec_key": "diesel|grado_3",
+        "denominator": 1,
+        "evidence": "Gasoil diésel Tipo III; unidad LT y moneda PYG. El precio corresponde a un litro, sin conversión."
+      }
+    ]
+  },
+  "results": {
+    "reviewer": "Revisión documental por agente de IA, sin revisión humana",
+    "reviewed": 36,
+    "by_family": {
+      "papel": {
+        "accepted": 1,
+        "accepted_correct": 1,
+        "rejected": 4,
+        "rejected_correct": 4
+      },
+      "agua": {
+        "accepted": 7,
+        "accepted_correct": 7,
+        "rejected": 4,
+        "rejected_correct": 2
+      },
+      "toner": {
+        "accepted": 8,
+        "accepted_correct": 6,
+        "rejected": 4,
+        "rejected_correct": 4
+      },
+      "diesel": {
+        "accepted": 8,
+        "accepted_correct": 8,
+        "rejected": 0,
+        "rejected_correct": 0
+      }
+    },
+    "accepted_in_scope": 16,
+    "accepted_correct_in_scope": 14,
+    "accepted_precision": 0.875,
+    "errors": [
+      {
+        "id": "ocds-03ad3f-439798-1/1ef485b8-057e-6abc-9169-5759c3b443bd/1ef024e9-a1bb-6a8a-8bdd-957a1ca81be3",
+        "family": "agua",
+        "expected_spec_key": "agua|mineral|sin_gas|bidon|20l|sin_modalidad|sin_material",
+        "actual_spec_key": null,
+        "expected_denominator": 20,
+        "actual_denominator": null
+      },
+      {
+        "id": "ocds-03ad3f-426391-1/426391-some-s-a-c-i-a-1/D+BumpnhW2w+93u0EGjySg==",
+        "family": "agua",
+        "expected_spec_key": "agua|mineral|sin_gas|bidon|20l|retornable|sin_material",
+        "actual_spec_key": null,
+        "expected_denominator": 20,
+        "actual_denominator": null
+      },
+      {
+        "id": "ocds-03ad3f-424026-1/424026-parasoft-s-r-l-5/cqCxFzw4IZTPIjhAcjQ70w==",
+        "family": "toner",
+        "expected_spec_key": null,
+        "actual_spec_key": "toner|cf248a|compatible|1000pag",
+        "expected_denominator": null,
+        "actual_denominator": 1
+      },
+      {
+        "id": "ocds-03ad3f-445937-1/1ef53493-3e02-60fc-99d1-d5980a1c9ccb/1ef28c32-ca23-6b46-9c48-db956dc06ae5",
+        "family": "toner",
+        "expected_spec_key": "toner|56f4h00|original",
+        "actual_spec_key": "toner|56f4h00|compatible|15000pag",
+        "expected_denominator": 1,
+        "actual_denominator": 1
+      }
+    ],
+    "planned_review_rows": 36,
+    "exact_sample_reviewed": true
+  },
+  "purpose": "Auditoría ciega inicial usada para corregir dos lecturas de tóner. Los procesos revisados se excluyen de la auditoría posterior."
+}

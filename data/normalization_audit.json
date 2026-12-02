@@ -1,0 +1,173 @@
+{
+  "reviewer": "Revisión documental por agente de IA, sin revisión humana",
+  "rows": [
+    {
+      "id": "ocds-03ad3f-403439-1/403439-el-faro-industrial-comercial-s-r-l-1/2kiVO09WpUIo1e8Ibw1+QA==",
+      "spec_key": null,
+      "denominator": null,
+      "evidence": "Papel A4 con presentación CAJA, unidad UNI y moneda PYG. No se indican gramaje ni cantidad de resmas o de hojas por caja; no es posible calcular resmas de 500 hojas ni una especificación comparable."
+    },
+    {
+      "id": "ocds-03ad3f-424170-1/424170-cristian-manuel-gonzalez-viera-1/qLb8B5tpc2a5DMRmOqlzOA==",
+      "spec_key": null,
+      "denominator": null,
+      "evidence": "Papel A4 con presentación RESMA, unidad UNI y moneda PYG. No se especifican gramaje ni número de hojas por resma; no corresponde asumir 75 g/m² ni 500 hojas."
+    },
+    {
+      "id": "ocds-03ad3f-470052-1/1f030286-57f4-68ec-9229-a173c2293100/1f01a2bb-0d5c-68e2-8c6b-d51de65ab45b",
+      "spec_key": null,
+      "denominator": null,
+      "evidence": "Papel A4 en presentación Resma, unidad UNI y moneda PYG. La especificación remite a la plantilla del SICP, sin declarar gramaje ni hojas por resma en los campos examinados. No se puede asignar la clase ni denominador de 500 hojas."
+    },
+    {
+      "id": "ocds-03ad3f-459869-1/1f011642-9597-669a-b836-f3660b5c90b6/1efd7313-e013-64ec-b7b8-8b30f9c7016b",
+      "spec_key": null,
+      "denominator": null,
+      "evidence": "Papel A4 alcalino descrito como caja con resma de 10 unidades, unidad UNI y moneda PYG. La redacción no aclara si las 10 unidades son resmas; tampoco declara hojas ni gramaje. No se puede asumir 10 resmas de 500 hojas ni una clase comparable."
+    },
+    {
+      "id": "ocds-03ad3f-436971-1/436971-supermercado-4-hermanos-s-a-1/eP7QAKN7M/gwk29A46Rung==",
+      "spec_key": null,
+      "denominator": null,
+      "evidence": "Agua mineral de 20 litros con presentación UNIDAD pero unidad del ítem LT y moneda PYG: la relación entre litro facturado y envase no está clara. Además no se especifica si tiene gas ni el tipo de envase, por lo que se abstiene."
+    },
+    {
+      "id": "ocds-03ad3f-431340-1/431340-hilleg-sociedad-anonima-1/wsQJeZSLx531vdje0Vu8Gg==",
+      "spec_key": "agua|mineral|sin_gas|bidon|20000ml|sin_modalidad|sin_material",
+      "denominator": 20,
+      "evidence": "Agua mineral sin gas en bidón de 20 litros; presentación UNIDAD, unidad UNI y moneda PYG. Un bidón equivale a 20 litros. No se especifican material ni modalidad del envase."
+    },
+    {
+      "id": "ocds-03ad3f-438976-1/1ef4f524-62fb-6a1a-a4b8-f3925528ed32/1eeb07c9-a783-6568-a5a5-c1e3bb018230",
+      "spec_key": null,
+      "denominator": null,
+      "evidence": "Agua mineral sin gas en envases de 500 ml, presentación PAQUETE, unidad UNI y moneda PYG. No se indica cuántos envases integran el paquete ni se identifica inequívocamente su tipo; no se puede calcular el volumen por unidad facturada."
+    },
+    {
+      "id": "ocds-03ad3f-461389-1/1f005996-dd4c-6e5e-b319-05c4fb57fdd1/1efeb027-23c2-63ea-b389-d51cee2d761e",
+      "spec_key": "agua|mineral|sin_gas|botella|500ml|sin_modalidad|plastico",
+      "denominator": 6,
+      "evidence": "Agua mineral sin gas en paquete de 12 botellas de 500 ml; presentación PAQUETE, unidad UNI y moneda PYG. 12 × 0,5 = 6 litros por paquete. La especificación dice material plástico, sin identificar la resina como PET ni la modalidad del envase; la referencia aislada a bidones aparece en requisitos de rotulado."
+    },
+    {
+      "id": "ocds-03ad3f-425801-1/425801-paraguay-insumos-com-s-a-3/0y+/3PnOGgnAxj3Qss7zFw==",
+      "spec_key": "toner|tn-3479|original",
+      "denominator": 1,
+      "evidence": "Cartucho de tóner Brother TN 3479, negro y original; especificación excluye genéricos, compatibles y remanufacturados y declara hasta 12.000 páginas. Unidad UNI y PYG; un cartucho por unidad, sin multipack indicado."
+    },
+    {
+      "id": "ocds-03ad3f-463961-1/1f0220ea-ac4e-69b6-bea8-2158f1af626e/1efff588-7482-6e04-8789-f9ae307d31c0",
+      "spec_key": "toner|cb436a|original",
+      "denominator": 1,
+      "evidence": "Tóner negro original HP 36A para HP 1505, unidad UNI y PYG. HP identifica el 36A como CB436A: https://www.hp.com/us-en/shop/pdp/hp-36a-black-original-laserjet-toner-cartridge . Se interpreta una unidad como un cartucho, sin multipack indicado."
+    },
+    {
+      "id": "ocds-03ad3f-416219-1/416219-printec-sa-3/j608BAVV5/0scqyiz7sGTg==",
+      "spec_key": "toner|1t02t60nl0|original",
+      "denominator": 1,
+      "evidence": "Tóner Kyocera TK-3182 con número exacto 1T02T60NL0 y 25.000 páginas; la descripción exige original y excluye compatible, genérico y remanufacturado. Presentación Unidad, unidad UNI y moneda PYG: un cartucho."
+    },
+    {
+      "id": "ocds-03ad3f-389715-1/389715-lourdes-elizabeth-gimenez-bareiro-8/2bD+0E/cckrTn/Ir3NjFOw==",
+      "spec_key": "toner|ce505a|original",
+      "denominator": 1,
+      "evidence": "Tóner negro HP 05A original/genuino; unidad UNI y moneda PYG; se exige rendimiento de hasta 2.300 páginas o superior. HP identifica el 05A como CE505A: https://www.hp.com/emea_africa-en/products/ink-toner/product-details/3723944 . Se interpreta una unidad como un cartucho, sin multipack indicado."
+    },
+    {
+      "id": "ocds-03ad3f-438978-1/1ef16c9c-d63b-6d4a-b1e7-bf824673f717/1eef1b60-0d52-6620-9445-0dd2a8e82d0e",
+      "spec_key": "toner|tk-1242|original",
+      "denominator": 1,
+      "evidence": "Tóner Kyocera TK-1242 original/genuino, negro, hasta 1.500 páginas o superior; excluye genéricos y compatibles. Presentación UNIDAD, unidad UNI y moneda PYG: un cartucho."
+    },
+    {
+      "id": "ocds-03ad3f-423938-1/423938-marcos-ramon-aquino-almando-1/bxMu3GkirMIXkVI+bxAIAw==",
+      "spec_key": null,
+      "denominator": null,
+      "evidence": "Tóner HP genuino negro 126A, pero la presentación declarada es Evento y no se indica cuántos cartuchos contiene cada evento. Unidad UNI y moneda PYG no resuelven esa ambigüedad."
+    },
+    {
+      "id": "ocds-03ad3f-423648-1/423648-intelfly-s-a-1/Cia1L3gT81leH8LCNI6PjQ==",
+      "spec_key": "toner|cf217a|original",
+      "denominator": 1,
+      "evidence": "Tóner HP negro original con SKU explícito CF217A; presentación UNIDAD, unidad UNI y moneda PYG. Una unidad corresponde a un cartucho."
+    },
+    {
+      "id": "ocds-03ad3f-431854-2/431854-port-system-s-a-1/ZaSG2t6Kbcr9yLzf/fKX/w==",
+      "spec_key": null,
+      "denominator": null,
+      "evidence": "Tóner negro 30A para HP M203 DW admite ORIGINAL / COMPATIBLE; no se determina cuál fue suministrado, y no se informa rendimiento del compatible. Unidad UNI y PYG no resuelven la condición del producto."
+    },
+    {
+      "id": "ocds-03ad3f-423648-1/423648-intelfly-s-a-1/rBN5waU08hHne7XcxUSUQQ==",
+      "spec_key": "toner|cf248a|original",
+      "denominator": 1,
+      "evidence": "Tóner HP negro original con SKU explícito CF248A; presentación UNIDAD, unidad UNI y moneda PYG. Una unidad corresponde a un cartucho."
+    },
+    {
+      "id": "ocds-03ad3f-442905-1/1ef912f4-735e-67f8-8dab-69bcffa6cb17/1ef70739-a25c-6528-9d80-ff3b1729d4e0",
+      "spec_key": null,
+      "denominator": null,
+      "evidence": "Tóner original negro para Brother HL-1212W, unidad UNI y moneda PYG; solo se identifica la impresora, no el SKU exacto del cartucho. No se infiere el SKU únicamente por compatibilidad."
+    },
+    {
+      "id": "ocds-03ad3f-423648-1/423648-intelfly-s-a-1/FkmN/xn8JWT7IrgOWvoQfg==",
+      "spec_key": "toner|cb435a|original",
+      "denominator": 1,
+      "evidence": "Tóner HP negro original con SKU explícito CB435A; presentación UNIDAD, unidad UNI y moneda PYG. Una unidad corresponde a un cartucho."
+    },
+    {
+      "id": "ocds-03ad3f-463961-1/1f0220ea-ac4e-69b6-bea8-2158f1af626e/1efff588-7488-6b1a-a3f3-f9ae307d31c0",
+      "spec_key": "toner|ce285a|original",
+      "denominator": 1,
+      "evidence": "Tóner negro original HP 85A para HP 1102, unidad UNI y PYG. HP identifica el 85A original como CE285A: https://www.hp.com/us-en/shop/pdp/hp-85a-black-original-laserjet-toner-cartridge . Se interpreta una unidad como un cartucho, sin multipack indicado."
+    },
+    {
+      "id": "ocds-03ad3f-438527-1/438527-agricola-aruana-sa-1/BQ3phQ/5Zdg3inhBaGE4mA==",
+      "spec_key": "diesel|grado_3",
+      "denominator": 1,
+      "evidence": "Gasoil diésel Tipo III; unidad LT y moneda PYG. Un precio unitario corresponde a un litro."
+    },
+    {
+      "id": "ocds-03ad3f-421863-1/421863-puente-salto-sociedad-anonima-1/OGC8pJfKqSDNvJrUbw6/Nw==",
+      "spec_key": "diesel|grado_3",
+      "denominator": 1,
+      "evidence": "Gasoil diésel Tipo III; unidad LT y moneda PYG. Un precio unitario corresponde a un litro."
+    },
+    {
+      "id": "ocds-03ad3f-459701-1/1efdf403-8857-6728-93c5-0103978c3d9d/1efc451a-4a45-6104-a306-5307574fa77a",
+      "spec_key": "diesel|grado_3",
+      "denominator": 1,
+      "evidence": "Gasoil diésel Tipo III; unidad LT y moneda PYG. Un precio unitario corresponde a un litro."
+    },
+    {
+      "id": "ocds-03ad3f-438844-1/438844-carmen-aida-caballero-delmas-1/ixbP7cP+NwxVMbGpqQHvHg==",
+      "spec_key": "diesel|grado_3",
+      "denominator": 1,
+      "evidence": "Gasoil diésel Tipo III; unidad LT y moneda PYG. Un precio unitario corresponde a un litro."
+    },
+    {
+      "id": "ocds-03ad3f-422772-1/422772-victor-hugo-mora-melgarejo-1/LlRE8Z8932ghG1q/MVifHg==",
+      "spec_key": "diesel|grado_3",
+      "denominator": 1,
+      "evidence": "Gasoil diésel Tipo III; unidad LT y moneda PYG. Aunque la ficha remite al SICP, tipo y unidad de litro constan en el registro."
+    },
+    {
+      "id": "ocds-03ad3f-405809-1/405809-duarte-torales-lorenzo-luis-1/yARjOj7MsOG9zuxyVfAcsg==",
+      "spec_key": "diesel|grado_3",
+      "denominator": 1,
+      "evidence": "Gasoil diésel Tipo III; unidad LT y moneda PYG. Un precio unitario corresponde a un litro."
+    },
+    {
+      "id": "ocds-03ad3f-458673-1/1efcd2e0-fd58-66de-ac47-b58e0b824793/1efb3fb9-e9b9-6968-9432-919cc8c76001",
+      "spec_key": "diesel|grado_3",
+      "denominator": 1,
+      "evidence": "Gasoil diésel Tipo III; unidad LT y moneda PYG. Aunque la ficha remite al SICP, tipo y unidad de litro constan en el registro."
+    },
+    {
+      "id": "ocds-03ad3f-404646-1/404646-transportcom-transportes-combustibles-s-a-1/WscAe1BaXwaj52ubVF+Sjw==",
+      "spec_key": "diesel|grado_3",
+      "denominator": 1,
+      "evidence": "Gasoil diésel Tipo III; unidad LT y moneda PYG. Un precio unitario corresponde a un litro."
+    }
+  ]
+}

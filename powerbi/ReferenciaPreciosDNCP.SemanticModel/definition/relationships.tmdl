@@ -1,0 +1,4 @@
+relationship d4e8a1b2-7c3f-4a91-8b25-6f1d9c4e2a83
+	crossFilteringBehavior: oneDirection
+	fromColumn: Antecedentes.id
+	toColumn: Casos.id

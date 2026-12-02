@@ -1,0 +1,68 @@
+/// Ruta local a la carpeta que contiene powerbi.csv y powerbi_metricas.csv (por ejemplo: C:\repos\precios-py\data).
+expression CarpetaDatos = "C:\precios-py\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	queryGroup: Parametros
+
+/// Consulta compartida que lee data/powerbi.csv en UTF-8 con coma y separador decimal punto (en-US).
+expression OrigenCasosCSV =
+		let
+			CarpetaLimpia = Text.TrimEnd(Text.Trim(#"CarpetaDatos"), {"\", "/"}),
+			Separador = if Text.Contains(CarpetaLimpia, "/") and not Text.Contains(CarpetaLimpia, "\") then "/" else "\",
+			RutaArchivo = CarpetaLimpia & Separador & "powerbi.csv",
+			Origen = Csv.Document(
+				File.Contents(RutaArchivo),
+				[Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+			),
+			EncabezadosPromovidos = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+			ColumnasConNulos = {
+				"fecha", "unidad", "presentacion", "divisor", "referencia_pyg",
+				"adjudicado_unitario_pyg", "estimacion_unitaria_pyg", "inferior_pyg",
+				"superior_pyg", "metodo", "motivo", "fuente_url", "convocatoria_url",
+				"par1_precio", "par1_comprador", "par1_fecha", "par1_url",
+				"par2_precio", "par2_comprador", "par2_fecha", "par2_url",
+				"par3_precio", "par3_comprador", "par3_fecha", "par3_url"
+			},
+			VaciosComoNulo = Table.ReplaceValue(
+				EncabezadosPromovidos,
+				"",
+				null,
+				Replacer.ReplaceValue,
+				ColumnasConNulos
+			),
+			TiposAplicados = Table.TransformColumnTypes(
+				VaciosComoNulo,
+				{
+					{"id", type text},
+					{"familia", type text},
+					{"descripcion", type text},
+					{"comprador", type text},
+					{"fecha", type date},
+					{"unidad", type text},
+					{"presentacion", type text},
+					{"divisor", type number},
+					{"referencia_pyg", type number},
+					{"adjudicado_unitario_pyg", type number},
+					{"estimacion_unitaria_pyg", type number},
+					{"inferior_pyg", type number},
+					{"superior_pyg", type number},
+					{"metodo", type text},
+					{"motivo", type text},
+					{"fuente_url", type text},
+					{"convocatoria_url", type text},
+					{"par1_precio", type number},
+					{"par1_comprador", type text},
+					{"par1_fecha", type date},
+					{"par1_url", type text},
+					{"par2_precio", type number},
+					{"par2_comprador", type text},
+					{"par2_fecha", type date},
+					{"par2_url", type text},
+					{"par3_precio", type number},
+					{"par3_comprador", type text},
+					{"par3_fecha", type date},
+					{"par3_url", type text}
+				},
+				"en-US"
+			)
+		in
+			TiposAplicados
+	queryGroup: Origenes

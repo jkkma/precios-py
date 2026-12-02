@@ -1,0 +1,562 @@
+{
+  "as_of": "2025-12-31",
+  "cases": [
+    {
+      "id": "catalog-2024-12-31-papel-caja",
+      "kind": "catalog",
+      "family": "Papel A4",
+      "title": "Papel blanco A4 de 75 g/m², caja de 10 resmas de 500 hojas",
+      "buyer": null,
+      "date": "2024-12-31",
+      "source_url": null,
+      "tender_url": null,
+      "unit": "500 hojas A4",
+      "raw_unit": "caja de 10 resmas",
+      "divisor": 10.0,
+      "reference": null,
+      "observed": null,
+      "estimate": 26500.0,
+      "low": 19080.0,
+      "high": 35200.0,
+      "method": "Mediana histórica",
+      "reason": "Mediana de 9 compras públicas comparables de 8 compradores en los 365 días anteriores al 31/12/2024. Los límites son los percentiles 10 y 90 de precios observados. Se enlazan las tres adjudicaciones comparables de publicación más reciente en la DNCP.",
+      "peers": [
+        {
+          "title": "Papel tamano A4",
+          "buyer": "Ministerio de Salud Pública y Bienestar Social (MSPBS)",
+          "date": "2024-06-20",
+          "price": 26500.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/358954-adquisicion-papeles-varios-dependencias-digesa-criterios-sustentables-1-1718874020.651511"
+        },
+        {
+          "title": "Papel tamaño A4",
+          "buyer": "Universidad Nacional de Asunción (UNA)",
+          "date": "2024-05-22",
+          "price": 21955.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/358404-adquisicion-utiles-papelerias-oficina-criterios-sustentabilidad-1-1716370662.184578"
+        },
+        {
+          "title": "Papel ultra blanco alcalino, tamaño A4 (210mm x 297mm), en resmas de 500 unidades, con gramaje de 75g/m2.",
+          "buyer": "Municipalidad de Hernandarias",
+          "date": "2024-04-15",
+          "price": 35000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/438573-adquisicion-productos-papel-carton-criterio-sustentabilidad-ad-referendum-2024-1-1713167086.952404"
+        }
+      ]
+    },
+    {
+      "id": "catalog-2025-12-31-agua-botella",
+      "kind": "catalog",
+      "family": "Agua envasada",
+      "title": "Agua mineral sin gas en botella de 500 mL",
+      "buyer": null,
+      "date": "2025-12-31",
+      "source_url": null,
+      "tender_url": null,
+      "unit": "litro",
+      "raw_unit": "botella de 500 mL",
+      "divisor": 0.5,
+      "reference": null,
+      "observed": null,
+      "estimate": 3180.0,
+      "low": 2870.0,
+      "high": 28600.0,
+      "method": "Mediana histórica",
+      "reason": "Mediana de 8 compras públicas comparables de 7 compradores en los 365 días anteriores al 31/12/2025. Los límites son los percentiles 10 y 90 de precios observados. Se enlazan las tres adjudicaciones comparables de publicación más reciente en la DNCP.",
+      "peers": [
+        {
+          "title": "Agua mineral sin gas de 500 ml.",
+          "buyer": "Universidad Nacional de Asunción (UNA)",
+          "date": "2025-11-06",
+          "price": 10000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/438229-servicio-hoteleria-ceremonial-productos-alimenticios-filial-santa-rosa-aguaray-ad-re-1-1762438529.401"
+        },
+        {
+          "title": "Agua mineral sin gas, en botella de 500 ml.",
+          "buyer": "Ministerio de Defensa Nacional (MDN)",
+          "date": "2025-10-10",
+          "price": 30000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f073b3a-5f93-638c-8a83-35b5d2a85d9e-1760083158"
+        },
+        {
+          "title": "Agua 500 ml s/ gás",
+          "buyer": "Municipalidad de Naranjal",
+          "date": "2025-09-15",
+          "price": 2800.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f025db4-5df7-6450-91d5-f112c88b3def-1757947078"
+        }
+      ]
+    },
+    {
+      "id": "catalog-2025-12-31-agua-paquete",
+      "kind": "catalog",
+      "family": "Agua envasada",
+      "title": "Agua mineral sin gas en botella de 500 mL, paquete de 12 botellas",
+      "buyer": null,
+      "date": "2025-12-31",
+      "source_url": null,
+      "tender_url": null,
+      "unit": "litro",
+      "raw_unit": "paquete de 12 botellas de 500 mL",
+      "divisor": 6.0,
+      "reference": null,
+      "observed": null,
+      "estimate": 3180.0,
+      "low": 2870.0,
+      "high": 28600.0,
+      "method": "Mediana histórica",
+      "reason": "Mediana de 8 compras públicas comparables de 7 compradores en los 365 días anteriores al 31/12/2025. Los límites son los percentiles 10 y 90 de precios observados. Se enlazan las tres adjudicaciones comparables de publicación más reciente en la DNCP.",
+      "peers": [
+        {
+          "title": "Agua mineral sin gas de 500 ml.",
+          "buyer": "Universidad Nacional de Asunción (UNA)",
+          "date": "2025-11-06",
+          "price": 10000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/438229-servicio-hoteleria-ceremonial-productos-alimenticios-filial-santa-rosa-aguaray-ad-re-1-1762438529.401"
+        },
+        {
+          "title": "Agua mineral sin gas, en botella de 500 ml.",
+          "buyer": "Ministerio de Defensa Nacional (MDN)",
+          "date": "2025-10-10",
+          "price": 30000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f073b3a-5f93-638c-8a83-35b5d2a85d9e-1760083158"
+        },
+        {
+          "title": "Agua 500 ml s/ gás",
+          "buyer": "Municipalidad de Naranjal",
+          "date": "2025-09-15",
+          "price": 2800.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f025db4-5df7-6450-91d5-f112c88b3def-1757947078"
+        }
+      ]
+    },
+    {
+      "id": "catalog-2025-12-31-toner-ce285a",
+      "kind": "catalog",
+      "family": "Tóner negro",
+      "title": "Cartucho de tóner original HP CE285A, negro",
+      "buyer": null,
+      "date": "2025-12-31",
+      "source_url": null,
+      "tender_url": null,
+      "unit": "cartucho negro",
+      "raw_unit": "cartucho",
+      "divisor": 1,
+      "reference": null,
+      "observed": null,
+      "estimate": 680000.0,
+      "low": 544000.0,
+      "high": 716198.0,
+      "method": "Mediana histórica",
+      "reason": "Mediana de 5 compras públicas comparables de 4 compradores en los 365 días anteriores al 31/12/2025. Los límites son los percentiles 10 y 90 de precios observados. Se enlazan las tres adjudicaciones comparables de publicación más reciente en la DNCP.",
+      "peers": [
+        {
+          "title": "Tóner para impresora HP 85A original y/o genuino de la marca del equipo - negro",
+          "buyer": "Instituto Nacional de Desarrollo Rural y de la Tierra (INDERT)",
+          "date": "2025-08-12",
+          "price": 730330.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1ef4b596-f671-6704-9292-21602e79b796-1755001424"
+        },
+        {
+          "title": "Tóner para impresora negro (original) CE285A",
+          "buyer": "Municipalidad de Presidente Franco",
+          "date": "2025-08-12",
+          "price": 695000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f0371c2-d7ec-65ee-8e55-4b8859ab562e-1754989746"
+        },
+        {
+          "title": "Cartucho de Tóner para Impresora marca HP LaserJet P1102w Color negro (genuino) Cartucho Hp 85A.",
+          "buyer": "Universidad Nacional del Este (UNE)",
+          "date": "2025-06-11",
+          "price": 680000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f0032f4-5569-6578-90e1-1f8a7cd3dabe-1749646371"
+        }
+      ]
+    },
+    {
+      "id": "catalog-2024-12-31-papel-resma",
+      "kind": "catalog",
+      "family": "Papel A4",
+      "title": "Papel blanco A4 de 75 g/m², resma de 500 hojas",
+      "buyer": null,
+      "date": "2024-12-31",
+      "source_url": null,
+      "tender_url": null,
+      "unit": "500 hojas A4",
+      "raw_unit": "resma de 500 hojas",
+      "divisor": 1.0,
+      "reference": null,
+      "observed": null,
+      "estimate": 26500.0,
+      "low": 19080.0,
+      "high": 35200.0,
+      "method": "Mediana histórica",
+      "reason": "Mediana de 9 compras públicas comparables de 8 compradores en los 365 días anteriores al 31/12/2024. Los límites son los percentiles 10 y 90 de precios observados. Se enlazan las tres adjudicaciones comparables de publicación más reciente en la DNCP.",
+      "peers": [
+        {
+          "title": "Papel tamano A4",
+          "buyer": "Ministerio de Salud Pública y Bienestar Social (MSPBS)",
+          "date": "2024-06-20",
+          "price": 26500.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/358954-adquisicion-papeles-varios-dependencias-digesa-criterios-sustentables-1-1718874020.651511"
+        },
+        {
+          "title": "Papel tamaño A4",
+          "buyer": "Universidad Nacional de Asunción (UNA)",
+          "date": "2024-05-22",
+          "price": 21955.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/358404-adquisicion-utiles-papelerias-oficina-criterios-sustentabilidad-1-1716370662.184578"
+        },
+        {
+          "title": "Papel ultra blanco alcalino, tamaño A4 (210mm x 297mm), en resmas de 500 unidades, con gramaje de 75g/m2.",
+          "buyer": "Municipalidad de Hernandarias",
+          "date": "2024-04-15",
+          "price": 35000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/438573-adquisicion-productos-papel-carton-criterio-sustentabilidad-ad-referendum-2024-1-1713167086.952404"
+        }
+      ]
+    },
+    {
+      "id": "catalog-2024-12-31-agua-botella",
+      "kind": "catalog",
+      "family": "Agua envasada",
+      "title": "Agua mineral sin gas en botella de 500 mL",
+      "buyer": null,
+      "date": "2024-12-31",
+      "source_url": null,
+      "tender_url": null,
+      "unit": "litro",
+      "raw_unit": "botella de 500 mL",
+      "divisor": 0.5,
+      "reference": null,
+      "observed": null,
+      "estimate": 3262.0,
+      "low": 2562.8,
+      "high": 26600.0,
+      "method": "Mediana histórica",
+      "reason": "Mediana de 8 compras públicas comparables de 7 compradores en los 365 días anteriores al 31/12/2024. Los límites son los percentiles 10 y 90 de precios observados. Se enlazan las tres adjudicaciones comparables de publicación más reciente en la DNCP.",
+      "peers": [
+        {
+          "title": "Agua mineral sin gas, en botella de 500 ml.",
+          "buyer": "Municipalidad de Hernandarias",
+          "date": "2024-10-10",
+          "price": 28000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1ef490aa-cd7f-64c4-bd7e-05fed134dfba-1728575543"
+        },
+        {
+          "title": "Agua mineral sin gas, en botella de 500 ml.",
+          "buyer": "Presidencia de la República",
+          "date": "2024-09-18",
+          "price": 2760.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1eef7656-2d38-6024-85d2-e1e78d26690b-1726678956"
+        },
+        {
+          "title": "Agua mineral sin gas, en botella de 500 ml.",
+          "buyer": "Municipalidad de Presidente Franco",
+          "date": "2024-08-13",
+          "price": 26000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1eeafaf5-f553-6d00-a024-391b9cbef980-1723537441"
+        }
+      ]
+    },
+    {
+      "id": "catalog-2024-12-31-agua-paquete",
+      "kind": "catalog",
+      "family": "Agua envasada",
+      "title": "Agua mineral sin gas en botella de 500 mL, paquete de 12 botellas",
+      "buyer": null,
+      "date": "2024-12-31",
+      "source_url": null,
+      "tender_url": null,
+      "unit": "litro",
+      "raw_unit": "paquete de 12 botellas de 500 mL",
+      "divisor": 6.0,
+      "reference": null,
+      "observed": null,
+      "estimate": 3262.0,
+      "low": 2562.8,
+      "high": 26600.0,
+      "method": "Mediana histórica",
+      "reason": "Mediana de 8 compras públicas comparables de 7 compradores en los 365 días anteriores al 31/12/2024. Los límites son los percentiles 10 y 90 de precios observados. Se enlazan las tres adjudicaciones comparables de publicación más reciente en la DNCP.",
+      "peers": [
+        {
+          "title": "Agua mineral sin gas, en botella de 500 ml.",
+          "buyer": "Municipalidad de Hernandarias",
+          "date": "2024-10-10",
+          "price": 28000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1ef490aa-cd7f-64c4-bd7e-05fed134dfba-1728575543"
+        },
+        {
+          "title": "Agua mineral sin gas, en botella de 500 ml.",
+          "buyer": "Presidencia de la República",
+          "date": "2024-09-18",
+          "price": 2760.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1eef7656-2d38-6024-85d2-e1e78d26690b-1726678956"
+        },
+        {
+          "title": "Agua mineral sin gas, en botella de 500 ml.",
+          "buyer": "Municipalidad de Presidente Franco",
+          "date": "2024-08-13",
+          "price": 26000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1eeafaf5-f553-6d00-a024-391b9cbef980-1723537441"
+        }
+      ]
+    },
+    {
+      "id": "catalog-2024-12-31-toner-ce285a",
+      "kind": "catalog",
+      "family": "Tóner negro",
+      "title": "Cartucho de tóner original HP CE285A, negro",
+      "buyer": null,
+      "date": "2024-12-31",
+      "source_url": null,
+      "tender_url": null,
+      "unit": "cartucho negro",
+      "raw_unit": "cartucho",
+      "divisor": 1,
+      "reference": null,
+      "observed": null,
+      "estimate": 550000.0,
+      "low": 481000.0,
+      "high": 664200.0,
+      "method": "Mediana histórica",
+      "reason": "Mediana de 5 compras públicas comparables de 4 compradores en los 365 días anteriores al 31/12/2024. Los límites son los percentiles 10 y 90 de precios observados. Se enlazan las tres adjudicaciones comparables de publicación más reciente en la DNCP.",
+      "peers": [
+        {
+          "title": "Tóner impresora HP LASERJET P1102W 85A.",
+          "buyer": "Corte Suprema de Justicia (CSJ)",
+          "date": "2024-09-20",
+          "price": 600000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1ef28119-b2a6-6ad2-92a7-a5dd641d2410-1726828680"
+        },
+        {
+          "title": "Tóner para Impresora marca HP LaserJet P1102w Color negro (genuino) Cartucho  N° 85A.",
+          "buyer": "Universidad Nacional del Este (UNE)",
+          "date": "2024-08-19",
+          "price": 707000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1eef8c9f-30b3-6a3c-9b6c-c7ce3fef524d-1724075185"
+        },
+        {
+          "title": "Toner para impresora negro (original). Toner negro HP 85A (CE285A) negro para impresora HP Laserjet P1102w. Original de la marca del equipo",
+          "buyer": "Universidad Nacional de Asunción (UNA)",
+          "date": "2024-05-24",
+          "price": 449000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/358344-adquisicion-tintas-cintas-toners-impresoras-fotocopiadoras-1-1716546082.559996"
+        }
+      ]
+    },
+    {
+      "id": "ocds-03ad3f-470584-1/1f05833d-f9e6-679c-b613-bd153ade0d72/1f03a604-439d-608e-8562-213eab762ef2",
+      "family": "Agua envasada",
+      "title": "Agua 500 ml s/ gás",
+      "buyer": "Municipalidad de Naranjal",
+      "date": "2025-06-09",
+      "source_url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f025db4-5df7-6450-91d5-f112c88b3def-1757947078",
+      "tender_url": "https://www.contrataciones.gov.py/documentos/download/pliego/1f025db4-5df7-6450-91d5-f112c88b3def/1/json",
+      "unit": "litro",
+      "raw_unit": "unidad de compra publicada",
+      "divisor": 0.5,
+      "reference": null,
+      "observed": 2800.0,
+      "estimate": 3400.0,
+      "low": 2844.0,
+      "high": 28000.0,
+      "method": "Mediana histórica",
+      "reason": "El rango muestra los percentiles 10 y 90 de los precios comparables publicados. El piloto todavía no supera la auditoría de normalización exigida para publicar el modelo.",
+      "peers": [
+        {
+          "title": "Agua mineral sin gas, en botella de 500 ml. con tapa rosca sellada. Con fecha de vencimiento como mínimo de 30 días desde el momento de la entrega.",
+          "buyer": "Honorable Cámara de Senadores",
+          "date": "2025-05-08",
+          "price": 2900.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/439332-provision-agua-mineral-honorable-camara-senadores-1-1746706027.757"
+        },
+        {
+          "title": "Agua mineral sin gas, en botella de 500 ml.",
+          "buyer": "Municipalidad de Hernandarias",
+          "date": "2025-04-24",
+          "price": 28000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1efeb00f-1491-6a8c-9147-eb188d7728c8-1745490713"
+        },
+        {
+          "title": "Agua mineral sin gas, en botella de 500 ml.",
+          "buyer": "Presidencia de la República",
+          "date": "2025-03-31",
+          "price": 2960.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1efa2717-af4b-618e-bd29-4f23db9a99bc-1743438612"
+        }
+      ]
+    },
+    {
+      "id": "ocds-03ad3f-449338-1/1efa8561-602f-61ce-b851-5d2ffbe39e69/1ef50e02-23f8-6006-9c08-c9a53fe4b8b9",
+      "family": "Tóner negro",
+      "title": "Tóner para impresora HP 85A original y/o genuino de la marca del equipo - negro",
+      "buyer": "Instituto Nacional de Desarrollo Rural y de la Tierra (INDERT)",
+      "date": "2024-09-26",
+      "source_url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1ef4b596-f671-6704-9292-21602e79b796-1755001424",
+      "tender_url": "https://www.contrataciones.gov.py/documentos/download/pliego/1ef4b596-f671-6704-9292-21602e79b796/1/json",
+      "unit": "cartucho negro",
+      "raw_unit": "unidad de compra publicada",
+      "divisor": 1,
+      "reference": null,
+      "observed": 730330.0,
+      "estimate": 575000.0,
+      "low": 489000.0,
+      "high": 733500.0,
+      "method": "Mediana histórica",
+      "reason": "El rango muestra los percentiles 10 y 90 de los precios comparables publicados. El piloto todavía no supera la auditoría de normalización exigida para publicar el modelo.",
+      "peers": [
+        {
+          "title": "Tóner impresora HP LASERJET P1102W 85A.",
+          "buyer": "Corte Suprema de Justicia (CSJ)",
+          "date": "2024-09-20",
+          "price": 600000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1ef28119-b2a6-6ad2-92a7-a5dd641d2410-1726828680"
+        },
+        {
+          "title": "Tóner para Impresora marca HP LaserJet P1102w Color negro (genuino) Cartucho  N° 85A.",
+          "buyer": "Universidad Nacional del Este (UNE)",
+          "date": "2024-08-19",
+          "price": 707000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1eef8c9f-30b3-6a3c-9b6c-c7ce3fef524d-1724075185"
+        },
+        {
+          "title": "Toner para impresora negro (original). Toner negro HP 85A (CE285A) negro para impresora HP Laserjet P1102w. Original de la marca del equipo",
+          "buyer": "Universidad Nacional de Asunción (UNA)",
+          "date": "2024-05-24",
+          "price": 449000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/358344-adquisicion-tintas-cintas-toners-impresoras-fotocopiadoras-1-1716546082.559996"
+        }
+      ]
+    },
+    {
+      "id": "ocds-03ad3f-463961-1/1f0220ea-ac4e-69b6-bea8-2158f1af626e/1efff588-7488-6b1a-a3f3-f9ae307d31c0",
+      "family": "Tóner negro",
+      "title": "Tóner para impresora negro original 85A para HP 1102",
+      "buyer": "Universidad Nacional de Asunción (UNA)",
+      "date": "2025-03-24",
+      "source_url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1efff540-49d4-6b0a-81fa-25531579977e-1747066260",
+      "tender_url": "https://www.contrataciones.gov.py/documentos/download/pliego/1efff540-49d4-6b0a-81fa-25531579977e/1/json",
+      "unit": "cartucho negro",
+      "raw_unit": "unidad de compra publicada",
+      "divisor": 1,
+      "reference": null,
+      "observed": 540000.0,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "method": "Sin referencia",
+      "reason": "Se requieren 5 procesos comparables de 2 compradores en los últimos 365 días.",
+      "peers": [
+        {
+          "title": "Tóner impresora HP LASERJET P1102W 85A.",
+          "buyer": "Corte Suprema de Justicia (CSJ)",
+          "date": "2024-09-20",
+          "price": 600000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1ef28119-b2a6-6ad2-92a7-a5dd641d2410-1726828680"
+        },
+        {
+          "title": "Tóner para Impresora marca HP LaserJet P1102w Color negro (genuino) Cartucho  N° 85A.",
+          "buyer": "Universidad Nacional del Este (UNE)",
+          "date": "2024-08-19",
+          "price": 707000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1eef8c9f-30b3-6a3c-9b6c-c7ce3fef524d-1724075185"
+        },
+        {
+          "title": "Toner para impresora negro (original). Toner negro HP 85A (CE285A) negro para impresora HP Laserjet P1102w. Original de la marca del equipo",
+          "buyer": "Universidad Nacional de Asunción (UNA)",
+          "date": "2024-05-24",
+          "price": 449000.0,
+          "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/358344-adquisicion-tintas-cintas-toners-impresoras-fotocopiadoras-1-1716546082.559996"
+        }
+      ]
+    },
+    {
+      "id": "ocds-03ad3f-463338-1/1f078ff1-9bb6-60ce-bc6a-4312b17fdf8a/1f06baaa-6c98-6fca-ad30-673197747f53",
+      "family": "Papel A4",
+      "title": "Resmas tamaño A4",
+      "buyer": "Municipalidad de Gral. Elizardo Aquino",
+      "date": "2025-07-31",
+      "source_url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f062790-ace1-67ec-99b1-8db43565ad46-1763652149",
+      "tender_url": "https://www.contrataciones.gov.py/documentos/download/pliego/1f062790-ace1-67ec-99b1-8db43565ad46/1/json",
+      "unit": "",
+      "raw_unit": "unidad de compra publicada",
+      "divisor": null,
+      "reference": null,
+      "observed": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "method": "Sin referencia",
+      "reason": "Falta un gramaje único y verificable para el papel A4.",
+      "peers": []
+    },
+    {
+      "id": "ocds-03ad3f-469693-1/1f0af49f-2aaf-637e-82b9-b5a7bf4472d9/1f099562-f51c-6f96-89ee-ab1458a61fbb",
+      "family": "Agua envasada",
+      "title": "Bidones de Agua Mineral de 20 litros",
+      "buyer": "Ministerio de Educación y Ciencias (MEC)",
+      "date": "2025-10-04",
+      "source_url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f09953d-26e1-682c-b848-c76361b219ee-1763647435",
+      "tender_url": "https://www.contrataciones.gov.py/documentos/download/pliego/1f09953d-26e1-682c-b848-c76361b219ee/1/json",
+      "unit": "",
+      "raw_unit": "unidad de compra publicada",
+      "divisor": null,
+      "reference": null,
+      "observed": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "method": "Sin referencia",
+      "reason": "Falta confirmar si el agua es con gas o sin gas.",
+      "peers": []
+    },
+    {
+      "id": "ocds-03ad3f-469091-1/1f0b5997-ac8c-6970-8acc-2fb30705ad44/1f09a20e-e257-6d4e-953b-ffb48dc0e2aa",
+      "family": "Tóner negro",
+      "title": "TONER COMPATIBLE PARA IMPRESORA HP LASERJET PRO M102W",
+      "buyer": "Universidad Nacional de Pilar (UNP)",
+      "date": "2025-10-10",
+      "source_url": "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/releases/id/1f099572-5756-6130-b0e5-07535674c196-1765368969",
+      "tender_url": "https://www.contrataciones.gov.py/documentos/download/pliego/1f099572-5756-6130-b0e5-07535674c196/1/json",
+      "unit": "",
+      "raw_unit": "unidad de compra publicada",
+      "divisor": null,
+      "reference": null,
+      "observed": null,
+      "estimate": null,
+      "low": null,
+      "high": null,
+      "method": "Sin referencia",
+      "reason": "Falta un código único del cartucho y su variante.",
+      "peers": []
+    }
+  ],
+  "metrics": {
+    "status": "Mediana histórica como referencia",
+    "experiment": "El modelo experimental de árboles aprendió cuantiles de precio a partir de la ficha del producto, la fecha y las compras anteriores. Se entrenó con 137 líneas de 89 procesos y estimó 9 de 24 precios en la primera ventana de prueba sobre fichas de adjudicación. Esta prueba se mide por separado de las convocatorias.",
+    "served": 3,
+    "total": 420,
+    "detail": "La cobertura cuenta las líneas de convocatoria con suficiente evidencia. El error logarítmico se compara en las líneas que ambos métodos pudieron estimar. Un guion indica que no hubo suficientes casos. Quedaron pendientes estos criterios del piloto: normalización validada, cobertura mínima del 50 %, mejora mínima del 10 % en ambas ventanas, suficientes compras independientes.",
+    "windows": [
+      {
+        "label": "2024-07 – 2024-12",
+        "n": 0,
+        "eligible": 179,
+        "trailing_served": 2,
+        "model_error": null,
+        "baseline_error": null,
+        "gain": null
+      },
+      {
+        "label": "2025-01 – 2025-12",
+        "n": 0,
+        "eligible": 241,
+        "trailing_served": 1,
+        "model_error": null,
+        "baseline_error": null,
+        "gain": null
+      }
+    ]
+  }
+}

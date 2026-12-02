@@ -1,0 +1,327 @@
+/// Medidas DAX en español para evaluación de cotizaciones, abstención honesta y validación histórica.
+table _Medidas
+
+	/// Valor seleccionado en el parámetro numérico OfertaIngresada (₲ 0 indica usar la referencia pública si existe).
+	measure 'Oferta ingresada (₲)' = SELECTEDVALUE( OfertaIngresada[OfertaPYG], 0 )
+		formatString: ₲ #,##0
+		displayFolder: Evaluación
+
+	/// Monto bruto por presentación a evaluar: prioriza OfertaIngresada (> 0) y si es 0 recurre a Casos[referencia_pyg].
+	measure 'Precio bruto evaluado (₲)' = ```
+			IF(
+				NOT HASONEVALUE( Casos[id] ),
+				BLANK(),
+				VAR _ingresada = [Oferta ingresada (₲)]
+				VAR _ref = SELECTEDVALUE( Casos[referencia_pyg] )
+				RETURN
+					IF(
+						_ingresada > 0,
+						_ingresada,
+						IF( NOT ISBLANK( _ref ) && _ref > 0, _ref, BLANK() )
+					)
+			)
+			```
+		formatString: ₲ #,##0
+		displayFolder: Evaluación
+
+	/// Cotización normalizada por unidad base; exige un divisor positivo independiente de si existe referencia o adjudicación.
+	measure 'Cotización normalizada (₲)' = ```
+			IF(
+				NOT HASONEVALUE( Casos[id] ),
+				BLANK(),
+				VAR _bruto = [Precio bruto evaluado (₲)]
+				VAR _div = SELECTEDVALUE( Casos[divisor] )
+				RETURN
+					IF(
+						NOT ISBLANK( _div ) && _div > 0 && NOT ISBLANK( _bruto ) && _bruto > 0,
+						DIVIDE( _bruto, _div ),
+						BLANK()
+					)
+			)
+			```
+		formatString: ₲ #,##0
+		displayFolder: Evaluación
+
+	/// Límite inferior del rango comparable normalizado; devuelve BLANK() si no hay rango válido disponible.
+	measure 'Límite inferior (₲)' = ```
+			IF(
+				NOT HASONEVALUE( Casos[id] ),
+				BLANK(),
+				VAR _inf = SELECTEDVALUE( Casos[inferior_pyg] )
+				VAR _sup = SELECTEDVALUE( Casos[superior_pyg] )
+				RETURN
+					IF( NOT ISBLANK( _inf ) && NOT ISBLANK( _sup ) && _inf > 0 && _sup >= _inf, _inf, BLANK() )
+			)
+			```
+		formatString: ₲ #,##0
+		displayFolder: Evaluación
+
+	/// Estimación central normalizada; devuelve BLANK() si el caso se abstiene o el modelo no está disponible.
+	measure 'Estimación central (₲)' = ```
+			IF(
+				NOT HASONEVALUE( Casos[id] ),
+				BLANK(),
+				VAR _est = SELECTEDVALUE( Casos[estimacion_unitaria_pyg] )
+				RETURN
+					IF( NOT ISBLANK( _est ) && _est > 0, _est, BLANK() )
+			)
+			```
+		formatString: ₲ #,##0
+		displayFolder: Evaluación
+
+	/// Límite superior del rango comparable normalizado; devuelve BLANK() si no hay rango válido disponible.
+	measure 'Límite superior (₲)' = ```
+			IF(
+				NOT HASONEVALUE( Casos[id] ),
+				BLANK(),
+				VAR _inf = SELECTEDVALUE( Casos[inferior_pyg] )
+				VAR _sup = SELECTEDVALUE( Casos[superior_pyg] )
+				RETURN
+					IF( NOT ISBLANK( _inf ) && NOT ISBLANK( _sup ) && _inf > 0 && _sup >= _inf, _sup, BLANK() )
+			)
+			```
+		formatString: ₲ #,##0
+		displayFolder: Evaluación
+
+	/// Precio adjudicado histórico normalizado del caso para contraste posterior.
+	measure 'Adjudicado histórico (₲)' = ```
+			IF(
+				NOT HASONEVALUE( Casos[id] ),
+				BLANK(),
+				VAR _obs = SELECTEDVALUE( Casos[adjudicado_unitario_pyg] )
+				RETURN
+					IF( NOT ISBLANK( _obs ) && _obs > 0, _obs, BLANK() )
+			)
+			```
+		formatString: ₲ #,##0
+		displayFolder: Evaluación
+
+	/// Texto del rango comparable o indicación honesta cuando el rango no está disponible.
+	measure 'Rango comparable (texto)' = ```
+			IF(
+				NOT HASONEVALUE( Casos[id] ),
+				"Seleccioná un caso",
+				VAR _inf = [Límite inferior (₲)]
+				VAR _sup = [Límite superior (₲)]
+				VAR _est = [Estimación central (₲)]
+				RETURN
+					SWITCH(
+						TRUE(),
+						NOT ISBLANK( _inf ) && NOT ISBLANK( _sup ), FORMAT( _inf, "₲ #,##0" ) & " – " & FORMAT( _sup, "₲ #,##0" ),
+						NOT ISBLANK( _est ), "Puntual: " & FORMAT( _est, "₲ #,##0" ),
+						"Sin rango disponible"
+					)
+			)
+			```
+		formatString: @
+		displayFolder: Evaluación
+
+	/// Texto de la cotización evaluada en guaraníes por unidad normalizada o aviso honesto si falta divisor u oferta.
+	measure 'Cotización evaluada (texto)' = ```
+			IF(
+				NOT HASONEVALUE( Casos[id] ),
+				"Seleccioná un caso",
+				VAR _cot = [Cotización normalizada (₲)]
+				VAR _div = SELECTEDVALUE( Casos[divisor] )
+				VAR _uni = COALESCE( SELECTEDVALUE( Casos[unidad] ), "unidad base" )
+				RETURN
+					SWITCH(
+						TRUE(),
+						ISBLANK( _div ) || _div <= 0, "No normalizable (sin divisor)",
+						ISBLANK( _cot ), "Ingresá una oferta (₲) arriba",
+						FORMAT( _cot, "₲ #,##0" ) & " / " & _uni
+					)
+			)
+			```
+		formatString: @
+		displayFolder: Evaluación
+
+	/// Texto del precio adjudicado histórico para contraste transparente.
+	measure 'Adjudicado histórico (texto)' = ```
+			IF(
+				NOT HASONEVALUE( Casos[id] ),
+				"Seleccioná un caso",
+				VAR _obs = [Adjudicado histórico (₲)]
+				VAR _uni = COALESCE( SELECTEDVALUE( Casos[unidad] ), "unidad base" )
+				RETURN
+					IF( ISBLANK( _obs ), "No disponible", FORMAT( _obs, "₲ #,##0" ) & " / " & _uni )
+			)
+			```
+		formatString: @
+		displayFolder: Evaluación
+
+	/// Diagnóstico principal de la cotización frente al rango, la estimación puntual o la abstención.
+	measure 'Lectura de la cotización' = ```
+			IF(
+				NOT HASONEVALUE( Casos[id] ),
+				"Elegí un caso para comparar",
+				VAR _div = SELECTEDVALUE( Casos[divisor] )
+				VAR _cot = [Cotización normalizada (₲)]
+				VAR _inf = [Límite inferior (₲)]
+				VAR _sup = [Límite superior (₲)]
+				VAR _est = [Estimación central (₲)]
+				VAR _diff = IF( NOT ISBLANK( _cot ) && NOT ISBLANK( _est ) && _est > 0, DIVIDE( _cot - _est, _est ), BLANK() )
+				RETURN
+					SWITCH(
+						TRUE(),
+						ISBLANK( _div ) || _div <= 0, "Abstención · No normalizable",
+						ISBLANK( _inf ) && ISBLANK( _est ), "Abstención · Sin referencia",
+						ISBLANK( _cot ), "Ingresá una oferta (₲) para comparar",
+						NOT ISBLANK( _inf ) && _cot < _inf, "Por debajo del rango",
+						NOT ISBLANK( _sup ) && _cot > _sup, "Por encima del rango",
+						NOT ISBLANK( _inf ) && NOT ISBLANK( _sup ), "Dentro del rango",
+						ABS( _diff ) < 0.0001, "Igual a la referencia puntual",
+						_diff > 0, FORMAT( ABS( _diff ), "0.0%" ) & " sobre la referencia",
+						FORMAT( ABS( _diff ), "0.0%" ) & " bajo la referencia"
+					)
+			)
+			```
+		formatString: @
+		displayFolder: Evaluación
+
+	/// Medida para el gráfico comparativo; devuelve BLANK() para series no disponibles (desaparición honesta del rango).
+	measure 'Valor comparativo (₲ / unidad)' = ```
+			IF(
+				NOT HASONEVALUE( Casos[id] ),
+				BLANK(),
+				SWITCH(
+					SELECTEDVALUE( SerieComparacion[Orden] ),
+					1, [Cotización normalizada (₲)],
+					2, [Límite inferior (₲)],
+					3, [Estimación central (₲)],
+					4, [Límite superior (₲)],
+					5, [Adjudicado histórico (₲)],
+					BLANK()
+				)
+			)
+			```
+		formatString: ₲ #,##0
+		displayFolder: Evaluación
+
+	/// Resumen textual de método, origen de la oferta, conversión de unidad y motivo o advertencia del caso.
+	measure 'Resumen de método y motivo' = ```
+			IF(
+				NOT HASONEVALUE( Casos[id] ),
+				"Cartera filtrada: " & FORMAT( [Total casos], "#,##0" ) & " casos (" & FORMAT( [Casos con rango], "#,##0" ) & " con rango · " & FORMAT( [Casos abstenidos o sin rango], "#,##0" ) & " sin rango/abstención). Elegí un caso e ingresá una oferta (₲) en los filtros superiores.",
+				VAR _met = COALESCE( SELECTEDVALUE( Casos[metodo] ), "Sin referencia" )
+				VAR _mot = SELECTEDVALUE( Casos[motivo] )
+				VAR _pres = COALESCE( SELECTEDVALUE( Casos[presentacion] ), "presentación original" )
+				VAR _div = SELECTEDVALUE( Casos[divisor] )
+				VAR _uni = COALESCE( SELECTEDVALUE( Casos[unidad] ), "unidad base" )
+				VAR _ing = [Oferta ingresada (₲)]
+				VAR _ref = SELECTEDVALUE( Casos[referencia_pyg] )
+				VAR _origen =
+					SWITCH(
+						TRUE(),
+						_ing > 0, "Oferta ingresada: " & FORMAT( _ing, "₲ #,##0" ),
+						NOT ISBLANK( _ref ) && _ref > 0, "Ref. pública DNCP: " & FORMAT( _ref, "₲ #,##0" ),
+						"Sin ref. pública (usá Oferta ₲ arriba)"
+					)
+				VAR _conv =
+					IF(
+						NOT ISBLANK( _div ) && _div > 0,
+						"Conversión: " & _pres & " ÷ " & FORMAT( _div, "#,##0.###" ) & " → ₲ / " & _uni,
+						"Sin divisor verificable para convertir " & _pres
+					)
+				VAR _detalle = IF( ISBLANK( _mot ) || TRIM( _mot ) = "", "Sin advertencias adicionales.", _mot )
+				RETURN
+					"Método: " & _met & " | " & _origen & " | " & _conv & " | " & _detalle
+			)
+			```
+		formatString: @
+		displayFolder: Evaluación
+
+	/// Total de casos cargados en la selección actual.
+	measure 'Total casos' = COUNTROWS( Casos )
+		formatString: #,##0
+		displayFolder: Cobertura
+
+	/// Casos con divisor positivo verificable.
+	measure 'Casos normalizados' = CALCULATE( COUNTROWS( Casos ), Casos[tiene_normalizacion] = TRUE() )
+		formatString: #,##0
+		displayFolder: Cobertura
+
+	/// Casos que disponen de rango comparable (inferior y superior válidos).
+	measure 'Casos con rango' = CALCULATE( COUNTROWS( Casos ), Casos[tiene_rango] = TRUE() )
+		formatString: #,##0
+		displayFolder: Cobertura
+
+	/// Casos abstenidos o sin rango comparable disponible.
+	measure 'Casos abstenidos o sin rango' = CALCULATE( COUNTROWS( Casos ), Casos[tiene_rango] = FALSE() )
+		formatString: #,##0
+		displayFolder: Cobertura
+
+	/// Porcentaje de casos con rango comparable sobre el total de casos.
+	measure 'Cobertura con rango (%)' = DIVIDE( [Casos con rango], [Total casos] )
+		formatString: 0.0%
+		displayFolder: Cobertura
+
+	/// Error absoluto logarítmico mediano del modelo candidato en la selección de ventanas.
+	measure 'Error del modelo' = AVERAGE( MetricasValidacion[error_modelo] )
+		formatString: 0.000
+		displayFolder: Validación histórica
+
+	/// Error absoluto logarítmico mediano de la mediana histórica comparable.
+	measure 'Error de mediana base' = AVERAGE( MetricasValidacion[error_mediana] )
+		formatString: 0.000
+		displayFolder: Validación histórica
+
+	/// Mejora relativa ponderada por cantidad de casos n; devuelve BLANK() si falta información.
+	measure 'Mejora relativa ponderada' = ```
+			VAR _num =
+				SUMX(
+					FILTER(
+						MetricasValidacion,
+						NOT ISBLANK( MetricasValidacion[mejora_relativa] ) && NOT ISBLANK( MetricasValidacion[n] )
+					),
+					MetricasValidacion[mejora_relativa] * MetricasValidacion[n]
+				)
+			VAR _den =
+				SUMX(
+					FILTER(
+						MetricasValidacion,
+						NOT ISBLANK( MetricasValidacion[mejora_relativa] ) && NOT ISBLANK( MetricasValidacion[n] )
+					),
+					MetricasValidacion[n]
+				)
+			RETURN
+				DIVIDE( _num, _den )
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Validación histórica
+
+	/// Texto legible de la mejora relativa ponderada o aviso honesto cuando no existe comparación evaluable.
+	measure 'Mejora vs. mediana (texto)' = ```
+			VAR _m = [Mejora relativa ponderada]
+			RETURN
+				IF( ISBLANK( _m ), "Sin comparación evaluable", FORMAT( _m, "+0.0%;-0.0%;0.0%" ) )
+			```
+		formatString: @
+		displayFolder: Validación histórica
+
+	/// Suma de casos evaluados en las ventanas de validación temporal.
+	measure 'Total casos evaluados' = SUM( MetricasValidacion[n] )
+		formatString: #,##0
+		displayFolder: Validación histórica
+
+	/// Estado de habilitación reportado en data/powerbi_metricas.csv.
+	measure 'Estado general de validación' = ```
+			COALESCE(
+				SELECTEDVALUE( MetricasValidacion[estado] ),
+				FIRSTNONBLANK( MetricasValidacion[estado], 1 ),
+				"Sin resultados disponibles"
+			)
+			```
+		formatString: @
+		displayFolder: Validación histórica
+
+	/// Columna técnica oculta requerida por el contenedor de medidas.
+	column Placeholder
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Placeholder]
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW("Placeholder", BLANK())
