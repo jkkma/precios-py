@@ -2,7 +2,7 @@
 
 Proyecto nativo de **Power BI Desktop (PBIP)** en español con modelo semántico en formato **TMDL** e informe en formato **PBIR**, alimentado directamente desde `../data/powerbi.csv` y `../data/powerbi_metricas.csv`.
 
-Está diseñado para que un analista o comprador público/corporativo evalúe si una cotización se encuentra dentro de lo que pagaron compradores comparables en la **DNCP (Paraguay)**, con fuentes verificables y abstención explícita cuando falta evidencia.
+Este informe acompaña el análisis y la validación del piloto con datos de la **DNCP (Paraguay)**. Para cotizar las presentaciones guiadas, usá la [demo portátil para navegador](../dist/Referencia-de-precios.html). El informe de Power BI explora las líneas históricas de convocatoria y sus métricas, con abstención explícita cuando falta evidencia.
 
 ## Estructura del proyecto
 

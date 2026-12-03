@@ -1,17 +1,23 @@
 # Referencia de precios · Compras públicas de Paraguay
 
-Una persona de compras puede ingresar una cotización en guaraníes y compararla con adjudicaciones públicas de la DNCP en la misma unidad. El prototipo cubre resmas A4, agua envasada y cartuchos negros identificables. La fecha seleccionada determina qué antecedentes se podían conocer. Los precios son nominales y corresponden al mercado de compras públicas paraguayo.
+La herramienta ayuda a una persona de compras a poner una cotización en contexto con adjudicaciones públicas anteriores de Paraguay.
+
+- Elegí papel A4, agua envasada o un cartucho negro identificable, junto con su presentación y la fecha de corte.
+- Ingresá el precio total de la presentación en guaraníes. El resultado muestra la conversión a una misma unidad y, cuando hay evidencia suficiente, la mediana y el rango histórico.
+- Revisá las fechas, cantidades y condiciones en las fuentes. Los precios son nominales y corresponden a compras públicas.
+- Si faltan datos para identificar una presentación o no hay suficientes compras comparables, la herramienta explica la limitación.
+- La demo para navegador funciona sin conexión. Abrir las fuentes de la DNCP requiere Internet.
 
 ## Abrir la herramienta
 
 - **Navegador.** Abrí [Referencia-de-precios.html](dist/Referencia-de-precios.html). Funciona sin conexión. Los enlaces de evidencia abren la DNCP y requieren Internet.
-- **Power BI Desktop para Windows.** Extraé [Precios-PY-Power-BI.zip](dist/Precios-PY-Power-BI.zip), abrí `powerbi/ReferenciaPreciosDNCP.pbip`, configurá el parámetro `CarpetaDatos` con la ruta absoluta a la carpeta `data` extraída y actualizá. El proyecto incluye una página de cotizaciones y otra de validación. [Guía del informe](powerbi/README.md)
+- **Power BI para análisis y validación.** En Power BI Desktop para Windows, extraé [Precios-PY-Power-BI.zip](dist/Precios-PY-Power-BI.zip), abrí `powerbi/ReferenciaPreciosDNCP.pbip`, configurá el parámetro `CarpetaDatos` con la ruta absoluta a la carpeta `data` extraída y actualizá. El proyecto incluye una página de cotizaciones y otra de validación. [Guía del informe](powerbi/README.md)
 
 ## Probar una cotización
 
-Elegí la caja de diez resmas A4 de 500 hojas y 75 g/m². Escribí **280000** y pulsá **Comparar oferta**. La herramienta divide por diez y muestra **₲ 28.000 por resma**, la mediana del período y hasta tres adjudicaciones anteriores. Para el corte del 31/12/2024, la mediana fue de **₲ 26.500 por resma** en nueve compras de ocho instituciones. El importe de este ejercicio es una cotización de ejemplo. Cada antecedente tiene un comprador, una fecha y una fuente oficial.
+Elegí papel A4 y la caja de diez resmas de 500 hojas. Podés pulsar **Probar ejemplo: ₲ 280.000 por caja de 10 resmas**, o escribir **280.000**, **280000** o pegar **Gs. 280.000** y pulsar **Comparar oferta**. La herramienta interpreta ₲ 280.000 por caja y muestra **₲ 28.000 por resma**. El resultado identifica la fecha de corte, la mediana disponible y las compras que la sustentan. Los montos de los ejemplos son ilustrativos.
 
-El selector también permite reproducir convocatorias. Podés consultar las especificaciones originales, comparar un precio y luego revelar la adjudicación conocida posteriormente. Si falta el contenido de la caja, la moneda o la evidencia para comparar, la pantalla explica por qué se abstiene.
+El botón **Ver una compra histórica** permite reproducir convocatorias. Podés consultar las especificaciones originales, comparar un precio y luego revelar la adjudicación conocida posteriormente. Si falta el contenido de la caja, la moneda o la evidencia para comparar, la pantalla explica por qué se abstiene.
 
 ## Modelo y evaluación
 
@@ -29,12 +35,12 @@ Un segundo experimento entrena árboles de cuantiles sobre fichas de adjudicaci�
 | --- | --- |
 | Evidencia de apertura | 1.337 líneas de 311 convocatorias distintas |
 | Historial de adjudicaciones | 6.194 líneas publicadas de 2021 a 2025 |
-| Mediana disponible en la validación | 2 de 179 líneas en julio–diciembre de 2024 y 1 de 241 en 2025 |
+| Mediana disponible en la validación | 2 de 179 líneas en julio–diciembre de 2024 y 0 de 241 en 2025 |
 | Comparación con precio referencial del comprador | 0 de las 420 líneas con un precio referencial verificable al abrir la convocatoria |
 | Auditoría final de normalización | 28 líneas revisadas. En las familias del piloto, 5 de 8 aceptadas coincidieron exactamente en clave y divisor. Dos de las tres discrepancias de clave involucraron representación de SKU o alias. |
-| Modelo experimental de adjudicaciones | 137 líneas de 89 procesos para entrenar. En la primera ventana pudo estimar 9 de 24 casos. Los intervalos contuvieron 8 de los 9 precios. Solo tres casos permitieron compararlo con la mediana. |
+| Modelo experimental de adjudicaciones | 138 líneas de 90 procesos para entrenar. En la primera ventana pudo estimar 6 de 20 casos. Los intervalos contuvieron 5 de los 6 precios. Ningún caso permitió compararlo con la mediana. En la segunda ventana estimó 0 de 37 casos. |
 
-Las cotizaciones guiadas ofrecen ocho combinaciones de producto, presentación y fecha con suficiente historial. El piloto de predicción en convocatoria no consiguió entrenamiento y calibración suficientes en ninguna de las dos ventanas. La herramienta muestra medianas y rangos descriptivos. El experimento de adjudicación tiene su propio [artefacto de scikit-learn](data/experimental_quantile.joblib).
+Seis de las diez combinaciones guiadas de producto, presentación y fecha tienen una mediana. El selector indica cuándo falta evidencia para calcularla. El piloto de predicción en convocatoria no consiguió entrenamiento y calibración suficientes en ninguna de las dos ventanas. La herramienta muestra medianas y rangos descriptivos. El experimento de adjudicación tiene su propio [artefacto de scikit-learn](data/experimental_quantile.joblib).
 
 ## Reproducir con los datos incluidos
 

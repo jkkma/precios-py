@@ -4,7 +4,7 @@ import json
 from datetime import date, timedelta
 from pathlib import Path
 
-from pipeline.quote_catalog import catalog_cases
+from pipeline.quote_catalog import catalog_cases, display_peer, evidence_links
 
 ROOT = Path(__file__).resolve().parents[1]
 FAMILIES = {"papel": "Papel A4", "agua": "Agua envasada", "toner": "Tóner negro", "diesel": "Diésel"}
@@ -22,25 +22,23 @@ def case_from(row, source, histories):
     for peer in row["peers"][:3]:
         if peer["id"] not in histories:
             raise ValueError(f"Unknown historical award {peer['id']}")
-        prior = histories[peer["id"]]
-        peers.append({
-            "title": prior["description"], "buyer": prior.get("buyer_name") or peer["buyer"], "date": peer["known_date"][:10],
-            "price": peer["price_normalized"], "url": peer["source_url"],
-        })
+        peers.append(display_peer(peer, histories[peer["id"]]))
     raw_unit = source.get("presentation") or source.get("unit")
     if not raw_unit or str(raw_unit).strip().upper() in {"UNI", "UNIDAD", "EVENTO"}:
         raw_unit = "unidad de compra publicada"
     reason = row.get("reason") or ""
     if row.get("interval_kind") == "historical_percentiles":
         reason = "El rango muestra los percentiles 10 y 90 de los precios comparables publicados."
-    if row.get("warnings"):
-        reason = " ".join(filter(None, [reason, *row["warnings"]]))
+    links = evidence_links(source, row["source_url"])
     return {
         "id": row["id"], "family": FAMILIES[row["family"]], "title": row["description"],
-        "buyer": source.get("buyer_name") or row["buyer"], "date": row["tender_date"][:10], "source_url": row["source_url"],
+        "product_id": row["family"], "product_label": FAMILIES[row["family"]],
+        "buyer": source.get("buyer_name") or row["buyer"], "date": row["tender_date"][:10], "source_url": links["url"],
+        "process_id": links["process_id"], "portal_url": links["portal_url"],
         "tender_url": row["tender_url"], "unit": (row.get("basis") or "").removeprefix("PYG por "),
         "raw_unit": raw_unit, "divisor": row["denominator"], "reference": source.get("reference"),
         "observed": row["price_normalized"], "estimate": row["point"], "low": row["low"], "high": row["high"],
+        "peer_count": row.get("peer_count", len(peers)), "peer_buyer_count": row.get("peer_buyer_count"),
         "method": METHODS.get(row.get("method"), "Sin referencia"), "reason": reason, "peers": peers,
     }
 
@@ -135,9 +133,12 @@ def export(root=ROOT):
     evaluation = json.loads((data / "evaluation.json").read_text(encoding="utf-8"))
     histories = dict(sources)
     archive = []
+    peer_manifest = data / "peer_sources.json"
+    award_pages = json.loads(peer_manifest.read_text(encoding="utf-8")).get("award_pages", {}) if peer_manifest.exists() else {}
     with (data / "peer_history.jsonl").open(encoding="utf-8") as lines:
         for line in lines:
             archived = json.loads(line)
+            archived["portal_url"] = award_pages.get(archived.get("release_id"))
             histories[archived["id"]] = archived
             archive.append(archived)
     cases = [

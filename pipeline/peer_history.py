@@ -11,6 +11,8 @@ from zipfile import ZipFile
 
 import requests
 
+from pipeline.source_links import award_page
+
 
 CODES = {"14111507-002": "papel", "50202310-9997": "agua", "50202310-9990": "agua", "44103103-001": "toner"}
 API = "https://www.contrataciones.gov.py/datos/api/v3/doc/ocds"
@@ -19,6 +21,7 @@ RELEASE = "compiledRelease/"
 AWARD = RELEASE + "awards/0/"
 ITEM = AWARD + "items/0/"
 ATTR = ITEM + "attributes/0/"
+DOCUMENT = AWARD + "documents/0/"
 
 
 def rows(archive, filename):
@@ -91,6 +94,20 @@ def history_from(archive):
         elif name in {"descripción", "descripcion", "relación de medida", "relacion de medida",
                       "rendimiento", "modelo", "especificaciones técnicas", "especificaciones tecnicas"}:
             row["specs"] = " ".join([row["specs"], value]).strip()
+    # The exact archived award links its own readable summary. Keep the
+    # timestamped release as the evidence URL so the quoted price is reproducible.
+    if "awa_documents.csv" in archive.namelist():
+        awards_with_items = {(rid, aid) for rid, aid, _ in selected}
+        pages = {}
+        for document in rows(archive, "awa_documents.csv"):
+            rid, aid = document[RELEASE + "id"], document[AWARD + "id"]
+            if (rid, aid) in awards_with_items:
+                url = award_page(document.get(DOCUMENT + "url"), calls[rid][0])
+                if url:
+                    pages.setdefault((rid, aid), url)
+        for (rid, aid, _), item in selected.items():
+            if (rid, aid) in pages:
+                item["portal_url"] = pages[rid, aid]
     return selected.values()
 
 
@@ -142,12 +159,19 @@ def main():
                        "sha256": digest, "matching_rows": count})
         print(f"{year}: {count} matching rows", flush=True)
     ordered = sorted(unique.values(), key=lambda r: (r["known_date"], r["id"]))
+    award_pages = {}
     with (args.output / "peer_history.jsonl").open("w", encoding="utf-8") as f:
         for row in ordered:
+            # Keep the price snapshot stable for the opening pipeline's file
+            # digests. Each page is a human-readable view of the same release.
+            portal_url = row.pop("portal_url", None)
+            if portal_url:
+                award_pages.setdefault(row["release_id"], portal_url)
             f.write(json.dumps(row, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n")
     (args.output / "peer_sources.json").write_text(json.dumps({
         "role": "retrieval_only", "codes": CODES, "unique_rows": len(ordered), "archives": inputs,
         "version_policy": "Earliest observed active snapshot for each OCID/award/item. Eligibility starts at that version's compiledRelease/date. Later revisions are outside this series.",
+        "award_pages": award_pages,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

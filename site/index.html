@@ -1,24 +1,21 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-PY">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Una herramienta exploratoria para comparar cotizaciones con adjudicaciones públicas anteriores de Paraguay."
+      content="Compará una cotización con compras públicas anteriores de Paraguay."
     />
     <title>Referencia de precios | Compras públicas Paraguay</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="app.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#analisis">Saltar al análisis</a>
+    <a class="skip-link" href="#analisis">Saltar a la comparación</a>
     <header class="site-header">
       <div class="shell header-inner">
-        <a
-          class="brand"
-          href="#inicio"
-          aria-label="Referencia de precios, inicio"
+        <a class="brand" href="#inicio"
           ><span class="brand-mark" aria-hidden="true">↗</span
           ><span
             >Referencia <strong>de precios</strong
@@ -26,291 +23,209 @@
           ></a
         >
         <nav aria-label="Navegación principal">
-          <a href="#analisis">Explorar casos</a
-          ><a href="#metodologia">Metodología</a>
+          <a href="#metodologia">Cómo funciona</a>
         </nav>
-        <span class="header-note"
-          ><span class="status-dot"></span> DATOS HISTÓRICOS DNCP</span
-        >
       </div>
     </header>
     <main id="inicio">
       <section class="intro shell">
-        <div class="eyebrow">
-          <span class="eyebrow-line"></span> INTELIGENCIA DE COMPRAS
-          <span class="eyebrow-divider">/</span> PARAGUAY
-        </div>
-        <div class="intro-grid">
-          <div>
-            <h1>¿Cuánto se pagó<br />por <em>este producto?</em></h1>
-            <p class="intro-copy">
-              Poné una cotización en contexto con adjudicaciones públicas
-              anteriores. Compará la misma presentación y consultá el precio en su fuente.
-            </p>
-          </div>
-          <div class="intro-aside">
-            <span class="aside-symbol" aria-hidden="true">↗</span>
-            <p>UNIDAD DE ANÁLISIS<br /><strong>PRECIO UNITARIO</strong></p>
-            <span>Guaraníes por resma,<br />litro o cartucho.</span>
-          </div>
-        </div>
-        <div class="intro-bottom">
-          <span>EXPLORADOR DE CASOS HISTÓRICOS</span
-          ><span id="as-of">Cargando datos…</span>
-        </div>
+        <p class="eyebrow">DATOS HISTÓRICOS DE LA DNCP</p>
+        <h1>¿Cuánto te cotizaron?</h1>
+        <p>
+          Compará una oferta con compras públicas anteriores de la misma
+          presentación.
+        </p>
       </section>
-      <section class="workspace-section" id="analisis">
+      <section
+        class="workspace-section"
+        id="analisis"
+        aria-label="Comparar una oferta"
+      >
         <div class="shell">
-          <div class="section-heading">
-            <div>
-              <div class="eyebrow">
-                <span class="eyebrow-line"></span> EL ANÁLISIS
-              </div>
-              <h2>Compará una oferta</h2>
-              <p>
-                Elegí un producto o reproducí una compra histórica con los datos disponibles en su fecha.
-              </p>
-            </div>
-            <span class="section-index">01 / EXPLORAR</span>
-          </div>
           <div id="load-error" class="notice error" role="alert" hidden>
-            No se pudieron cargar los datos. Abrí este sitio desde un servidor
-            local y comprobá que <code>data.json</code> esté disponible.
+            No se pudieron cargar los datos. Abrí el archivo portátil
+            Referencia-de-precios.html o comprobá que data.json esté disponible.
           </div>
           <div class="workbench" id="workbench" hidden>
             <div class="input-panel">
-              <div class="panel-heading">
-                <span class="step">01</span>
-                <div>
-                  <h3>Elegí el producto</h3>
-                  <p>Verificá la presentación y la fecha de referencia.</p>
-                </div>
-              </div>
-              <div class="field">
-                <label for="case-select">Producto o caso histórico</label
-                ><select id="case-select" name="case"></select>
-              </div>
-              <div class="case-card">
-                <span class="micro-label">CASO SELECCIONADO</span>
-                <h4 id="case-title"></h4>
-                <p id="case-buyer"></p>
-                <div class="case-meta">
-                  <span id="case-date"></span
-                  ><a id="case-link" target="_blank" rel="noopener noreferrer"
-                    >Ver proceso <span aria-hidden="true">↗</span></a
-                  >
-                </div>
-              </div>
-              <div class="divider"></div>
-              <div class="panel-heading">
-                <span class="step">02</span>
-                <div>
-                  <h3>Ingresá la oferta</h3>
-                  <p>Usá el precio de la presentación original.</p>
-                </div>
+              <div class="mode-switch" aria-label="Tipo de consulta">
+                <button id="quote-mode" type="button" aria-pressed="true">
+                  Cotizar un producto
+                </button>
+                <button id="history-mode" type="button" aria-pressed="false">
+                  Ver una compra histórica
+                </button>
               </div>
               <form id="quote-form" novalidate>
-                <div class="field">
-                  <label for="quote"
-                    >Precio cotizado <span class="required">*</span></label
+                <div id="catalog-fields">
+                  <div class="field">
+                    <label for="product-select">Producto</label
+                    ><select id="product-select" name="product"></select>
+                  </div>
+                  <div class="field">
+                    <label for="presentation-select">Presentación</label
+                    ><select
+                      id="presentation-select"
+                      name="presentation"
+                    ></select>
+                  </div>
+                  <div class="field">
+                    <label for="cutoff-select">Compras anteriores al</label
+                    ><select id="cutoff-select" name="cutoff"></select>
+                  </div>
+                </div>
+                <div id="history-fields" hidden>
+                  <div class="field">
+                    <label for="case-select">Compra histórica</label
+                    ><select id="case-select" name="case"></select>
+                  </div>
+                  <p id="case-detail" class="case-detail"></p>
+                  <div id="case-links" class="source-links"></div>
+                  <p id="published-reference" class="case-detail" hidden></p>
+                  <button
+                    id="use-reference"
+                    type="button"
+                    class="example-button"
+                    hidden
                   >
-                  <p class="published-reference" id="published-reference"></p>
+                    Usar el precio referencial publicado
+                  </button>
+                </div>
+                <div id="quote-entry" class="field">
+                  <label for="quote" id="quote-label">Precio cotizado</label>
                   <p class="hint" id="quote-hint">
-                    Monto en guaraníes por presentación.
+                    Ingresá el precio en guaraníes. Por ejemplo, 280.000.
                   </p>
                   <div class="currency-input">
-                    <span>₲</span
+                    <span aria-hidden="true">₲</span
                     ><input
                       id="quote"
                       name="quote"
-                      type="number"
-                      min="0.01"
-                      step="any"
-                      inputmode="decimal"
+                      type="text"
+                      inputmode="numeric"
+                      enterkeyhint="done"
+                      autocomplete="off"
                       required
-                      aria-describedby="quote-hint quote-error"
-                      placeholder="Ingresá un monto"
+                      aria-describedby="quote-hint"
+                      placeholder="0"
                     />
                   </div>
+                  <p class="field-error" id="quote-error" role="alert"></p>
                   <p
-                    class="field-error"
-                    id="quote-error"
+                    id="interpreted"
+                    class="interpreted"
                     aria-live="polite"
                   ></p>
+                  <button
+                    class="example-button"
+                    id="example-button"
+                    type="button"
+                  >
+                    Probar un ejemplo
+                  </button>
                 </div>
-                <div class="unit-note">
-                  <span aria-hidden="true">↳</span>
-                  <p id="unit-note"></p>
-                </div>
-                <button class="button button-primary" type="submit">
-                  Comparar oferta <span aria-hidden="true">↗</span>
+                <button
+                  class="button button-primary"
+                  id="compare-button"
+                  type="submit"
+                >
+                  Comparar oferta <span aria-hidden="true">→</span>
                 </button>
               </form>
+              <p id="input-unavailable" class="notice" hidden></p>
             </div>
             <div class="result-panel">
               <div class="result-top">
-                <div><h3 id="result-heading">Tu comparación</h3></div>
-                <span class="result-tag" id="method-tag">HISTÓRICO</span>
+                <h2>Tu comparación</h2>
+                <span id="method-tag" class="result-tag"
+                  >MEDIANA HISTÓRICA</span
+                >
               </div>
-              <div id="result" class="result-body" aria-live="polite">
-                <div class="empty-state">
-                  <div class="empty-icon" aria-hidden="true">
-                    <span></span><span></span><span></span><i></i>
-                  </div>
-                  <p>
-                    Ingresá una oferta para llevarla a la misma unidad que los
-                    antecedentes y compararla.
-                  </p>
-                </div>
-              </div>
+              <div
+                id="result"
+                class="result-body"
+                aria-live="polite"
+                tabindex="-1"
+              ></div>
               <div class="evidence-head">
-                <div><h4>Adjudicaciones anteriores</h4></div>
-                <span id="peer-count" class="count-label"></span>
+                <h3>Compras anteriores</h3>
+                <span id="peer-count"></span>
               </div>
               <p class="evidence-intro">
-                Referencias disponibles para este caso. Abrí cada fuente para
-                revisar sus condiciones.
+                Revisá las fechas, cantidades y condiciones en las fuentes
+                oficiales.
               </p>
               <div id="peers" class="peers"></div>
-              <details class="outcome">
-                <summary>
-                  <span><strong>Ver resultado histórico del caso</strong></span
-                  ><span class="plus" aria-hidden="true">+</span>
-                </summary>
-                <div id="outcome-content" class="outcome-content"></div>
+              <details id="outcome" class="outcome" hidden>
+                <summary>Ver resultado de esta compra histórica</summary>
+                <div id="outcome-content"></div>
               </details>
             </div>
           </div>
-          <aside class="worked-example" aria-labelledby="example-title">
-            <div class="example-intro">
-              <span class="micro-label">EJEMPLO DE NORMALIZACIÓN</span>
-              <h3 id="example-title">Dos presentaciones, una misma unidad.</h3>
-              <p>
-                Dos precios observados de papel A4. Son ejemplos de
-                presentación, independientes del modelo y de los antecedentes
-                del caso seleccionado.
-              </p>
-            </div>
-            <div class="example-values">
-              <div>
-                <span>RESMA DE 500 HOJAS</span
-                ><strong>₲ 33.861 <small>/ resma</small></strong
-                ><a
-                  href="https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/record/ocds-03ad3f-460988-1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Fuente: resma ↗</a
-                >
-              </div>
-              <div>
-                <span>CAJA · 10 UNIDADES</span
-                ><strong>₲ 280.000 <small>/ caja</small></strong>
-                <p>
-                  Si se confirma que contiene 10 resmas:
-                  <b>₲ 28.000 / resma</b>.
-                </p>
-                <a
-                  href="https://www.contrataciones.gov.py/datos/api/v3/doc/ocds/record/ocds-03ad3f-459869-1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Fuente: caja ↗</a
-                >
-              </div>
-            </div>
-          </aside>
         </div>
       </section>
       <section class="method-section shell" id="metodologia">
-        <div class="section-heading">
-          <div>
-            <div class="eyebrow">
-              <span class="eyebrow-line"></span> DETRÁS DE LA REFERENCIA
-            </div>
-            <h2>Cómo leer esta herramienta</h2>
-            <p>Revisá los criterios de comparación y los resultados del piloto.</p>
-          </div>
-          <span class="section-index">02 / METODOLOGÍA</span>
+        <div>
+          <p class="eyebrow">CÓMO FUNCIONA</p>
+          <h2>Una referencia para investigar</h2>
+          <p>
+            Comparamos precios en la misma unidad. La mediana y el rango
+            describen adjudicaciones disponibles durante los 365 días anteriores
+            al corte seleccionado.
+          </p>
+          <p>
+            Se necesitan al menos cinco compras de dos instituciones. Las
+            cantidades, especificaciones, impuestos y entregas pueden variar,
+            así que revisá las fuentes antes de decidir.
+          </p>
         </div>
-        <div class="method-grid">
-          <div class="method-copy">
-            <div class="method-number">01</div>
-            <div>
-              <h3>Primero, la misma unidad</h3>
-              <p>
-                La oferta se divide por la cantidad de unidades base de la
-                presentación original. Así se compara en la unidad normalizada
-                indicada en cada caso.
-              </p>
-            </div>
-            <div class="method-number">02</div>
-            <div>
-              <h3>Después, los antecedentes</h3>
-              <p>
-                La referencia y su rango, cuando están disponibles, provienen
-                del método indicado para el caso. La mediana histórica requiere cinco procesos de al menos dos compradores en los 365 días anteriores.
-              </p>
-            </div>
-            <div class="method-number">03</div>
-            <div>
-              <h3>Condiciones de la compra</h3>
-              <p>
-                Los precios públicos pueden reflejar fechas, volúmenes y
-                condiciones distintas. Revisá las fuentes y las especificaciones
-                antes de negociar o decidir.
-              </p>
-            </div>
-          </div>
-          <aside class="quality-card">
-            <span class="micro-label">VALIDACIÓN HISTÓRICA</span>
-            <h3>Qué tan útil fue la referencia</h3>
-            <p id="metrics-detail">Cargando información de evaluación…</p>
-            <div id="metrics-status"></div>
+        <aside class="quality-card">
+          <h3>Qué cobertura tuvo la prueba</h3>
+          <p id="metrics-summary">Cargando información de evaluación…</p>
+          <details>
+            <summary>Ver detalle técnico</summary>
+            <p id="metrics-detail"></p>
             <div class="metrics-table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>VENTANA</th>
-                    <th>CON MEDIANA / ELEGIBLES</th>
-                    <th>CASOS PAREADOS</th>
-                    <th>ERROR LOG. MODELO</th>
-                    <th>ERROR LOG. BASE</th>
-                    <th>MEJORA</th>
+                    <th>Período</th>
+                    <th>Con mediana / elegibles</th>
+                    <th>Casos pareados</th>
+                    <th>Error log. modelo</th>
+                    <th>Error log. base</th>
+                    <th>Mejora</th>
                   </tr>
                 </thead>
                 <tbody id="metrics-windows"></tbody>
               </table>
             </div>
-            <p class="quality-foot" id="experiment-detail"></p>
-            <p class="quality-foot">
-              La evaluación es histórica y no garantiza el desempeño en una
-              compra futura.
+            <p id="experiment-detail"></p>
+            <p>
+              La evaluación histórica no garantiza el desempeño en una compra
+              futura.
             </p>
-          </aside>
-        </div>
+          </details>
+        </aside>
       </section>
     </main>
     <footer>
       <div class="shell footer-inner">
+        <p>Referencia de precios · Muestra de compras públicas de Paraguay</p>
         <div>
-          <a class="footer-brand" href="#inicio"
-            >↗ &nbsp; Referencia de precios</a
-          >
-          <p>Muestra seleccionada y normalizada de compras públicas.</p>
-        </div>
-        <div class="footer-source">
           <a
-            href="https://www.contrataciones.gov.py/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Dirección Nacional de Contrataciones Públicas ↗</a
-          ><a
             href="https://www.contrataciones.gov.py/datos/"
             target="_blank"
             rel="noopener noreferrer"
             >Datos abiertos de la DNCP ↗</a
-          ><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Licencia de los datos · CC BY 4.0 ↗</a>
+          ><a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Licencia de los datos · CC BY 4.0 ↗</a
+          >
         </div>
-        <span class="footer-note">PROTOTIPO EXPLORATORIO<br />PARAGUAY</span>
+        <span id="as-of"></span>
       </div>
     </footer>
   </body>

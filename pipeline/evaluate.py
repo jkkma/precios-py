@@ -12,7 +12,7 @@ import json
 import math
 import re
 
-from pipeline.normalize import canon, normalize, positive, unit_type
+from pipeline.normalize import NON_ITEM_PRESENTATIONS, canon, normalize, positive, unit_type
 
 FAMILIES = ("papel", "agua", "toner")
 LOCAL = ZoneInfo("America/Asuncion")
@@ -220,12 +220,65 @@ def archive_records(archived_by_spec):
     return proxies
 
 
-def build_records(rows, historical_rows=()):
+def award_identity(row):
+    identity = tuple(row.get(key) for key in ("ocid", "award_id", "item_id"))
+    return identity if all(identity) else None
+
+
+def reconcile_water_presentation(archive, opening):
+    if not opening or archive["family"] != "agua" or opening.get("family") != "agua":
+        return archive
+    opened = event_time(opening.get("tender_date"))
+    published = event_time(archive.get("known_date"), last=True)
+    if opened is None or published is None or opened >= published:
+        return archive
+
+    # Use the earlier item description and priced presentation without replacing
+    # the archived amount, publication date, or archive document. A generic UNI
+    # label in an award does not establish that one bottle was priced.
+    description = opening.get("description") or archive.get("description")
+    archived_presentation = archive.get("presentation")
+    presentation = opening.get("presentation") or archived_presentation
+    archived_unit = unit_type(archived_presentation)
+    opening_unit = unit_type(presentation)
+    physical_units = {"bottle", "pack", "liter"}
+    if canon(archived_presentation) in NON_ITEM_PRESENTATIONS:
+        return None
+    if archived_unit in physical_units and opening_unit in physical_units and archived_unit != opening_unit:
+        return None
+    if archived_unit in physical_units and opening_unit == "single":
+        presentation = archived_presentation
+    descriptions = dict.fromkeys(filter(None, (description, archive.get("description"))))
+    enriched = archive
+    if description != archive.get("description") or presentation != archived_presentation:
+        specs = " . ".join(filter(None, (
+            archive.get("specs"), archived_presentation if archived_presentation != presentation else None,
+        )))
+        enriched = {
+            **archive, "description": " . ".join(descriptions), "presentation": presentation, "specs": specs,
+            "presentation_url": opening.get("specs_source_url") or opening.get("tender_url"),
+        }
+    canonical = normalize(opening)
+    if canonical.denominator is not None and normalize(enriched) != canonical:
+        # A matched award must not appear under two conflicting specifications.
+        return None
+    return enriched
+
+
+def build_records(rows, historical_rows=(), *, opening_evidence=None):
+    opening_by_identity = {
+        identity: row for row in (rows if opening_evidence is None else opening_evidence)
+        if (identity := award_identity(row)) is not None
+    }
     groups = procurement_groups([*rows, *historical_rows])
     by_spec = defaultdict(list)
     records = []
     archived_by_spec = defaultdict(list)
     for row, peer_only in [(row, False) for row in rows] + [(row, True) for row in historical_rows]:
+        if peer_only:
+            row = reconcile_water_presentation(row, opening_by_identity.get(award_identity(row)))
+            if row is None:
+                continue
         spec = normalize(row)
         opened = event_time(row.get("tender_date"))
         known = event_time(row.get("known_date"), last=True)
@@ -237,6 +290,7 @@ def build_records(rows, historical_rows=()):
         record = {key: row.get(key) for key in (
             "id", "ocid", "family", "item_id", "buyer", "tender_date", "award_date", "known_date",
             "description", "presentation", "specs", "source_url", "tender_url", "tender_title", "award_id",
+            "presentation_url",
         )}
         reference_normalized = positive(reference / spec.denominator) if reference and spec.denominator else None
         record.update({
@@ -278,10 +332,14 @@ def build_records(rows, historical_rows=()):
         record["peer_count"] = len(peers)
         record["peer_buyer_count"] = len(buyers)
         record["peer_history_count"] = sum(p["source_kind"] == "peer_history" for p in peers)
-        record["peers"] = [{key: peer[key] for key in (
-            "id", "ocid", "procurement_group", "buyer", "known_date", "price_normalized",
-            "quantity", "normalized_quantity", "source_url", "tender_url", "source_kind", "description", "tender_title",
-        )} for peer in peers[:8]]
+        for peer in peers[:8]:
+            evidence = {key: peer[key] for key in (
+                "id", "ocid", "procurement_group", "buyer", "known_date", "price_normalized",
+                "quantity", "normalized_quantity", "source_url", "tender_url", "source_kind", "description", "tender_title",
+            )}
+            if peer["presentation_url"]:
+                evidence.update(presentation=peer["presentation"], presentation_url=peer["presentation_url"])
+            record["peers"].append(evidence)
         store_trailing(record, peers)
         if record["baseline"] is None:
             record["reason"] = f"Se requieren {MIN_PEERS} procesos comparables de {MIN_BUYERS} compradores en los últimos {DAYS_LOOKBACK} días."
@@ -589,7 +647,7 @@ def evaluate(path, audit_path, output_dir, peer_history_path=None):
                 row["warnings"].append("El piloto todavía no supera la auditoría de normalización exigida para publicar el modelo.")
             if row["price_normalized"] is None:
                 row["warnings"].append("El precio publicado no cuenta con fecha, moneda y unidad verificables para medir el error.")
-        for key in ("features", "opened", "known", "buyer_key", "trailing_low", "trailing_high"):
+        for key in ("features", "opened", "known", "buyer_key", "trailing_low", "trailing_high", "presentation_url"):
             row.pop(key, None)
     output_dir.mkdir(parents=True, exist_ok=True)
     archived_experiment = experimental_backtest(archive_proxies, output_dir)

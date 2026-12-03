@@ -56,10 +56,10 @@ class NormalizationTests(unittest.TestCase):
         self.assertEqual(norm.spec_key, "agua|mineral|sin_gas|botella|500ml|sin_modalidad|pet")
         self.assertIsNone(normalize({**water, "unit": "LT"}).denominator)
         self.assertIsNone(normalize(item("agua", "Bidón 20 litros de agua mineral sin gas")).denominator)
-        twenty = item("agua", "Agua mineral sin gas en bidón de 20 litros, retornable")
+        twenty = item("agua", "Agua mineral sin gas en bidón de 20 litros, retornable", presentation="Bidón")
         self.assertEqual(normalize(twenty).denominator, 20)
         self.assertIsNone(normalize(item("agua", "Agua mineral con/sin gas en botella de 500 ml")).denominator)
-        refill = item("agua", "Recarga de agua mineral sin gas en bidón de 20 (veinte) litros")
+        refill = item("agua", "Recarga de agua mineral sin gas en bidón de 20 (veinte) litros", presentation="Bidón")
         self.assertEqual(normalize(refill).denominator, 20)
         self.assertNotEqual(normalize(refill).spec_key, normalize(twenty).spec_key)
 

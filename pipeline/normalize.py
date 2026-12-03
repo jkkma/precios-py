@@ -74,6 +74,7 @@ def unit_type(value):
 PACK_WORD = r"(?:cajas?|cjas?|paquetes?|packs?|fardos?|bultos?)"
 COUNT = r"([1-9]\d{0,3})"
 NUMBER = r"(\d+(?:[.,]\d+)?)"
+NON_ITEM_PRESENTATIONS = {"evento", "por evento", "global", "lote", "servicio"}
 
 
 def pack_counts(text, noun):
@@ -86,7 +87,9 @@ def pack_counts(text, noun):
 def normalize_paper(text, unit, description, presentation):
     if not re.search(r"\ba\s*[- ]?\s*4\b|\b210\s*[x×]\s*297\s*mm\b", text):
         return unsupported("Falta identificar el tamaño A4.")
-    if re.search(r"\bfotografic|\badhesiv|\bsatinad|\btermic|\bautocopi|\bcoloreado\b|\bcolor\s*:?\s*(?:amarillo|rojo|rosado|azul|verde|negro|variado|surtido)\b|\bcartulina|\breciclad|\bbristol|\b(?:oficio|legal|carta)\b|\b(?:a3|a5)\b", text):
+    if re.search(r"\bfotografic|\badhesiv|\bsatinad|\btermic|\bautocopi|\bcoloread[ao]s?\b|\bcolor\s*:?\s*(?:amarillo|rojo|rosado|azul|verde|negro|variado|surtido)\b|\bcartulina|\breciclad|\bbristol|\b(?:oficio|legal|carta)\b|\b(?:a3|a5)\b", text) or re.search(
+        r"\b(?:papel|resmas?|a\s*[- ]?\s*4)\s+(?:de\s+)?colores\b|\bcolores\s+(?:variados|surtidos)\b", text,
+    ):
         return unsupported("El papel reúne otros tamaños o una terminación distinta de papel blanco estándar.")
     weights = captures(r"\b(\d{2,3})(?:[.,]0+)?\s*(?:g\s*/\s*m(?:\s*\^?\s*2)?|g\s*m2|gsm|gms|grs?\.?\s*(?:/\s*m(?:2)?|por\s+m(?:2)?|\b)|gramos?\b)", text)
     if len(weights) != 1 or not 60 <= min(weights, default=0) <= 120:
@@ -124,7 +127,7 @@ def normalize_paper(text, unit, description, presentation):
     return Normalization(f"papel|a4|{gsm}gsm", denominator, "PYG por 500 hojas A4")
 
 
-def normalize_water(text, unit):
+def normalize_water(text, unit, presentation):
     if re.search(r"\bsaborizad|\bsabor\b|\bdestilad|\bdesminerali|\bdispensador|\bbebederos?\b", text):
         return unsupported("El ítem incluye un tipo de agua o un equipo fuera de la comparación.")
     carbonation_free = bool(re.search(r"\bsin\s+gas\b|\bno\s+gasificad", text))
@@ -167,15 +170,22 @@ def normalize_water(text, unit):
     material = "vidrio" if re.search(r"\bvidrio\b|\bcristal\b", text) else "pet" if re.search(r"\bpet\b|\bplastic[oa]", text) else "sin_material"
     counts = pack_counts(text, r"botellas?|botellitas?|botellon(?:es)?|bidon(?:es)?|unidades?|envases?|u\.?|und|uni")
     counts |= captures(rf"\b(?:presentacion|{PACK_WORD})\s*(?:de|x|por|con|c/|:)??\s*{COUNT}\s*[x×]\s*\d+(?:[.,]\d+)?\s*(?:ml|cc|l|lt|lts|litros?)\b", text)
-    if len(counts) > 1 or unit in {"bottle", "liter"} and counts:
+    presentation_unit = unit_type(presentation)
+    if len(counts) > 1 or counts and {unit, presentation_unit} & {"bottle", "liter"}:
         return unsupported("La cantidad de envases por unidad de compra es ambigua.")
-    if unit == "pack" and not counts:
+    if (unit == "pack" or presentation_unit == "pack") and not counts:
         return unsupported("Falta la cantidad de botellas por paquete.")
     if unit not in {"single", "bottle", "pack", "liter"}:
         return unsupported("Falta identificar la unidad de compra del agua.")
     count = next(iter(counts), 1)
-    if unit == "single" and not counts and re.search(rf"\b{PACK_WORD}\b", text):
-        return unsupported("Falta la cantidad de envases del paquete.")
+    if unit == "single" and not counts:
+        if re.search(rf"\b{PACK_WORD}\b", text):
+            return unsupported("Falta la cantidad de envases del paquete.")
+        if presentation_unit != "bottle" and not re.search(
+            r"\b(?:botellas?|botellitas?|bidon(?:es)?|garrafas?|envases?)\s+individual(?:es)?\b"
+            r"|\b(?:precio|unidad de compra)\s+por\s+(?:botella|botellita|bidon|garrafa|envase)\b", text,
+        ):
+            return unsupported("Falta confirmar si el precio corresponde a un envase individual o a un paquete.")
     denominator = 1 if unit == "liter" else count * ml / 1000
     gas = "con_gas" if carbonation else "sin_gas"
     return Normalization(
@@ -295,7 +305,7 @@ def normalize(row):
     if not evidence.replace(".", "").strip():
         return unsupported("Falta la descripción pública inicial del ítem.")
     # A bottle mentioned in an event description does not establish the priced unit.
-    if canon(row.get("presentation")) in {"evento", "por evento", "global", "lote", "servicio"}:
+    if canon(row.get("presentation")) in NON_ITEM_PRESENTATIONS:
         return unsupported("La presentación incluye un evento, lote o servicio sin precio individual verificable.")
     unit = unit_type(raw_unit)
     text = f"{evidence} . {canon(raw_unit)}"
@@ -306,7 +316,7 @@ def normalize(row):
         case "papel":
             return normalize_paper(text, unit, canon(row.get("description")), canon(row.get("presentation")))
         case "agua":
-            return normalize_water(text, unit)
+            return normalize_water(text, unit, canon(row.get("presentation")))
         case "toner":
             return normalize_toner(text, unit)
         case "diesel":
